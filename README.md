@@ -5,6 +5,7 @@ A plugin marketplace for GitHub Copilot CLI with skills for Java, Kotlin and Spr
 | Plugin | What it does |
 |---|---|
 | [`java`](plugins/java) | Writes and reviews Java with the features its version supports, and upgrades Java step by step from 8 to 25 |
+| [`kotlin`](plugins/kotlin) | Writes and reviews Kotlin with the features its version supports, and upgrades Kotlin step by step from 1.4 to 2.5 |
 | [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package and verifies them with NullAway |
 | [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
@@ -47,6 +48,18 @@ java tests/java/VerifyFeatures.java
 
 It compiles each feature against every Java version from 8 up to the JDK you run it with, and compares the result with
 `features.md`. To make it compile an example, start the Java block with `// release: <version>`.
+
+## Update `kotlin`
+
+After a change to the feature table or an example, run the check with JDK 17 to 24:
+
+```bash
+java tests/kotlin/VerifyFeatures.java
+```
+
+It downloads three Kotlin compilers from Maven Central, compiles each feature with every language version from 1.4 to 2.5,
+and compares the result with `features.md`. To make it compile an example, start the Kotlin block with
+`// kotlin: <version>`.
 
 ## Update `architecture-tests`
 

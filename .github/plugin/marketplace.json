@@ -17,6 +17,14 @@
       "keywords": ["java", "jdk", "upgrade", "migration", "clean-code"]
     },
     {
+      "name": "kotlin",
+      "source": "./plugins/kotlin",
+      "description": "Write and review Kotlin with the features its version supports, and upgrade Kotlin step by step from 1.4 to 2.5",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["kotlin", "k2", "upgrade", "migration", "clean-code"]
+    },
+    {
       "name": "jspecify",
       "source": "./plugins/jspecify",
       "description": "Add JSpecify null-safety annotations to a Java code base and verify them with NullAway",

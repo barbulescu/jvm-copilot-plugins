@@ -1,7 +1,7 @@
 # Java features by version
 
 "Since" is the first version where the feature works **without** preview flags. Versions 8 to 25 were checked by
-compiling each entry against every release (`tests/java/verify.py`). Versions 26 to 28 come from the OpenJDK release
+compiling each entry against every release (`tests/java/VerifyFeatures.java`). Versions 26 to 28 come from the OpenJDK release
 notes. Java 28 is early access until its planned release in March 2027, so its entries may still change.
 
 LTS versions: 8, 11, 17, 21, 25.
