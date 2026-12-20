@@ -112,14 +112,26 @@ Available License). Run it without changing the build:
   -Drewrite.activeRecipes=org.openrewrite.java.jspecify.MigrateToJSpecify
 ```
 
-It changes the whole module at once, so finish the list from §3 first. Tested with version 3.42.1, this is left for you:
+It changes the whole module at once, so finish the list from §3 first. Choose the recipe by what the project uses:
+
+| Recipe | Covers |
+|---|---|
+| `org.openrewrite.java.jspecify.MigrateToJSpecify` | `javax.annotation`, `jakarta.annotation`, JetBrains, Micrometer, Micronaut. **Not Spring** |
+| `org.openrewrite.java.jspecify.MigrateFromSpringFrameworkAnnotations` | `org.springframework.lang`. **Only on Spring 7.** On Spring Boot 3.5 a request without an optional parameter changed from 200 to 400 |
+| `org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0`, from `rewrite-spring` | Includes the Spring recipe. After this upgrade, do not run it again |
+| `org.openrewrite.java.jspecify.JSpecifyBestPractices` | `MigrateToJSpecify`, and also adds `@Nullable` to methods that return `null` and to parameters that are compared with `null` |
+
+`JSpecifyBestPractices` describes what the code does, not what was intended: a method that returns `null` by mistake becomes
+`@Nullable` as well. Review each one. `org.openrewrite.java.migrate.JavaBestPractices` includes it, so do not run that one by
+accident.
+
+No recipe in these modules sets up NullAway. Tested with version 3.42.1, this is left for you:
 
 | Left over | What to do |
 |---|---|
-| Varargs are not changed: `@Nullable String...` | Move the annotation, see §3 |
+| Varargs are not changed: `@Nullable String...`. This also applies to the Spring recipe | Move the annotation, see §3 |
 | Arrays with `jakarta.annotation` or JetBrains annotations are not changed | Same. Jakarta's annotation is **not** type-use, so the meaning changes |
-| Spring is not included, because of the problem in §1 | On Spring 7, run `org.openrewrite.java.jspecify.MigrateFromSpringFrameworkAnnotations` |
-| `@NonNullApi` and `@NonNullFields` stay, also with the Spring recipe | Replace them by hand |
+| `@NonNullApi` and `@NonNullFields` stay, also with the Spring recipe | Replace them with `@NullMarked` by hand, see §4 |
 | SpotBugs' `@Nullable` stays in 3.42.1. Later versions may include it | Check the diff, and replace by hand what is left |
 | `@ParametersAreNonnullByDefault` becomes `@NullMarked` without a check of the return types | Run NullAway, see §4 |
 | `@Nonnull` becomes an explicit `@NonNull` | Delete it |

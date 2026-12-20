@@ -88,7 +88,8 @@ operations that can run twice without harm.
 
 ## Traps
 
-All of these compile and start. Tested on 2.7.18, 3.1.12, 3.2.12 and 4.2.1:
+All of these compile and start. Tested on 2.7.18, 3.1.12, 3.2.12 and 4.2.1, jspecify on 3.5.16
+and 4.0.11:
 
 | Code | What really happens |
 |---|---|
@@ -101,6 +102,7 @@ All of these compile and start. Tested on 2.7.18, 3.1.12, 3.2.12 and 4.2.1:
 | `@Min` on a controller parameter | Ignored before 3.2, unless the class has `@Validated` |
 | `@Validated` on a controller class | A violation returns **500**, until you handle `ConstraintViolationException` |
 | `@Configuration(proxyBeanMethods = false)`, and one `@Bean` method calls another | Creates a second object. Take the bean as a method parameter |
+| `@Nullable` from jspecify on a request parameter | Ignored before 4.0: a request without it gets **400**. Use `org.springframework.lang.Nullable` there. An injected dependency has the same problem, but stops the start |
 | `@ConfigurationProperties` with a nested object without `@Valid` | From 3.4, its constraints are ignored |
 
 From the documentation, not tested here:

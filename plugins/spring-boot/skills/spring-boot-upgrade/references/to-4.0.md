@@ -45,7 +45,7 @@ Test starters follow the same pattern: for each `spring-boot-starter-<name>` the
 | Undertow, Spock and the launch script in the JAR are gone | Tomcat or Jetty. Spock works again from 4.1. Start with `java -jar` |
 | Spring Retry and REST Assured have no managed version | Use `@Retryable` from `org.springframework.resilience.annotation` with `@EnableResilientMethods`, or set a version |
 | `HttpHeaders` is not a `MultiValueMap` | Use its own methods |
-| Null annotations changed to jspecify | Kotlin code can stop compiling: handle the `null`. Actuator endpoint parameters need `org.jspecify.annotations.Nullable` |
+| Spring's own null annotations changed to jspecify | Kotlin code can stop compiling: handle the `null`. Actuator endpoint parameters need `org.jspecify.annotations.Nullable`. For your own code, see below |
 | Security: `.and()`, `authorizeRequests`, `AntPathRequestMatcher` removed | See the preparation list |
 | Hibernate: `Session.save`, `update`, `delete`, `load` removed | `persist`, `merge`, `remove`, `getReference` |
 | `hibernate-jpamodelgen` | `hibernate-processor` |
@@ -85,6 +85,23 @@ same check.
 If a library still needs Jackson 2, add `spring-boot-jackson2` and set
 `spring.http.converters.preferred-json-mapper=jackson2`. This keeps the old annotations working too. It is deprecated,
 so write down when it must go.
+
+## Null annotations
+
+The null annotations in `org.springframework.lang` are deprecated: `@Nullable`, `@NonNull`, `@NonNullApi` and
+`@NonNullFields`. They still work on 4.0 to 4.2, so migrate them to jspecify after the upgrade, as a separate change.
+**Not before:** Spring Boot 3 does not see the jspecify `@Nullable`, and a request without an optional parameter gets 400.
+
+**With OpenRewrite this happens during the upgrade,** because `UpgradeSpringBoot_4_0` includes the recipe for it. Tested
+on a small application:
+
+| Code | After the recipe | What to do |
+|---|---|---|
+| `@Nullable` on fields, parameters, results, arrays and nested types | Correct | Nothing |
+| `@Nullable String... parts` | Import changed, position not. **It now means that the elements can be null, not the array** | Write `String @Nullable ... parts`. List all varargs before you run the recipe |
+| `@NonNullApi`, `@NonNullFields` in `package-info.java` | Unchanged | Replace both with `@NullMarked`. It also covers generic types, so check the result with NullAway |
+
+The `jspecify` plugin, if it is installed, describes the whole migration and the setup of NullAway.
 
 ## Behaves differently: the rest
 

@@ -118,6 +118,7 @@ application:
 - It changed imports, Jackson 3 classes, starters, renamed properties, `@MockBean` and most of the Security configuration.
 - It left `extends WebSecurityConfigurerAdapter`, so the project did not compile. Convert that by hand first.
 - It added `@Valid` in many places that do not need it. Remove those.
+- The recipe for 4.0 also replaces Spring's `@Nullable` with the one from jspecify. Check varargs, see the guide.
 - **It did not warn about changed behavior:** Hibernate sequences, trailing slashes, changed JSON. Use the guides for these.
 
 ## 4. Finish the step
