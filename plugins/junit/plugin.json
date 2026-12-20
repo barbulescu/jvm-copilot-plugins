@@ -1,0 +1,9 @@
+{
+  "name": "junit",
+  "description": "Write and review JUnit tests in Java and Kotlin with the features the project's version supports, and migrate from JUnit 4 to 5 and from 5 to 6",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["junit", "junit5", "junit6", "kotlin", "testing", "migration", "openrewrite", "clean-code"]
+}

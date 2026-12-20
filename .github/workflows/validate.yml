@@ -23,3 +23,4 @@ jobs:
       - run: java tests/java/VerifyFeatures.java
       - run: $JAVA_HOME_21_X64/bin/java tests/kotlin/VerifyFeatures.java
       - run: java tests/spring-boot/VerifyVersions.java
+      - run: java tests/junit/VerifyFeatures.java

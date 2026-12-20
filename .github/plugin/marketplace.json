@@ -33,6 +33,14 @@
       "keywords": ["spring-boot", "spring", "spring-security", "upgrade", "migration", "clean-code"]
     },
     {
+      "name": "junit",
+      "source": "./plugins/junit",
+      "description": "Write and review JUnit tests in Java and Kotlin with the features the project's version supports, and migrate from JUnit 4 to 5 and from 5 to 6",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["junit", "junit5", "junit6", "kotlin", "testing", "migration", "openrewrite", "clean-code"]
+    },
+    {
       "name": "jspecify",
       "source": "./plugins/jspecify",
       "description": "Add JSpecify null-safety annotations to a Java code base, or migrate to them from JSR-305, Spring and others, and verify them with NullAway",
