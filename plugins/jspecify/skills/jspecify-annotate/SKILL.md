@@ -1,6 +1,6 @@
 ---
 name: jspecify-annotate
-description: Add jspecify null-safety annotations (@NullMarked, @Nullable) to a Java package or module and wire up NullAway-based verification. Use when asked to introduce jspecify, add null-safety annotations, continue an existing jspecify rollout, or fix NullAway/ErrorProne nullness errors, in any JVM/Maven/Gradle project.
+description: Add jspecify null-safety annotations (@NullMarked, @Nullable) to a Java package or module and wire up NullAway-based verification. Also migrates from other null annotations (JSR-305 javax.annotation, Spring @NonNullApi, Jakarta, JetBrains, SpotBugs, Checker Framework). Use when asked to introduce or migrate to jspecify, add null-safety annotations, replace old @Nullable/@Nonnull imports, continue an existing jspecify rollout, or fix NullAway/ErrorProne nullness errors, in any JVM/Maven/Gradle project.
 ---
 
 # jspecify annotation rollout
@@ -17,6 +17,10 @@ code style) before applying the build-tool-specific steps below.
   `@NullMarked`, `NullAway` across build files and source).
   - Not wired yet → do the one-time bootstrap (§1).
   - Already wired → skip straight to the per-package workflow (§2).
+- Check whether the project uses other null annotations (search for imports of `Nullable`, `Nonnull`,
+  `NonNull`, `NotNull`, `CheckForNull`, `ParametersAreNonnullByDefault`, `NonNullApi`). If it does,
+  read [references/migrate.md](references/migrate.md) **before** changing anything: arrays change
+  their meaning, and Spring before version 7 does not see jspecify annotations at runtime.
 - Note the project's own formatting/lint/commit conventions (license header tool, code
   formatter, test naming, commit message style) and follow those instead of improvising.
 
