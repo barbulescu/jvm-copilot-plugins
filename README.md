@@ -4,6 +4,7 @@ A plugin marketplace for GitHub Copilot CLI with skills for Java, Kotlin and Spr
 
 | Plugin | What it does |
 |---|---|
+| [`java`](plugins/java) | Writes and reviews Java with the features its version supports, and upgrades Java step by step from 8 to 25 |
 | [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package and verifies them with NullAway |
 | [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
@@ -35,6 +36,17 @@ copilot plugin update --all
 4. Try it locally: `copilot plugin marketplace add "$PWD"`, then install the plugin from it.
 
 When you change a plugin, raise its version in both files.
+
+## Update `java`
+
+After a change to the feature table or an example, run the check with JDK 25 or newer:
+
+```bash
+java tests/java/VerifyFeatures.java
+```
+
+It compiles each feature against every Java version from 8 up to the JDK you run it with, and compares the result with
+`features.md`. To make it compile an example, start the Java block with `// release: <version>`.
 
 ## Update `architecture-tests`
 

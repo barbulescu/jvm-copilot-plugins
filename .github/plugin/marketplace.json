@@ -9,6 +9,14 @@
   },
   "plugins": [
     {
+      "name": "java",
+      "source": "./plugins/java",
+      "description": "Write and review Java with the features its version supports, and upgrade Java step by step from 8 to 25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["java", "jdk", "upgrade", "migration", "clean-code"]
+    },
+    {
       "name": "jspecify",
       "source": "./plugins/jspecify",
       "description": "Add JSpecify null-safety annotations to a Java code base and verify them with NullAway",
