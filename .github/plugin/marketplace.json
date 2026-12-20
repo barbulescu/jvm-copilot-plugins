@@ -1,0 +1,37 @@
+{
+  "name": "jvm-copilot-plugins",
+  "owner": {
+    "name": "Marius Barbulescu"
+  },
+  "metadata": {
+    "description": "GitHub Copilot plugins for Java, Kotlin and Spring Boot projects",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "jspecify",
+      "source": "./plugins/jspecify",
+      "description": "Add JSpecify null-safety annotations to a Java code base and verify them with NullAway",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["java", "jspecify", "nullaway", "null-safety"]
+    },
+    {
+      "name": "spring-boot-devcontainer-ci",
+      "source": "./plugins/spring-boot-devcontainer-ci",
+      "description": "Set up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker for Spring Boot",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["spring-boot", "devcontainer", "podman", "gitlab-ci", "testcontainers"]
+    },
+    {
+      "name": "architecture-tests",
+      "source": "./plugins/architecture-tests",
+      "description": "Select and add ArchUnit, Konsist and detekt architecture rules to a Java or Kotlin project",
+      "version": "1.0.0",
+      "homepage": "https://github.com/barbulescu/archtests",
+      "license": "Apache-2.0",
+      "keywords": ["archunit", "konsist", "detekt", "kotlin", "architecture"]
+    }
+  ]
+}

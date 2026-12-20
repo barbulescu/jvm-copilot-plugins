@@ -1,0 +1,88 @@
+## Registry placeholder
+
+This project routes container image pulls through a private/mirror Docker
+registry. The literal placeholder `REGISTRY_HOST` appears in:
+
+- `.devcontainer/devcontainer.json`
+- `.devcontainer/registries.conf.example` (Podman targets only)
+- `.gitlab-ci.yml`
+
+Before using devpod/devcontainers or GitLab CI, substitute it with your real
+registry hostname (and port, if any):
+
+```bash
+# macOS/BSD sed
+grep -rl 'REGISTRY_HOST' --exclude-dir=.git . | xargs sed -i '' 's/REGISTRY_HOST/registry.example.com/g'
+# GNU/Linux sed
+grep -rl 'REGISTRY_HOST' --exclude-dir=.git . | xargs sed -i 's/REGISTRY_HOST/registry.example.com/g'
+```
+
+This assumes the registry passthrough-mirrors upstream images under their
+original path (e.g. Docker Hub's `postgres:{{DB_IMAGE_TAG}}` becomes
+`REGISTRY_HOST/library/postgres:{{DB_IMAGE_TAG}}`). Adjust the path segment
+if your registry uses a different convention (e.g. GitLab's own Dependency
+Proxy).
+
+`registries.conf.example` additionally needs to be *copied* (not just edited
+in place) to `~/.config/containers/registries.conf.d/` — see the comments in
+that file for details. If your registry requires authentication, GitLab CI's
+`DOCKER_AUTH_CONFIG` CI/CD variable covers both `image:` and `services:`
+pulls with no `.gitlab-ci.yml` changes needed.
+
+## Dev Containers
+
+The devcontainer configuration is committed at `.devcontainer/devcontainer.json`.
+Before first use, substitute `REGISTRY_HOST` as described above.
+
+With [devpod](https://devpod.sh):
+
+```bash
+devpod provider add podman   # once
+devpod up . --provider podman
+```
+
+Or open in VS Code (**Command Palette → Dev Containers: Reopen in Container**)
+or IntelliJ (**File → Remote Development → Dev Containers → Open Project in
+Dev Container**).
+
+<!-- Include the paragraph below only if the target project's Podman is
+     restricted to bridge networking (§7 of the skill) -->
+**Bridge-networking note:** this dev environment's rootless Podman only
+supports bridge networking (no `--network=host`). Because the devcontainer
+itself is a sibling container on that bridge network, `localhost` inside it
+does not reach containers TestContainers spins up via the mounted socket.
+`devcontainer.json` sets `TESTCONTAINERS_HOST_OVERRIDE=host.containers.internal`
+to work around this — Podman's built-in DNS alias for the host. If it doesn't
+resolve in your setup, fall back to the Podman gateway IP instead. This only
+affects the devcontainer's nested TestContainers usage; running the build
+directly on the host is unaffected.
+
+## GitLab CI
+
+The pipeline (`.gitlab-ci.yml`) runs without Docker-in-Docker (dind). Instead,
+Postgres is provided via GitLab's `services:` keyword as a sidecar container,
+and the test job overrides `SPRING_DATASOURCE_URL`/`USERNAME`/`PASSWORD` as
+job variables. Spring Boot's relaxed env-var binding gives these a higher
+precedence than the `jdbc:tc:` URL in the test datasource config, so the same
+test suite runs unmodified against the real `services:` Postgres container
+instead of spinning up TestContainers.
+
+This means no GitLab runner/admin access is required — no privileged mode, no
+`/dev/fuse`, no `cap_add` for nested Podman. That's precisely why this
+approach was chosen over running Podman inside the CI job itself, which would
+require runner-level configuration most projects can't get.
+
+The job and service images are also routed through `REGISTRY_HOST` — see
+above before running the pipeline.
+
+--------------------------------------------------------------------------------
+Rendering notes (delete this section before writing the final file):
+
+- {{DB_IMAGE_TAG}}: from §5.
+- Merge these three sections into the target README rather than duplicating
+  if `## Registry placeholder`/`## Dev Containers`/`## GitLab CI` headings
+  already exist (§0) — replace their bodies, keep any project-specific
+  content around them intact.
+- Drop the bridge-networking paragraph entirely (not just leave it empty) if
+  the target project's Podman isn't bridge-restricted, or if the target
+  local runtime is Docker Desktop.

@@ -1,0 +1,45 @@
+# Podman registry-mirror configuration.
+#
+# This is machine/user-level config -- Podman has no project-scoped
+# equivalent, so this file is a template to copy, not something auto-applied
+# by opening this repo.
+#
+# Why this is needed in addition to REGISTRY_HOST in devcontainer.json:
+# any image pull that this project's build/test tooling triggers *implicitly*
+# (e.g. a TestContainers image resolved from a `jdbc:tc:` URL, which contains
+# no image string you can rewrite) still goes straight to the upstream
+# registry unless pulls are transparently mirrored at the Podman level. This
+# config redirects ALL podman pulls through REGISTRY_HOST, without touching
+# any project file.
+#
+# Install (rootless, recommended -- uses a drop-in so it won't clobber any
+# existing registries.conf you may already have):
+#   mkdir -p ~/.config/containers/registries.conf.d
+#   cp .devcontainer/registries.conf.example \
+#      ~/.config/containers/registries.conf.d/{{PROJECT_NAME}}-mirror.conf
+#   # then edit the copy and replace REGISTRY_HOST below with your real hostname[:port]
+#
+# Verify with: podman info --format '{{.Registries}}'   (or: podman info | grep -A5 registries)
+# (note: {{.Registries}} above is Podman's own Go-template syntax for the
+# --format flag, not a placeholder of this skill -- copy it verbatim.)
+
+[[registry]]
+location = "docker.io"
+[[registry.mirror]]
+location = "REGISTRY_HOST"
+
+[[registry]]
+location = "mcr.microsoft.com"
+[[registry.mirror]]
+location = "REGISTRY_HOST"
+
+--------------------------------------------------------------------------------
+Rendering notes (delete this section before writing the final file):
+
+- {{PROJECT_NAME}}: from the build file (Gradle rootProject.name / Maven
+  artifactId).
+- Add further [[registry]] blocks here if the target project pulls base
+  images from other upstream registries (e.g. ghcr.io, quay.io) -- mirror
+  each one the same way.
+- Skip writing this file entirely for Docker-Desktop-only targets; Docker
+  Desktop has its own registry-mirror configuration mechanism instead.

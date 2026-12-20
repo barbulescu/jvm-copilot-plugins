@@ -1,0 +1,39 @@
+package {{ROOT_PACKAGE}}.architecture
+
+import {{ROOT_PACKAGE}}.architecture.rules.FileLayoutRules
+import {{ROOT_PACKAGE}}.architecture.rules.FrameworkFreeRules
+import {{ROOT_PACKAGE}}.architecture.rules.ImmutabilityRules
+import com.lemonappdev.konsist.api.Konsist
+import org.junit.jupiter.api.Test
+
+/**
+ * Rules about how the Kotlin code is written, which only a source-level tool can check. Dependencies between
+ * packages, Java and Kotlin alike, are checked by the ArchUnit rules in ArchitectureTest.
+ *
+ * Existing offenders can be marked with @Suppress("konsist.<rule id>"), e.g. @Suppress("konsist.kotlin-immutability").
+ * The id is the rule's, not the test's: renaming a test keeps its suppressions.
+ */
+class KotlinArchitectureTest {
+
+    /** Every rule checks this package and its sub-packages only; the other packages below are relative to it. */
+    private val rootPackage = "{{ROOT_PACKAGE}}"
+    private val production = Konsist.scopeFromProduction()
+
+    // [kotlin-immutability]
+    @Test
+    fun `domain objects are immutable`() {
+        ImmutabilityRules.assertImmutable(production, rootPackage, "{{DOMAIN_PACKAGE}}")
+    }
+
+    // [kotlin-framework-free]
+    @Test
+    fun `domain does not know about frameworks`() {
+        FrameworkFreeRules.assertNoImports(production, rootPackage, "{{DOMAIN_PACKAGE}}")
+    }
+
+    // [kotlin-file-layout]
+    @Test
+    fun `files are named after their single class`() {
+        FileLayoutRules.assertSingleDeclarationFilesAreNamedAfterIt(production, rootPackage)
+    }
+}

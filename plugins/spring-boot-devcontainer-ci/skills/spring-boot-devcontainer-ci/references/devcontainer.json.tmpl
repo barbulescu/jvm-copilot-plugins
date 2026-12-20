@@ -1,0 +1,48 @@
+{
+  "name": "{{PROJECT_NAME}}",
+  "image": "REGISTRY_HOST/devcontainers/java:1-{{JAVA_VERSION}}",
+  "mounts": [
+    "source={{SOCKET_SOURCE}},target=/var/run/docker.sock,type=bind"
+  ],
+  "containerEnv": {
+    "TESTCONTAINERS_RYUK_DISABLED": "true"{{TESTCONTAINERS_HOST_OVERRIDE_LINE}}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vmware.vscode-spring-boot",
+        "redhat.java"
+      ]
+    }
+  }
+}
+
+--------------------------------------------------------------------------------
+Rendering notes (delete this section before writing the final file):
+
+- {{SOCKET_SOURCE}}:
+    Podman  -> ${localEnv:XDG_RUNTIME_DIR}/podman/podman.sock
+    Docker Desktop -> /var/run/docker.sock
+
+- {{TESTCONTAINERS_HOST_OVERRIDE_LINE}}:
+    Bridge-restricted Podman (no --network=host) -> add this exact line
+    (with leading comma on the previous line, matching JSON syntax):
+        ,
+        "TESTCONTAINERS_HOST_OVERRIDE": "host.containers.internal"
+    Docker Desktop, or Podman with host networking available -> omit this
+    line entirely (leave "TESTCONTAINERS_RYUK_DISABLED": "true" as the last
+    entry in containerEnv, no trailing comma).
+
+  Why: when Podman only supports bridge networking, the devcontainer is
+  itself a sibling container reached over that bridge network. When
+  TestContainers running inside it spins up another container via the
+  mounted socket (Docker-outside-of-Docker), "localhost" inside the
+  devcontainer refers to the devcontainer itself, not the Podman host, so
+  the default host resolution fails. host.containers.internal is Podman's
+  built-in DNS alias for the host from rootless bridge networking. This only
+  matters for the devcontainer's nested TestContainers usage -- running the
+  build directly on the host is unaffected.
+
+- REGISTRY_HOST: leave as the literal token if the target project doesn't
+  have a real registry hostname yet; document the substitution step in the
+  rendered README snippet either way.

@@ -1,0 +1,47 @@
+# JVM plugins for GitHub Copilot
+
+A plugin marketplace for GitHub Copilot CLI with skills for Java, Kotlin and Spring Boot projects.
+
+| Plugin | What it does |
+|---|---|
+| [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package and verifies them with NullAway |
+| [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
+| [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
+
+## Install
+
+Add the marketplace once, then install the plugins you want:
+
+```bash
+copilot plugin marketplace add barbulescu/jvm-copilot-plugins
+copilot plugin install jspecify@jvm-copilot-plugins
+```
+
+Then ask Copilot for the task, for example "add jspecify annotations to this module".
+
+To update later:
+
+```bash
+copilot plugin marketplace update jvm-copilot-plugins
+copilot plugin update --all
+```
+
+## Add a plugin
+
+1. Create `plugins/<plugin>/plugin.json` and `plugins/<plugin>/skills/<skill>/SKILL.md`. The `name` in `SKILL.md`
+   must match its folder.
+2. List the plugin in `.github/plugin/marketplace.json` with the same name, version and description.
+3. Run `python3 scripts/validate.py`.
+4. Try it locally: `copilot plugin marketplace add "$PWD"`, then install the plugin from it.
+
+When you change a plugin, raise its version in both files.
+
+## Update `architecture-tests`
+
+Its skill is a copy from [archtests](https://github.com/barbulescu/archtests), taken at commit
+[`7757553`](https://github.com/barbulescu/archtests/tree/77575536cf722e74c1e60af63d5e4516a54d72c1/skills/architecture-tests). Change it there, then
+copy `skills/architecture-tests` here again, update this commit and raise the plugin version.
+
+## License
+
+[Apache-2.0](LICENSE)

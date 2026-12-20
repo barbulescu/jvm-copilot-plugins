@@ -1,0 +1,64 @@
+# dind is intentionally disabled/unused. Postgres is provided via GitLab's
+# `services:` keyword instead, and Spring Boot's relaxed env-var binding
+# (SPRING_DATASOURCE_URL/USERNAME/PASSWORD) overrides the `jdbc:tc:` URL in
+# the project's test application.yaml/.properties at higher precedence, so
+# TestContainers is never invoked in CI -- no privileged mode / /dev/fuse /
+# dind needed.
+#
+# Before use: replace REGISTRY_HOST below with your registry hostname[:port].
+# Assumes the registry passthrough-mirrors Docker Hub's `library/*` namespace;
+# adjust the path segment if your registry uses a different convention.
+# If the registry requires auth, set the DOCKER_AUTH_CONFIG CI/CD variable --
+# it covers both `image:` and `services:` pulls, no YAML change needed.
+
+variables:
+  POSTGRES_DB: "test-db"
+  POSTGRES_USER: "test"
+  POSTGRES_PASSWORD: "test"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/test-db"
+  SPRING_DATASOURCE_USERNAME: "test"
+  SPRING_DATASOURCE_PASSWORD: "test"
+  MAVEN_OPTS: "-Dmaven.repo.local=${CI_PROJECT_DIR}/.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode"
+
+test:
+  image: REGISTRY_HOST/library/eclipse-temurin:{{JAVA_VERSION}}-jdk-noble
+  services:
+    - name: REGISTRY_HOST/library/postgres:{{DB_IMAGE_TAG}}
+      alias: postgres
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - .m2/repository
+  script:
+    - "{{BUILD_CMD}} $MAVEN_CLI_OPTS test"
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/*.xml
+    paths:
+      - target/surefire-reports
+    expire_in: 1 week
+
+--------------------------------------------------------------------------------
+Rendering notes (delete this section before writing the final file):
+
+- {{JAVA_VERSION}}: from §3 (declared <java.version>/<maven.compiler.release>
+  property). Pick a base-image tag that matches it exactly, so the CI JVM
+  and the project's compiler target are the same. Verify the exact tag
+  exists on the target registry mirror; adjust vendor/tag naming if
+  `eclipse-temurin` isn't what the registry mirrors.
+- {{DB_IMAGE_TAG}}: from §5 -- must match the tag already encoded in the
+  project's `jdbc:tc:postgresql:<TAG>` URL, so local TestContainers and CI's
+  `services:` container use the identical Postgres version.
+- {{BUILD_CMD}}: `./mvnw` (this template) -- use gitlab-ci-gradle.yml.tmpl
+  instead for Gradle projects. The `script:` line is quoted because a plain
+  YAML scalar can't start with `{` (flow-mapping indicator) -- keep the
+  quotes in the rendered file even after substitution, they're harmless.
+- artifacts.reports.junit path assumes the default Surefire report location;
+  adjust if the project customizes `<reportsDirectory>` or uses Failsafe for
+  the integration-test phase instead.
+- If the datasource in the target project isn't Postgres (e.g. MySQL,
+  MariaDB), adapt the `services:` image, `SPRING_DATASOURCE_URL` scheme, and
+  variable names (e.g. MYSQL_DATABASE/MYSQL_ROOT_PASSWORD) accordingly --
+  don't force a Postgres-shaped config onto a different database.

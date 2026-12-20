@@ -1,0 +1,10 @@
+{
+  "name": "architecture-tests",
+  "description": "Select and add ArchUnit, Konsist and detekt architecture rules to a Java or Kotlin project",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "homepage": "https://github.com/barbulescu/archtests",
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["archunit", "konsist", "detekt", "kotlin", "architecture"]
+}

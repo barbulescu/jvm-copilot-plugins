@@ -1,0 +1,16 @@
+# From github.com/barbulescu/archtests, rule group "detekt-domain-imports". Merge into your detekt.yml.
+# Same idea as the ArchUnit layer rule, but at source level on every detekt run (IDE, pre-commit, CI):
+# files in the domain package below the root package must not import frameworks or the outer layers.
+# Replace the example root package com.acme.shop in the two lines marked EDIT: as a path in includes (detekt matches
+# file paths, so use the directories your sources really live in) and as a package in forbiddenPatterns. detekt
+# reports no error for a line left as it is: the rule then checks no file, or misses the outer layers. Afterwards,
+# `grep -n acme detekt.yml` must print nothing.
+# If your detekt.yml already configures ForbiddenImport, merge the patterns: detekt has one ForbiddenImport
+# configuration per project.
+style:
+  ForbiddenImport:
+    active: true
+    # EDIT 1 of 2: the root package as a directory path
+    includes: ['**/com/acme/shop/domain/**']
+    # EDIT 2 of 2: the root package with escaped dots
+    forbiddenPatterns: '(org\.springframework|jakarta|javax\.persistence)\..*|com\.acme\.shop\.(web|application|infrastructure)\..*'
