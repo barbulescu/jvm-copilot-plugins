@@ -1,0 +1,9 @@
+{
+  "name": "archunit",
+  "description": "Write and review ArchUnit rules for Java and Kotlin that can really fail, with the features the project's version supports, and upgrade ArchUnit from 0.x to 1.5",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["archunit", "architecture", "testing", "junit", "kotlin", "upgrade", "migration", "clean-code"]
+}
