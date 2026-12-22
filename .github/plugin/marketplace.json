@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java, Kotlin and Spring Boot projects",
-    "version": "1.0.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Spring Boot, JUnit, ArchUnit, Konsist, detekt and JSpecify",
+    "version": "1.1.0"
   },
   "plugins": [
     {

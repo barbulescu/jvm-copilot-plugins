@@ -1,6 +1,7 @@
 # JVM plugins for GitHub Copilot
 
-A plugin marketplace for GitHub Copilot CLI with skills for Java, Kotlin and Spring Boot projects.
+A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Spring Boot, JUnit,
+ArchUnit, Konsist, detekt and JSpecify.
 
 | Plugin | What it does |
 |---|---|
