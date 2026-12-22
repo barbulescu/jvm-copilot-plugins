@@ -57,6 +57,14 @@
       "keywords": ["konsist", "kotlin", "architecture", "testing", "gradle", "upgrade", "migration", "clean-code"]
     },
     {
+      "name": "detekt",
+      "source": "./plugins/detekt",
+      "description": "Configure, run and review detekt 2.x in Kotlin projects so that its rules really run, write custom rules with the Kotlin Analysis API, and upgrade from detekt 1.23 to 2.x",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["detekt", "kotlin", "static-analysis", "gradle", "maven", "upgrade", "migration", "clean-code"]
+    },
+    {
       "name": "jspecify",
       "source": "./plugins/jspecify",
       "description": "Add JSpecify null-safety annotations to a Java code base, or migrate to them from JSR-305, Spring and others, and verify them with NullAway",

@@ -10,6 +10,7 @@ A plugin marketplace for GitHub Copilot CLI with skills for Java, Kotlin and Spr
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
 | [`archunit`](plugins/archunit) | Writes and reviews ArchUnit rules for Java and Kotlin that can really fail, and upgrades ArchUnit from 0.x to 1.5 |
 | [`konsist`](plugins/konsist) | Writes and reviews Konsist tests for Kotlin that can really fail, and upgrades Konsist from 0.13 to 1.0 |
+| [`detekt`](plugins/detekt) | Configures detekt 2.x so that its rules really run, writes custom rules, and upgrades from detekt 1.23 to 2.x |
 | [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package, or migrates to them from JSR-305, Spring and others, and verifies them with NullAway |
 | [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
@@ -112,6 +113,18 @@ java tests/konsist/VerifyFeatures.java
 It downloads Konsist 0.15 to 1.0 from Maven Central and compares the published classes with `features.md`. It compiles the examples
 with each Konsist version from the marked one on, and runs the tests twice: they must pass for clean code, and each one must fail for
 broken code. To make it run an example, start the Kotlin block with `// konsist: <version>`.
+
+## Update `detekt`
+
+After a change to a table for `detekt.yml` or an example, run the check with JDK 21 or newer:
+
+```bash
+java tests/detekt/VerifyConfig.java
+```
+
+It compares the tables in `to-2.0.md` with the default configurations of detekt 1.23.8 and 2.0.0-alpha.8. It runs the YAML examples
+and the custom rules: each active rule must report something for broken code, and nothing for clean code. To make it run an example,
+start the block with `# detekt: 2` or `// detekt: 2`. For a new version of detekt, change the versions and checksums in the file.
 
 ## Update `architecture-tests`
 
