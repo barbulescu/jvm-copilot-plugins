@@ -1,0 +1,9 @@
+{
+  "name": "konsist",
+  "description": "Write and review Konsist rules for Kotlin projects that can really fail, with the features the project's version supports, and upgrade Konsist from 0.13 to 1.0",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["konsist", "kotlin", "architecture", "testing", "gradle", "upgrade", "migration", "clean-code"]
+}

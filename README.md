@@ -9,6 +9,7 @@ A plugin marketplace for GitHub Copilot CLI with skills for Java, Kotlin and Spr
 | [`spring-boot`](plugins/spring-boot) | Writes and reviews Spring Boot code with the features its version supports, and upgrades Spring Boot step by step from 2.0 to 4.2 |
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
 | [`archunit`](plugins/archunit) | Writes and reviews ArchUnit rules for Java and Kotlin that can really fail, and upgrades ArchUnit from 0.x to 1.5 |
+| [`konsist`](plugins/konsist) | Writes and reviews Konsist tests for Kotlin that can really fail, and upgrades Konsist from 0.13 to 1.0 |
 | [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package, or migrates to them from JSR-305, Spring and others, and verifies them with NullAway |
 | [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
@@ -99,6 +100,18 @@ It downloads ArchUnit 0.22 to 1.5 from Maven Central, compares the published cla
 versions each one can read. It runs the rules in the examples twice: they must pass for clean code, and each one must fail for
 broken code. It does not check the behavior described in the guides. To make it run an example, start the Java block with
 `// archunit: <version>`.
+
+## Update `konsist`
+
+After a change to the feature tables or an example, run the check with JDK 21 or newer:
+
+```bash
+java tests/konsist/VerifyFeatures.java
+```
+
+It downloads Konsist 0.15 to 1.0 from Maven Central and compares the published classes with `features.md`. It compiles the examples
+with each Konsist version from the marked one on, and runs the tests twice: they must pass for clean code, and each one must fail for
+broken code. To make it run an example, start the Kotlin block with `// konsist: <version>`.
 
 ## Update `architecture-tests`
 

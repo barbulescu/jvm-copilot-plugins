@@ -49,6 +49,14 @@
       "keywords": ["archunit", "architecture", "testing", "junit", "kotlin", "upgrade", "migration", "clean-code"]
     },
     {
+      "name": "konsist",
+      "source": "./plugins/konsist",
+      "description": "Write and review Konsist rules for Kotlin projects that can really fail, with the features the project's version supports, and upgrade Konsist from 0.13 to 1.0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["konsist", "kotlin", "architecture", "testing", "gradle", "upgrade", "migration", "clean-code"]
+    },
+    {
       "name": "jspecify",
       "source": "./plugins/jspecify",
       "description": "Add JSpecify null-safety annotations to a Java code base, or migrate to them from JSR-305, Spring and others, and verify them with NullAway",

@@ -25,3 +25,4 @@ jobs:
       - run: java tests/spring-boot/VerifyVersions.java
       - run: java tests/junit/VerifyFeatures.java
       - run: java tests/archunit/VerifyFeatures.java
+      - run: java tests/konsist/VerifyFeatures.java
