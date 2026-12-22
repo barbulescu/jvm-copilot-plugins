@@ -84,7 +84,7 @@
       "name": "architecture-tests",
       "source": "./plugins/architecture-tests",
       "description": "Select and add ArchUnit, Konsist and detekt architecture rules to a Java or Kotlin project",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "homepage": "https://github.com/barbulescu/archtests",
       "license": "Apache-2.0",
       "keywords": ["archunit", "konsist", "detekt", "kotlin", "architecture"]

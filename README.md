@@ -130,7 +130,7 @@ start the block with `# detekt: 2` or `// detekt: 2`. For a new version of detek
 ## Update `architecture-tests`
 
 Its skill is a copy from [archtests](https://github.com/barbulescu/archtests), taken at commit
-[`7757553`](https://github.com/barbulescu/archtests/tree/77575536cf722e74c1e60af63d5e4516a54d72c1/skills/architecture-tests). Change it there, then
+[`1bb3719`](https://github.com/barbulescu/archtests/tree/1bb371989ffafba84b341900945d4f850fc07722/skills/architecture-tests). Change it there, then
 copy `skills/architecture-tests` here again, update this commit and raise the plugin version.
 
 ## License
