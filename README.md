@@ -1,13 +1,14 @@
 # JVM plugins for GitHub Copilot
 
-A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Spring Boot, JUnit,
-ArchUnit, Konsist, detekt and JSpecify.
+A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Spring Boot, Spring
+Security, JUnit, ArchUnit, Konsist, detekt and JSpecify.
 
 | Plugin | What it does |
 |---|---|
 | [`java`](plugins/java) | Writes and reviews Java with the features its version supports, and upgrades Java step by step from 8 to 25 |
 | [`kotlin`](plugins/kotlin) | Writes and reviews Kotlin with the features its version supports, and upgrades Kotlin step by step from 1.4 to 2.5 |
 | [`spring-boot`](plugins/spring-boot) | Writes and reviews Spring Boot code with the features its version supports, and upgrades Spring Boot step by step from 2.0 to 4.2 |
+| [`spring-security`](plugins/spring-security) | Writes and reviews Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrades Spring Security step by step from 5.x to 7.2 |
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
 | [`archunit`](plugins/archunit) | Writes and reviews ArchUnit rules for Java and Kotlin that can really fail, and upgrades ArchUnit from 0.x to 1.5 |
 | [`konsist`](plugins/konsist) | Writes and reviews Konsist tests for Kotlin that can really fail, and upgrades Konsist from 0.13 to 1.0 |
@@ -77,6 +78,20 @@ java tests/spring-boot/VerifyVersions.java
 
 It reads the published Spring artifacts from Maven Central and compares them with the tables in the skills. It does not check the
 behavior described in the guides. To make it compile an example, start the Java block with `// boot: <version>`.
+
+## Update `spring-security`
+
+After a change to the version table, the feature table or an example, run the check with JDK 21 or newer:
+
+```bash
+java tests/spring-security/VerifyFeatures.java
+```
+
+It reads the published Spring Security, Spring Authorization Server and Spring Boot artifacts from Maven Central, and compares
+them with the tables in the skills and with what the upgrade guides call removed, new or changed in a patch. It compiles the Java
+and Kotlin examples. It does not check the behavior described in the guides; the guides say which versions that was tested on.
+To make it compile an example, start the block with `// security: <version>`, or `// security: <version> to <version>` for
+code that only works up to a version.
 
 ## Update `junit`
 
