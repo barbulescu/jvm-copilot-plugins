@@ -31,3 +31,5 @@ jobs:
       - run: java tests/simplify/VerifyDependencies.java
       - run: java tests/simplify/VerifyJava.java
       - run: $JAVA_HOME_21_X64/bin/java tests/simplify/VerifyKotlin.java
+      - run: java tests/maven/VerifyMaven.java
+      - run: $JAVA_HOME_21_X64/bin/java tests/gradle/VerifyGradle.java

@@ -1,12 +1,15 @@
 # JVM plugins for GitHub Copilot
 
-A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Spring Boot, Spring
-Security, JUnit, ArchUnit, Konsist, detekt and JSpecify, and a plugin that simplifies code and Maven dependencies.
+A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Maven and Gradle,
+Spring Boot, Spring Security, JUnit, ArchUnit, Konsist, detekt and JSpecify, and a plugin that simplifies code and Maven
+dependencies.
 
 | Plugin | What it does |
 |---|---|
 | [`java`](plugins/java) | Writes and reviews Java with the features its version supports, and upgrades Java step by step from 8 to 25 |
 | [`kotlin`](plugins/kotlin) | Writes and reviews Kotlin with the features its version supports, and upgrades Kotlin step by step from 1.4 to 2.5 |
+| [`maven`](plugins/maven) | Writes and reviews Maven builds and the Maven Wrapper with the practices the project's Maven version supports, finds the pitfalls that pass silently, and upgrades Maven step by step from 3.6 to 3.10 and 4.0 |
+| [`gradle`](plugins/gradle) | Writes and reviews Gradle builds in the Kotlin and Groovy DSL and the Gradle Wrapper with the practices the project's Gradle version supports, finds the pitfalls that pass silently, and upgrades Gradle step by step from 6 to 9 |
 | [`spring-boot`](plugins/spring-boot) | Writes and reviews Spring Boot code with the features its version supports, and upgrades Spring Boot step by step from 2.0 to 4.2 |
 | [`spring-security`](plugins/spring-security) | Writes and reviews Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrades Spring Security step by step from 5.x to 7.2 |
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
@@ -167,6 +170,34 @@ and Error Prone checks that the skill names. To make it compile an example, star
 `VerifyKotlin` does the same for `kotlin.md` and the Kotlin rows of `libraries.md`, with each language version from 1.4 to 2.5,
 and runs the claims with a Turkish default locale. It checks the compiler warnings for unused code and the detekt rules. For a new
 library or compiler version, change the versions and checksums in the files.
+
+## Update `maven`
+
+After a change to a table or an example, run the check with JDK 21 or newer:
+
+```bash
+java tests/maven/VerifyMaven.java
+```
+
+It reads Maven and its plugins from Maven Central and compares them with the skills: the Java each Maven version needs, the
+plugin versions Maven uses when the POM names none, and the Maven version each plugin needs. Then it runs real builds with
+Maven 3.6 to 4.0: the complete POM in `pom.md`, each pitfall, the upgrade steps and the wrapper. It also checks every link. It
+prints a NOTE when a newer Maven or plugin is out; for a new version, change the versions at the top of the file and in the
+skills. It downloads about 80 MB of Maven distributions into `$TMPDIR/verify-maven`, with its own local repository.
+
+## Update `gradle`
+
+Run the check with JDK 21 to 24, because Gradle 8.14 does not run on newer Java:
+
+```bash
+java tests/gradle/VerifyGradle.java
+```
+
+It compares the skills with the Gradle versions, the compatibility matrix, the upgrade guides and the release notes, and checks
+every link. Then it runs real builds with Gradle 8.14 and 9.9: the complete build in `practices.md`, twice for the
+configuration cache, each pitfall, the changes of the step to Gradle 9, and the wrapper. Gradle 6.9 and 7.6 need an older JDK;
+the entries tested on them say so, and the check does not repeat them. It downloads about 260 MB of Gradle distributions into
+`$TMPDIR/verify-gradle`, uses its own Gradle user home there, and stops its daemons at the end.
 
 ## Update `architecture-tests`
 
