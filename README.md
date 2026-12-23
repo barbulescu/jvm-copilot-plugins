@@ -45,7 +45,7 @@ copilot plugin update --all
 1. Create `plugins/<plugin>/plugin.json` and `plugins/<plugin>/skills/<skill>/SKILL.md`. The `name` in `SKILL.md`
    must match its folder.
 2. List the plugin in `.github/plugin/marketplace.json` with the same name, version and description.
-3. Run `python3 scripts/validate.py`.
+3. Run `kotlin scripts/validate.main.kts`.
 4. Try it locally: `copilot plugin marketplace add "$PWD"`, then install the plugin from it.
 
 When you change a plugin, raise its version in both files.
