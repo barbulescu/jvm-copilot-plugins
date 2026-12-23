@@ -1,7 +1,7 @@
 # JVM plugins for GitHub Copilot
 
 A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Spring Boot, Spring
-Security, JUnit, ArchUnit, Konsist, detekt and JSpecify.
+Security, JUnit, ArchUnit, Konsist, detekt and JSpecify, and a plugin that simplifies code and Maven dependencies.
 
 | Plugin | What it does |
 |---|---|
@@ -15,6 +15,7 @@ Security, JUnit, ArchUnit, Konsist, detekt and JSpecify.
 | [`detekt`](plugins/detekt) | Configures detekt 2.x so that its rules really run, writes custom rules, and upgrades from detekt 1.23 to 2.x |
 | [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package, or migrates to them from JSR-305, Spring and others, and verifies them with NullAway |
 | [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
+| [`simplify`](plugins/simplify) | Finds unused Maven dependencies and unused code, and simplifies Java and Kotlin code with the patterns its version supports, without changing what the code does |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -141,6 +142,31 @@ java tests/detekt/VerifyConfig.java
 It compares the tables in `to-2.0.md` with the default configurations of detekt 1.23.8 and 2.0.0-alpha.8. It runs the YAML examples
 and the custom rules: each active rule must report something for broken code, and nothing for clean code. To make it run an example,
 start the block with `# detekt: 2` or `// detekt: 2`. For a new version of detekt, change the versions and checksums in the file.
+
+## Update `simplify`
+
+After a change to a table or an example, run the three checks. The first runs on JDK 21 or newer, the second needs JDK 25 or
+newer, and the third JDK 21 to 24, because the Kotlin 1.9 compiler fails on 25:
+
+```bash
+java tests/simplify/VerifyDependencies.java
+java tests/simplify/VerifyJava.java
+java tests/simplify/VerifyKotlin.java
+```
+
+`VerifyDependencies` reads the published maven-dependency-plugin, ASM, Spring Boot and OpenRewrite artifacts from Maven Central,
+and compares them with the tables in `simplify-dependencies`: which Java versions each plugin version reads, which Spring Boot
+parent manages it, and when each parameter came. It does not run Maven; the analysis results in the skill say which versions they
+were tested on.
+
+`VerifyJava` compiles a probe for each row of the pattern tables in `java.md` and `libraries.md` with `--release` of the "Since"
+column and of the release before: the first must compile and the second must not. It runs each entry in "Behaves differently" and
+compares the result, with Guava, Commons Lang and Commons IO for the library rows. It also checks the OpenRewrite recipes, PMD rules
+and Error Prone checks that the skill names. To make it compile an example, start the Java block with `// java: <release>`.
+
+`VerifyKotlin` does the same for `kotlin.md` and the Kotlin rows of `libraries.md`, with each language version from 1.4 to 2.5,
+and runs the claims with a Turkish default locale. It checks the compiler warnings for unused code and the detekt rules. For a new
+library or compiler version, change the versions and checksums in the files.
 
 ## Update `architecture-tests`
 
