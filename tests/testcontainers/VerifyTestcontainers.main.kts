@@ -673,7 +673,8 @@ fun pitfalls() {
         val convert: (String) -> String = { source -> (if (one) toOne(source) else source).let { if (boot.startsWith("3.")) toBoot3(it) else it } }
         val sources = if (line == "3.3") probes.filterKeys { it.startsWith("Static") || it == "PostgresBase" || it.startsWith("DataJdbc") } else probes
         val dir = project("pitfalls-$boot", boot, "", springDependencies(boot, one), false, probeFiles(sources, convert))
-        val result = mvnTest(dir)
+        // Testcontainers $tc33 asks for Docker API 1.32, which Docker Engine 29 rejects: ask for 1.44, as $tc1 does.
+        val result = if (line == "3.3") exec(dir, mvn("-DargLine=-Dapi.version=1.44", "test")) else mvnTest(dir)
         val seen = observations(result.output)
         observed[line] = seen
 
