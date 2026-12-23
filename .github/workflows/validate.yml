@@ -36,3 +36,9 @@ jobs:
       - run: kotlin tests/maven/VerifyMaven.main.kts
       - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/gradle/VerifyGradle.main.kts
       - run: kotlin tests/wiremock/VerifyWireMock.main.kts
+      - run: kotlin tests/testcontainers/VerifyTestcontainers.main.kts
+      - run: kotlin tests/spring-test/VerifySpringTest.main.kts
+      - run: kotlin tests/spring-jdbc/VerifySpringJdbc.main.kts
+      - run: kotlin tests/spring-http-clients/VerifySpringHttpClients.main.kts
+      - run: kotlin tests/kafka/VerifyKafka.main.kts
+      - run: kotlin tests/observability/VerifyObservability.main.kts

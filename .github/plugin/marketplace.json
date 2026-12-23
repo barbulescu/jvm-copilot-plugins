@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, JUnit, WireMock, ArchUnit, Konsist, detekt and JSpecify, and simplifying code and Maven dependencies",
-    "version": "1.5.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, and simplifying code and Maven dependencies",
+    "version": "1.6.0"
   },
   "plugins": [
     {
@@ -55,6 +55,54 @@
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": ["wiremock", "http-mocking", "testing", "spring-boot", "kotlin", "upgrade", "migration"]
+    },
+    {
+      "name": "testcontainers",
+      "source": "./plugins/testcontainers",
+      "description": "Write and review Testcontainers tests in Java and Kotlin with JUnit and Spring Boot, with containers that live as long as the Spring context, avoid the pitfalls that pass silently or fail only in the whole suite, and upgrade Testcontainers to 1.21.4 and from 1.21 to 2.0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["testcontainers", "docker", "integration-testing", "spring-boot", "kotlin", "upgrade", "migration"]
+    },
+    {
+      "name": "spring-test",
+      "source": "./plugins/spring-test",
+      "description": "Write and review Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, avoid the pitfalls that pass silently or slow the suite, and upgrade from @MockBean to @MockitoBean and the tests from Spring Boot 3.5 to 4.x",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["spring-test", "spring-boot", "mockmvc", "mockito", "testing", "kotlin", "upgrade", "migration"]
+    },
+    {
+      "name": "spring-jdbc",
+      "source": "./plugins/spring-jdbc",
+      "description": "Write and review data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with JdbcClient and aggregates, avoid the pitfalls that lose data silently or fail only in production, and upgrade from JdbcTemplate to JdbcClient and from Spring Boot 3.5 to 4.x",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["spring-jdbc", "spring-data-jdbc", "jdbc", "sql", "postgresql", "spring-boot", "kotlin", "upgrade", "migration"]
+    },
+    {
+      "name": "spring-http-clients",
+      "source": "./plugins/spring-http-clients",
+      "description": "Write and review HTTP clients in Spring applications in Java and Kotlin with RestClient, HTTP interfaces and WebClient, avoid the pitfalls that hang threads or send the wrong request silently, and upgrade from RestTemplate and Feign to RestClient and from Spring Boot 3.5 to 4.x",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["spring-http-clients", "restclient", "resttemplate", "webclient", "http-interface", "feign", "spring-boot", "kotlin", "upgrade", "migration"]
+    },
+    {
+      "name": "kafka",
+      "source": "./plugins/kafka",
+      "description": "Write and review Apache Kafka code in Spring applications in Java and Kotlin with KafkaTemplate, @KafkaListener, dead-letter topics and retry topics, avoid the pitfalls that lose records or stop a consumer silently, and upgrade from Spring Boot 3.5 to 4.x with Spring for Apache Kafka 4 and kafka-clients 4",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["kafka", "spring-kafka", "kafka-clients", "messaging", "spring-boot", "kotlin", "upgrade", "migration"]
+    },
+    {
+      "name": "observability",
+      "source": "./plugins/observability",
+      "description": "Write and review metrics, traces and log correlation in Spring Boot applications in Java and Kotlin with Micrometer, the Observation API, Micrometer Tracing and OpenTelemetry, avoid the pitfalls that lose traces or flood the metrics backend silently, and upgrade from Spring Boot 3.5 to 4.x with the new starters and the renamed properties",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["observability", "micrometer", "opentelemetry", "tracing", "metrics", "otlp", "spring-boot", "kotlin", "upgrade", "migration"]
     },
     {
       "name": "archunit",

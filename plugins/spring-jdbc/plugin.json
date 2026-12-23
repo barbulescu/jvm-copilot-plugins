@@ -1,0 +1,9 @@
+{
+  "name": "spring-jdbc",
+  "description": "Write and review data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with JdbcClient and aggregates, avoid the pitfalls that lose data silently or fail only in production, and upgrade from JdbcTemplate to JdbcClient and from Spring Boot 3.5 to 4.x",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["spring-jdbc", "spring-data-jdbc", "jdbc", "sql", "postgresql", "spring-boot", "kotlin", "upgrade", "migration"]
+}

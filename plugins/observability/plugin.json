@@ -1,0 +1,9 @@
+{
+  "name": "observability",
+  "description": "Write and review metrics, traces and log correlation in Spring Boot applications in Java and Kotlin with Micrometer, the Observation API, Micrometer Tracing and OpenTelemetry, avoid the pitfalls that lose traces or flood the metrics backend silently, and upgrade from Spring Boot 3.5 to 4.x with the new starters and the renamed properties",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["observability", "micrometer", "opentelemetry", "tracing", "metrics", "otlp", "spring-boot", "kotlin", "upgrade", "migration"]
+}

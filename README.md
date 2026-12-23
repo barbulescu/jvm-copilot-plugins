@@ -1,8 +1,9 @@
 # JVM plugins for GitHub Copilot
 
 A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Maven and Gradle,
-Spring Boot, Spring Security, JUnit, WireMock, ArchUnit, Konsist, detekt and JSpecify, and a plugin that simplifies code and Maven
-dependencies.
+Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with
+Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, and a plugin that simplifies
+code and Maven dependencies.
 
 | Plugin | What it does |
 |---|---|
@@ -14,6 +15,12 @@ dependencies.
 | [`spring-security`](plugins/spring-security) | Writes and reviews Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrades Spring Security step by step from 5.x to 7.2 |
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
 | [`wiremock`](plugins/wiremock) | Writes and reviews WireMock tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently, and upgrades WireMock from 2.x to 3.x, from Spring Cloud Contract WireMock, and toward 4.0 |
+| [`testcontainers`](plugins/testcontainers) | Writes and reviews Testcontainers tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently or fail only in the whole suite, and upgrades Testcontainers to 1.21.4 and from 1.21 to 2.0 |
+| [`spring-test`](plugins/spring-test) | Writes and reviews Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, finds the pitfalls that pass silently or slow the suite, and upgrades from `@MockBean` to `@MockitoBean` and the tests from Spring Boot 3.5 to 4.x |
+| [`spring-jdbc`](plugins/spring-jdbc) | Writes and reviews data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with `JdbcClient` and aggregates, finds the pitfalls that lose data silently or fail only in production, and upgrades from `JdbcTemplate` to `JdbcClient` and from Spring Boot 3.5 to 4.x |
+| [`spring-http-clients`](plugins/spring-http-clients) | Writes and reviews HTTP clients in Spring applications in Java and Kotlin with `RestClient`, HTTP interfaces and `WebClient`, finds the pitfalls that hang threads or send the wrong request silently, and upgrades from `RestTemplate` and Feign to `RestClient` and from Spring Boot 3.5 to 4.x |
+| [`kafka`](plugins/kafka) | Writes and reviews Apache Kafka code in Spring applications in Java and Kotlin with `KafkaTemplate`, `@KafkaListener`, dead-letter topics and retry topics, finds the pitfalls that lose records or stop a consumer silently, and upgrades from Spring Boot 3.5 to 4.x with Spring for Apache Kafka 4 and kafka-clients 4 |
+| [`observability`](plugins/observability) | Writes and reviews metrics, traces and log correlation in Spring Boot applications in Java and Kotlin with Micrometer, the Observation API, Micrometer Tracing and OpenTelemetry, finds the pitfalls that lose traces or flood the metrics backend silently, and upgrades from Spring Boot 3.5 to 4.x with the new starters and the renamed properties |
 | [`archunit`](plugins/archunit) | Writes and reviews ArchUnit rules for Java and Kotlin that can really fail, and upgrades ArchUnit from 0.x to 1.5 |
 | [`konsist`](plugins/konsist) | Writes and reviews Konsist tests for Kotlin that can really fail, and upgrades Konsist from 0.13 to 1.0 |
 | [`detekt`](plugins/detekt) | Configures detekt 2.x so that its rules really run, writes custom rules, and upgrades from detekt 1.23 to 2.x |
@@ -135,6 +142,99 @@ pitfall and upgrade entry on WireMock 2.35, 3.13 and 4.0 beta. Then it builds Sp
 WireMock artifacts, the Spring Boot example, and Spring Cloud Contract next to WireMock 3. It also checks every link. It prints
 a NOTE when a newer version is out. It downloads WireMock, JUnit, a Kotlin compiler and Maven into `$TMPDIR/verify-wiremock`,
 with its own local Maven repository.
+
+## Update `testcontainers`
+
+After a change to a table or an example, run the check with JDK 21 or newer and a Docker environment:
+
+```bash
+kotlin tests/testcontainers/VerifyTestcontainers.main.kts
+```
+
+It reads Testcontainers and the Spring Boot BOMs from Maven Central and compares them with the skills, and it reads the
+Testcontainers JARs: the module classes, their type parameters, constructors and deprecations, JUnit 4, the Ryuk image and the
+Docker API version. Then it builds Maven projects: the examples in `patterns.md` in Java and Kotlin on Spring Boot 4.2 and 3.5
+with Testcontainers 2.0 and 1.21, a probe for each pitfall on Spring Boot 3.3, 3.5 and 4.2, and the build and compile errors of
+`to-2.0.md`. It also checks every link. It prints a NOTE when a newer version is out. It needs Docker, or Podman with
+`DOCKER_HOST` set, and pulls `postgres:17-alpine`, `redis:7-alpine` and `nginx:1.29-alpine`. It downloads Maven into
+`$TMPDIR/verify-testcontainers`, with its own local Maven repository.
+
+## Update `spring-test`
+
+After a change to a table or an example, run the check with JDK 21 or newer:
+
+```bash
+kotlin tests/spring-test/VerifySpringTest.main.kts
+```
+
+It reads the Spring Boot BOMs from Maven Central and compares them with the skills, and it reads the Spring Framework and
+Spring Boot test JARs: the version in which each feature came, the packages of the test slices in Spring Boot 3.5, 4.0 and
+4.2, the test starters, the annotation attributes and the deprecations. Then it builds Maven projects: the examples in
+`patterns.md` in Java and Kotlin on Spring Boot 4.2 and 3.5, a probe for each pitfall and each change in behavior on Spring
+Boot 3.5 and 4.2, and the compile errors of `to-4.0.md`. It also checks every link. It prints a NOTE when a newer version is
+out. It downloads Maven into `$TMPDIR/verify-spring-test`, with its own local Maven repository.
+
+## Update `spring-jdbc`
+
+After a change to a table or an example, run the check with JDK 21 or newer and a Docker environment:
+
+```bash
+kotlin tests/spring-jdbc/VerifySpringJdbc.main.kts
+```
+
+It reads the Spring Boot and Spring Data BOMs from Maven Central and compares them with the skills, and it reads the Spring
+JDBC, Spring Data JDBC and Spring Boot JARs: the version in which each feature came and the packages of Spring Boot 3.5,
+4.0 and 4.2. Then it builds Maven projects against PostgreSQL in a container: the examples in `patterns.md` and
+`to-jdbc-client.md` in Java and Kotlin on Spring Boot 4.2 and 3.5, a probe for each pitfall on Spring Boot 3.5 and 4.2,
+and Flyway and Liquibase with and without their starters. It also checks every link. It prints a NOTE when a newer version
+is out. It needs Docker, or Podman with `DOCKER_HOST` set, and pulls `postgres:17-alpine`. It downloads Maven into
+`$TMPDIR/verify-spring-jdbc`, with its own local Maven repository.
+
+## Update `spring-http-clients`
+
+After a change to a table or an example, run the check with JDK 21 or newer:
+
+```bash
+kotlin tests/spring-http-clients/VerifySpringHttpClients.main.kts
+```
+
+It reads the Spring Boot BOMs from Maven Central and compares them with the skills, and it reads the Spring Framework and
+Spring Boot JARs and their configuration metadata: the version in which each feature came, the properties and the
+packages of Spring Boot 3.5, 4.0 and 4.2. Then it builds Maven projects: the examples in `patterns.md` and
+`to-rest-client.md` in Java and Kotlin on Spring Boot 4.2 and 3.5, against `MockRestServiceServer` and WireMock, a probe
+for each pitfall on Spring Boot 3.5 and 4.2 against a JDK `HttpServer`, and a probe for each change of the upgrade. It
+also checks every link. It prints a NOTE when a newer version is out. It downloads Maven into
+`$TMPDIR/verify-spring-http-clients`, with its own local Maven repository.
+
+## Update `kafka`
+
+After a change to a table or an example, run the check with JDK 21 or newer:
+
+```bash
+kotlin tests/kafka/VerifyKafka.main.kts
+```
+
+It reads the Spring Boot BOMs from Maven Central and compares them with the skills, and it reads the Spring for Apache
+Kafka, kafka-clients and Spring Boot JARs: the version in which each feature came, the classes and the properties of
+Spring Boot 3.5 and 4.2, and the defaults of the producer. Then it builds Maven projects against an embedded broker:
+the examples in `patterns.md` in Java and Kotlin on Spring Boot 4.2 and 3.5, a probe for each pitfall on Spring Boot
+3.5 and 4.2, and a probe for each change of the upgrade. It also checks every link. It prints a NOTE when a newer
+version is out. It downloads Maven into `$TMPDIR/verify-kafka`, with its own local Maven repository.
+
+## Update `observability`
+
+After a change to a table or an example, run the check with JDK 21 or newer:
+
+```bash
+kotlin tests/observability/VerifyObservability.main.kts
+```
+
+It reads the Spring Boot BOMs from Maven Central and compares them with the skills, and it reads the Spring Boot JARs
+and POMs: the version in which each feature came, the classes, the starters and the properties of Spring Boot 3.5 and
+4.2. Then it builds Maven projects: the examples in `patterns.md` in Java and Kotlin on Spring Boot 4.2 and 3.5, a
+probe for each pitfall on Spring Boot 3.5 and 4.2, and a probe for each change of the upgrade. It also checks every
+link. It prints a NOTE when a newer version is out. It downloads Maven into `$TMPDIR/verify-observability`, with its
+own local Maven repository.
 
 ## Update `archunit`
 

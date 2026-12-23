@@ -1,0 +1,9 @@
+{
+  "name": "spring-http-clients",
+  "description": "Write and review HTTP clients in Spring applications in Java and Kotlin with RestClient, HTTP interfaces and WebClient, avoid the pitfalls that hang threads or send the wrong request silently, and upgrade from RestTemplate and Feign to RestClient and from Spring Boot 3.5 to 4.x",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["spring-http-clients", "restclient", "resttemplate", "webclient", "http-interface", "feign", "spring-boot", "kotlin", "upgrade", "migration"]
+}
