@@ -8,7 +8,7 @@ needs compiled classes: run it after `test-compile` or in the `verify` phase. `a
 
 The plugin reads class files with the ASM library. An older ASM does not know newer Java versions and stops the build.
 The plugin POM can set a newer ASM than its analyzer library brings: 3.1.2 and 3.2.0 do.
-`tests/simplify/VerifyDependencies.java` in the repository of this plugin checks this table against Maven Central.
+`tests/simplify/VerifyDependencies.main.kts` in the repository of this plugin checks this table against Maven Central.
 
 | maven-dependency-plugin | Reads classes up to Java | Spring Boot parent with this version |
 |---|---|---|

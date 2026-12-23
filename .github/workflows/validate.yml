@@ -22,17 +22,17 @@ jobs:
           java-version: |
             21
             25
-      - run: java tests/java/VerifyFeatures.java
-      - run: $JAVA_HOME_21_X64/bin/java tests/kotlin/VerifyFeatures.java
-      - run: java tests/spring-boot/VerifyVersions.java
-      - run: java tests/spring-security/VerifyFeatures.java
-      - run: java tests/junit/VerifyFeatures.java
-      - run: java tests/archunit/VerifyFeatures.java
-      - run: java tests/konsist/VerifyFeatures.java
-      - run: java tests/detekt/VerifyConfig.java
-      - run: java tests/simplify/VerifyDependencies.java
-      - run: java tests/simplify/VerifyJava.java
-      - run: $JAVA_HOME_21_X64/bin/java tests/simplify/VerifyKotlin.java
-      - run: java tests/maven/VerifyMaven.java
-      - run: $JAVA_HOME_21_X64/bin/java tests/gradle/VerifyGradle.java
-      - run: java tests/wiremock/VerifyWireMock.java
+      - run: kotlin tests/java/VerifyFeatures.main.kts
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/kotlin/VerifyFeatures.main.kts
+      - run: kotlin tests/spring-boot/VerifyVersions.main.kts
+      - run: kotlin tests/spring-security/VerifyFeatures.main.kts
+      - run: kotlin tests/junit/VerifyFeatures.main.kts
+      - run: kotlin tests/archunit/VerifyFeatures.main.kts
+      - run: kotlin tests/konsist/VerifyFeatures.main.kts
+      - run: kotlin tests/detekt/VerifyConfig.main.kts
+      - run: kotlin tests/simplify/VerifyDependencies.main.kts
+      - run: kotlin tests/simplify/VerifyJava.main.kts
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/simplify/VerifyKotlin.main.kts
+      - run: kotlin tests/maven/VerifyMaven.main.kts
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/gradle/VerifyGradle.main.kts
+      - run: kotlin tests/wiremock/VerifyWireMock.main.kts

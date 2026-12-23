@@ -1,6 +1,6 @@
 # Configuration
 
-Tested with detekt 2.0.0-alpha.8. `tests/detekt/VerifyConfig.java` in the repository of this plugin runs the YAML examples: each
+Tested with detekt 2.0.0-alpha.8. `tests/detekt/VerifyConfig.main.kts` in the repository of this plugin runs the YAML examples: each
 active rule must report something for broken code, and nothing for clean code.
 
 ## Contents

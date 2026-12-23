@@ -1,7 +1,7 @@
 # Konsist features by version
 
 "Since" is the first minor version that has the feature in its last patch. 1.0 means 1.0.0-beta.1, a pre-release.
-`tests/konsist/VerifyFeatures.java` in the repository of this plugin checks both tables against the published artifacts.
+`tests/konsist/VerifyFeatures.main.kts` in the repository of this plugin checks both tables against the published artifacts.
 
 ## What it needs
 

@@ -1,6 +1,6 @@
 # ArchUnit features by version
 
-"Since" is the first minor version that has the feature in its last patch. `tests/archunit/VerifyFeatures.java` in the repository
+"Since" is the first minor version that has the feature in its last patch. `tests/archunit/VerifyFeatures.main.kts` in the repository
 of this plugin checks both tables against the published artifacts.
 
 ## Newest Java version it can read

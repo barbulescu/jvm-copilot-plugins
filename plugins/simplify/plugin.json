@@ -1,7 +1,7 @@
 {
   "name": "simplify",
   "description": "Find unused Maven dependencies and unused code, and simplify Java and Kotlin code with the patterns its version supports, without changing what the code does",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

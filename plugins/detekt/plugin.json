@@ -1,7 +1,7 @@
 {
   "name": "detekt",
   "description": "Configure, run and review detekt 2.x in Kotlin projects so that its rules really run, write custom rules with the Kotlin Analysis API, and upgrade from detekt 1.23 to 2.x",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

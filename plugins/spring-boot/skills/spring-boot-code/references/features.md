@@ -1,6 +1,6 @@
 # Spring Boot features by version
 
-"Since" is the first Spring Boot version that has the feature. `tests/spring-boot/VerifyVersions.java` in the repository
+"Since" is the first Spring Boot version that has the feature. `tests/spring-boot/VerifyVersions.main.kts` in the repository
 of this plugin checks it against the published artifacts.
 
 ## Configuration and runtime

@@ -1,6 +1,6 @@
 # Custom rules
 
-Tested with detekt 2.0.0-alpha.8 and Kotlin 2.5.0. `tests/detekt/VerifyConfig.java` in the repository of this plugin compiles the
+Tested with detekt 2.0.0-alpha.8 and Kotlin 2.5.0. `tests/detekt/VerifyConfig.main.kts` in the repository of this plugin compiles the
 example and runs it.
 
 ## First: is a custom rule needed?

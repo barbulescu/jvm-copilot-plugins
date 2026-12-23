@@ -1,7 +1,7 @@
 # Simpler Kotlin
 
 "Since" is the first language and API version that compiles the new code; 1.4 means 1.4 or earlier.
-`tests/simplify/VerifyKotlin.java` in the repository of this plugin compiles each new form with that version and the
+`tests/simplify/VerifyKotlin.main.kts` in the repository of this plugin compiles each new form with that version and the
 version before, from 1.4 to 2.5. It also runs each entry of "Behaves differently", with a Turkish default locale.
 
 **"Nothing" means: the same result, the same exceptions, the same order.** All other entries are changes that a test can

@@ -1,6 +1,6 @@
 # Simpler Java
 
-"Since" is the first Java version that compiles the new code; 8 means 8 or older. `tests/simplify/VerifyJava.java` in the
+"Since" is the first Java version that compiles the new code; 8 means 8 or older. `tests/simplify/VerifyJava.main.kts` in the
 repository of this plugin compiles each new form with `--release` of that version and of the version before. It also runs
 each entry of "Behaves differently" on JDK 25, apart from the few that link to the Javadoc.
 

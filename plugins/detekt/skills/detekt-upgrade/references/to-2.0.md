@@ -1,6 +1,6 @@
 # detekt 1.23 to 2.0
 
-Written for 1.23.8 and 2.0.0-alpha.8. `tests/detekt/VerifyConfig.java` in the repository of this plugin compares the tables for
+Written for 1.23.8 and 2.0.0-alpha.8. `tests/detekt/VerifyConfig.main.kts` in the repository of this plugin compares the tables for
 `detekt.yml` with both published versions.
 
 ## Contents

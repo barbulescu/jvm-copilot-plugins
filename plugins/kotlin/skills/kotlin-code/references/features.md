@@ -1,7 +1,7 @@
 # Kotlin features by version
 
 "Since" is the first language version where the feature works **without** a compiler flag or `@OptIn`. Each entry was
-checked by compiling it with every language version from 1.4 to 2.5 (`tests/kotlin/VerifyFeatures.java`). 1.4 means 1.4
+checked by compiling it with every language version from 1.4 to 2.5 (`tests/kotlin/VerifyFeatures.main.kts`). 1.4 means 1.4
 or earlier.
 
 ## Language

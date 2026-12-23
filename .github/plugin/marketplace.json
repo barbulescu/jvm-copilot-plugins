@@ -12,7 +12,7 @@
       "name": "java",
       "source": "./plugins/java",
       "description": "Write and review Java with the features its version supports, and upgrade Java step by step from 8 to 25",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["java", "jdk", "upgrade", "migration", "clean-code"]
     },
@@ -20,7 +20,7 @@
       "name": "kotlin",
       "source": "./plugins/kotlin",
       "description": "Write and review Kotlin with the features its version supports, and upgrade Kotlin step by step from 1.4 to 2.5",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["kotlin", "k2", "upgrade", "migration", "clean-code"]
     },
@@ -28,7 +28,7 @@
       "name": "spring-boot",
       "source": "./plugins/spring-boot",
       "description": "Write and review Spring Boot code with the features its version supports, and upgrade Spring Boot step by step from 2.0 to 4.2",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "keywords": ["spring-boot", "spring", "spring-security", "upgrade", "migration", "clean-code"]
     },
@@ -36,7 +36,7 @@
       "name": "spring-security",
       "source": "./plugins/spring-security",
       "description": "Write and review Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrade Spring Security step by step from 5.x to 7.2",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["spring-security", "oauth2", "token-exchange", "kotlin", "upgrade", "migration"]
     },
@@ -44,7 +44,7 @@
       "name": "junit",
       "source": "./plugins/junit",
       "description": "Write and review JUnit tests in Java and Kotlin with the features the project's version supports, and migrate from JUnit 4 to 5 and from 5 to 6",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["junit", "junit5", "junit6", "kotlin", "testing", "migration", "openrewrite", "clean-code"]
     },
@@ -60,7 +60,7 @@
       "name": "archunit",
       "source": "./plugins/archunit",
       "description": "Write and review ArchUnit rules for Java and Kotlin that can really fail, with the features the project's version supports, and upgrade ArchUnit from 0.x to 1.5",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["archunit", "architecture", "testing", "junit", "kotlin", "upgrade", "migration", "clean-code"]
     },
@@ -68,7 +68,7 @@
       "name": "konsist",
       "source": "./plugins/konsist",
       "description": "Write and review Konsist rules for Kotlin projects that can really fail, with the features the project's version supports, and upgrade Konsist from 0.13 to 1.0",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["konsist", "kotlin", "architecture", "testing", "gradle", "upgrade", "migration", "clean-code"]
     },
@@ -76,7 +76,7 @@
       "name": "detekt",
       "source": "./plugins/detekt",
       "description": "Configure, run and review detekt 2.x in Kotlin projects so that its rules really run, write custom rules with the Kotlin Analysis API, and upgrade from detekt 1.23 to 2.x",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["detekt", "kotlin", "static-analysis", "gradle", "maven", "upgrade", "migration", "clean-code"]
     },
@@ -100,7 +100,7 @@
       "name": "simplify",
       "source": "./plugins/simplify",
       "description": "Find unused Maven dependencies and unused code, and simplify Java and Kotlin code with the patterns its version supports, without changing what the code does",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["simplify", "dead-code", "unused-dependencies", "maven", "refactoring", "kotlin"]
     },

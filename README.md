@@ -50,12 +50,23 @@ copilot plugin update --all
 
 When you change a plugin, raise its version in both files.
 
+## Run the checks
+
+The checks below are Kotlin scripts in `tests`. Run them from the repository root with the `kotlin` command of Kotlin 2.2 or
+newer. A script runs on the JDK that `JAVA_HOME` names, so "with JDK 21 to 24" means, for example:
+
+```bash
+JAVA_HOME=/path/to/jdk-21 kotlin tests/gradle/VerifyGradle.main.kts
+```
+
+A script stops at once with a message when the JDK does not fit.
+
 ## Update `java`
 
 After a change to the feature table or an example, run the check with JDK 25 or newer:
 
 ```bash
-java tests/java/VerifyFeatures.java
+kotlin tests/java/VerifyFeatures.main.kts
 ```
 
 It compiles each feature against every Java version from 8 up to the JDK you run it with, and compares the result with
@@ -66,7 +77,7 @@ It compiles each feature against every Java version from 8 up to the JDK you run
 After a change to the feature table or an example, run the check with JDK 17 to 24:
 
 ```bash
-java tests/kotlin/VerifyFeatures.java
+kotlin tests/kotlin/VerifyFeatures.main.kts
 ```
 
 It downloads three Kotlin compilers from Maven Central, compiles each feature with every language version from 1.4 to 2.5,
@@ -78,7 +89,7 @@ and compares the result with `features.md`. To make it compile an example, start
 After a change to the version table, the feature table or an example, run the check with JDK 21 or newer:
 
 ```bash
-java tests/spring-boot/VerifyVersions.java
+kotlin tests/spring-boot/VerifyVersions.main.kts
 ```
 
 It reads the published Spring artifacts from Maven Central and compares them with the tables in the skills. It does not check the
@@ -89,7 +100,7 @@ behavior described in the guides. To make it compile an example, start the Java 
 After a change to the version table, the feature table or an example, run the check with JDK 21 or newer:
 
 ```bash
-java tests/spring-security/VerifyFeatures.java
+kotlin tests/spring-security/VerifyFeatures.main.kts
 ```
 
 It reads the published Spring Security, Spring Authorization Server and Spring Boot artifacts from Maven Central, and compares
@@ -103,7 +114,7 @@ code that only works up to a version.
 After a change to the feature tables or an example, run the check with JDK 21 or newer:
 
 ```bash
-java tests/junit/VerifyFeatures.java
+kotlin tests/junit/VerifyFeatures.main.kts
 ```
 
 It downloads JUnit 5.3 to 6.1 and a Kotlin compiler from Maven Central, compares the published classes with `features.md`, and
@@ -115,7 +126,7 @@ or Kotlin block with `// junit: <version>`.
 After a change to a table or an example, run the check with JDK 21 or newer:
 
 ```bash
-java tests/wiremock/VerifyWireMock.java
+kotlin tests/wiremock/VerifyWireMock.main.kts
 ```
 
 It reads WireMock, `wiremock-spring-boot`, Spring Cloud Contract and the Spring Cloud release trains from Maven Central and
@@ -130,7 +141,7 @@ with its own local Maven repository.
 After a change to the feature tables or an example, run the check with JDK 21 or newer:
 
 ```bash
-java tests/archunit/VerifyFeatures.java
+kotlin tests/archunit/VerifyFeatures.main.kts
 ```
 
 It downloads ArchUnit 0.22 to 1.5 from Maven Central, compares the published classes with `features.md`, and checks which Java
@@ -143,7 +154,7 @@ broken code. It does not check the behavior described in the guides. To make it 
 After a change to the feature tables or an example, run the check with JDK 21 or newer:
 
 ```bash
-java tests/konsist/VerifyFeatures.java
+kotlin tests/konsist/VerifyFeatures.main.kts
 ```
 
 It downloads Konsist 0.15 to 1.0 from Maven Central and compares the published classes with `features.md`. It compiles the examples
@@ -155,7 +166,7 @@ broken code. To make it run an example, start the Kotlin block with `// konsist:
 After a change to a table for `detekt.yml` or an example, run the check with JDK 21 or newer:
 
 ```bash
-java tests/detekt/VerifyConfig.java
+kotlin tests/detekt/VerifyConfig.main.kts
 ```
 
 It compares the tables in `to-2.0.md` with the default configurations of detekt 1.23.8 and 2.0.0-alpha.8. It runs the YAML examples
@@ -168,9 +179,9 @@ After a change to a table or an example, run the three checks. The first runs on
 newer, and the third JDK 21 to 24, because the Kotlin 1.9 compiler fails on 25:
 
 ```bash
-java tests/simplify/VerifyDependencies.java
-java tests/simplify/VerifyJava.java
-java tests/simplify/VerifyKotlin.java
+kotlin tests/simplify/VerifyDependencies.main.kts
+kotlin tests/simplify/VerifyJava.main.kts
+kotlin tests/simplify/VerifyKotlin.main.kts
 ```
 
 `VerifyDependencies` reads the published maven-dependency-plugin, ASM, Spring Boot and OpenRewrite artifacts from Maven Central,
@@ -192,7 +203,7 @@ library or compiler version, change the versions and checksums in the files.
 After a change to a table or an example, run the check with JDK 21 or newer:
 
 ```bash
-java tests/maven/VerifyMaven.java
+kotlin tests/maven/VerifyMaven.main.kts
 ```
 
 It reads Maven and its plugins from Maven Central and compares them with the skills: the Java each Maven version needs, the
@@ -206,7 +217,7 @@ skills. It downloads about 80 MB of Maven distributions into `$TMPDIR/verify-mav
 Run the check with JDK 21 to 24, because Gradle 8.14 does not run on newer Java:
 
 ```bash
-java tests/gradle/VerifyGradle.java
+kotlin tests/gradle/VerifyGradle.main.kts
 ```
 
 It compares the skills with the Gradle versions, the compatibility matrix, the upgrade guides and the release notes, and checks

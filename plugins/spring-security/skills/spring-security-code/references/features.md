@@ -1,6 +1,6 @@
 # Spring Security features by version
 
-"Since" is the first Spring Security version that has the feature. `tests/spring-security/VerifyFeatures.java` in the
+"Since" is the first Spring Security version that has the feature. `tests/spring-security/VerifyFeatures.main.kts` in the
 repository of this plugin checks it against the published artifacts. Spring Boot 2.0 to 2.7 brings Spring Security 5.0
 to 5.7, Spring Boot 3.0 to 3.5 brings 6.0 to 6.5, and Spring Boot 4.0 to 4.2 brings 7.0 to 7.2. The table in
 spring-security-upgrade has the details.

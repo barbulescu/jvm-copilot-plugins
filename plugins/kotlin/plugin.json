@@ -1,7 +1,7 @@
 {
   "name": "kotlin",
   "description": "Write and review Kotlin with the features its version supports, and upgrade Kotlin step by step from 1.4 to 2.5",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

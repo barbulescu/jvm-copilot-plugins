@@ -1,6 +1,6 @@
 # JUnit features by version
 
-"Since" is the first minor version that has the feature in its last patch. `tests/junit/VerifyFeatures.java` in the repository
+"Since" is the first minor version that has the feature in its last patch. `tests/junit/VerifyFeatures.main.kts` in the repository
 of this plugin checks it against the published artifacts. If a feature is not listed, read `@since` in its Javadoc.
 
 ## Writing tests
