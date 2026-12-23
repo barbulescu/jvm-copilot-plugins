@@ -15,7 +15,7 @@ Each entry was tested on the versions in the last column. The test of this skill
 
 | Pitfall | What happens | Fix | Tested on |
 |---|---|---|---|
-| A static `@Container` with `@ServiceConnection` in a base class of several `@SpringBootTest` classes | The extension stops the container after the first class and starts it again on a new port. Spring reuses the cached context, which still points to the old port: `Connection to localhost:41469 refused` | Container beans in a `@TestConfiguration`, or `@ImportTestcontainers`: they live as long as the context | Boot 3.3, Boot 3.5, Boot 4.2 |
+| A static `@Container` with `@ServiceConnection` in a base class of several `@SpringBootTest` classes | The extension stops the container after the first class and starts it again on a new port. Spring reuses the cached context, which still points to the old port: `Failed to obtain JDBC Connection` | Container beans in a `@TestConfiguration`, or `@ImportTestcontainers`: they live as long as the context | Boot 3.3, Boot 3.5, Boot 4.2 |
 | `@Container` on a field without `static` | A new container for each test method: slow, and the data of one test is gone in the next | `static` | 1.21, 2.0 |
 | Container beans and test classes with different setups | Each context starts its own containers. 20 setups are 20 databases | The same setup for the test classes, or `@ImportTestcontainers` with static fields | Boot 3.5, Boot 4.2 |
 
@@ -28,4 +28,4 @@ Each entry was tested on the versions in the last column. The test of this skill
 | `latest`, or an image without a tag | Another version of the database on each machine, and after each release | A fixed tag, the one production runs | Rule |
 | A fixed host port, such as `5432` in the properties | Fails when the port is taken, and when two builds run on one agent | `getMappedPort`, `getJdbcUrl`, `@ServiceConnection` | Rule |
 
-`Connection to localhost:41469 refused` shows the old port of the container; the number changes with each run.
+The cause is often `Connection to localhost:41469 refused`, with the old port of the container; the number changes with each run.

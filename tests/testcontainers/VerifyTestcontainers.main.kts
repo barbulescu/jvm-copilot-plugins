@@ -425,6 +425,9 @@ fun staticTest(name: String) = """
 
         @Test
         void query() {
+            System.out.println("OBSERVE $name container-port=" + postgres.getMappedPort(5432));
+            String url = ((com.zaxxer.hikari.HikariDataSource) jdbc.getDataSource()).getJdbcUrl();
+            System.out.println("OBSERVE $name context-port=" + java.net.URI.create(url.substring("jdbc:".length())).getPort());
             System.out.println("OBSERVE $name result=" + jdbc.queryForObject("select 1", Integer.class));
         }
     }
@@ -681,11 +684,24 @@ fun pitfalls() {
         // A static @Container under the context cache: one class passes, the other connects to the old port.
         val first = report(dir, "StaticFirstTest", "probe")
         val second = report(dir, "StaticSecondTest", "probe")
-        val refused = Regex("Connection to localhost:\\d+ refused")
+        val (passing, failing) = if (passed(first)) "StaticFirstTest" to "StaticSecondTest" else "StaticSecondTest" to "StaticFirstTest"
+        val failed = if (passed(first)) second else first
         check(
-            (passed(first) && refused.containsMatchIn(second)) || (passed(second) && refused.containsMatchIn(first)),
-            "On Spring Boot $boot, the second class with a static @Container should fail with '$refused':\n${result.tail()}",
+            passed(first) != passed(second) && "Failed to obtain JDBC Connection" in failed,
+            "On Spring Boot $boot, the second class with a static @Container should fail with 'Failed to obtain JDBC Connection':\n${result.tail()}",
         )
+        val ports = seen.filterKeys { it.startsWith("Static") && it.endsWith("-port") }
+        check(
+            seen["$failing context-port"] != null && seen["$failing context-port"] == seen["$passing container-port"] &&
+                seen["$failing context-port"] != seen["$failing container-port"],
+            "On Spring Boot $boot, the second class should still use the port of the first container: $ports",
+        )
+        // The cause depends on the Docker host: Podman refuses the old port.
+        val refused = Regex("Connection to localhost:\\d+ refused")
+        if (!refused.containsMatchIn(failed)) {
+            val causes = Regex("Caused by: ([^\\n]+)").findAll(failed).map { it.groupValues[1].take(240) }.distinct().toList()
+            notes += "On Spring Boot $boot, the second class failed without '$refused', ports $ports, causes: $causes"
+        }
 
         // @DataJdbcTest and a container with H2 on the class path.
         val replaced = if (line == "3.3") "H2" else "PostgreSQL"
@@ -705,6 +721,7 @@ fun pitfalls() {
         val reuse = quote(pitfalls, "Testcontainers logs ")
         check(reuse in result.output && seen["reuse running"] == "true", "On Spring Boot $boot, withReuse(true) should log: $reuse")
     }
+    check("old port: `Failed to obtain JDBC Connection`" in pitfalls, "pitfalls.md should quote: Failed to obtain JDBC Connection")
     testedOn(pitfallsFile, "A static `@Container` with `@ServiceConnection`", "3.3", "3.5", "4.2")
     testedOn(pitfallsFile, "`@DataJdbcTest`, `@DataJpaTest` or `@JdbcTest`", "3.3", "3.5", "4.2")
     testedOn(pitfallsFile, "`@Container` on a field without `static`", "1.21", "2.0")

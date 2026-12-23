@@ -1,7 +1,7 @@
 {
   "name": "testcontainers",
   "description": "Write and review Testcontainers tests in Java and Kotlin with JUnit and Spring Boot, with containers that live as long as the Spring context, avoid the pitfalls that pass silently or fail only in the whole suite, and upgrade Testcontainers to 1.21.4 and from 1.21 to 2.0",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",
