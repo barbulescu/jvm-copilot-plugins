@@ -33,3 +33,4 @@ jobs:
       - run: $JAVA_HOME_21_X64/bin/java tests/simplify/VerifyKotlin.java
       - run: java tests/maven/VerifyMaven.java
       - run: $JAVA_HOME_21_X64/bin/java tests/gradle/VerifyGradle.java
+      - run: java tests/wiremock/VerifyWireMock.java

@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, JUnit, ArchUnit, Konsist, detekt and JSpecify, and simplifying code and Maven dependencies",
-    "version": "1.4.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, JUnit, WireMock, ArchUnit, Konsist, detekt and JSpecify, and simplifying code and Maven dependencies",
+    "version": "1.5.0"
   },
   "plugins": [
     {
@@ -47,6 +47,14 @@
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": ["junit", "junit5", "junit6", "kotlin", "testing", "migration", "openrewrite", "clean-code"]
+    },
+    {
+      "name": "wiremock",
+      "source": "./plugins/wiremock",
+      "description": "Write and review WireMock tests in Java and Kotlin with JUnit and Spring Boot, with the features the project's WireMock version supports, avoid the pitfalls that pass silently, and upgrade WireMock from 2.x to 3.x, from Spring Cloud Contract WireMock, and toward 4.0",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["wiremock", "http-mocking", "testing", "spring-boot", "kotlin", "upgrade", "migration"]
     },
     {
       "name": "archunit",

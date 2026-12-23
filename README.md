@@ -1,7 +1,7 @@
 # JVM plugins for GitHub Copilot
 
 A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Maven and Gradle,
-Spring Boot, Spring Security, JUnit, ArchUnit, Konsist, detekt and JSpecify, and a plugin that simplifies code and Maven
+Spring Boot, Spring Security, JUnit, WireMock, ArchUnit, Konsist, detekt and JSpecify, and a plugin that simplifies code and Maven
 dependencies.
 
 | Plugin | What it does |
@@ -13,6 +13,7 @@ dependencies.
 | [`spring-boot`](plugins/spring-boot) | Writes and reviews Spring Boot code with the features its version supports, and upgrades Spring Boot step by step from 2.0 to 4.2 |
 | [`spring-security`](plugins/spring-security) | Writes and reviews Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrades Spring Security step by step from 5.x to 7.2 |
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
+| [`wiremock`](plugins/wiremock) | Writes and reviews WireMock tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently, and upgrades WireMock from 2.x to 3.x, from Spring Cloud Contract WireMock, and toward 4.0 |
 | [`archunit`](plugins/archunit) | Writes and reviews ArchUnit rules for Java and Kotlin that can really fail, and upgrades ArchUnit from 0.x to 1.5 |
 | [`konsist`](plugins/konsist) | Writes and reviews Konsist tests for Kotlin that can really fail, and upgrades Konsist from 0.13 to 1.0 |
 | [`detekt`](plugins/detekt) | Configures detekt 2.x so that its rules really run, writes custom rules, and upgrades from detekt 1.23 to 2.x |
@@ -108,6 +109,21 @@ java tests/junit/VerifyFeatures.java
 It downloads JUnit 5.3 to 6.1 and a Kotlin compiler from Maven Central, compares the published classes with `features.md`, and
 runs the tests in the examples. It does not check the behavior described in the guides. To make it run an example, start the Java
 or Kotlin block with `// junit: <version>`.
+
+## Update `wiremock`
+
+After a change to a table or an example, run the check with JDK 21 or newer:
+
+```bash
+java tests/wiremock/VerifyWireMock.java
+```
+
+It reads WireMock, `wiremock-spring-boot`, Spring Cloud Contract and the Spring Cloud release trains from Maven Central and
+compares them with the skills. It runs the examples in `patterns.md` on WireMock 3.13 and 4.0 beta, and a test for each
+pitfall and upgrade entry on WireMock 2.35, 3.13 and 4.0 beta. Then it builds Spring Boot 3.5 and 4.2 projects with Maven: the
+WireMock artifacts, the Spring Boot example, and Spring Cloud Contract next to WireMock 3. It also checks every link. It prints
+a NOTE when a newer version is out. It downloads WireMock, JUnit, a Kotlin compiler and Maven into `$TMPDIR/verify-wiremock`,
+with its own local Maven repository.
 
 ## Update `archunit`
 
