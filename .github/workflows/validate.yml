@@ -19,9 +19,8 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
+          # The runner image also has JDK 8 and 11, in JAVA_HOME_8_X64 and JAVA_HOME_11_X64, for the pitest check
           java-version: |
-            8
-            11
             21
             25
       - run: kotlin tests/java/VerifyFeatures.main.kts
