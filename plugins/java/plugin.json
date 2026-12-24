@@ -1,7 +1,7 @@
 {
   "name": "java",
   "description": "Write and review Java with the features its version supports, and upgrade Java step by step from 8 to 25",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

@@ -112,7 +112,11 @@ Available License). Run it without changing the build, and review the whole diff
   -Drewrite.activeRecipes=org.openrewrite.java.spring.boot3.UpgradeSpringBoot_3_5
 ```
 
-The recipe for 4.0 is `org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0`. Tested with version 6.37.1 on a small 2.7
+`RELEASE` takes the last release on Maven Central; newer ones need an account and a Moderne subscription, see the
+openrewrite-run skill.
+
+The recipe for 4.0 is `org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0`. `rewrite-spring` 6.37.1, the last on Maven
+Central, has no recipe for 4.1 or newer. Tested with version 6.37.1 on a small 2.7
 application:
 
 - It changed imports, Jackson 3 classes, starters, renamed properties, `@MockBean` and most of the Security configuration.

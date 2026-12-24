@@ -4,15 +4,15 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, and simplifying code and Maven dependencies",
-    "version": "1.8.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, mutation testing with PIT, assessing and improving legacy designs, and simplifying code and Maven dependencies",
+    "version": "1.11.0"
   },
   "plugins": [
     {
       "name": "java",
       "source": "./plugins/java",
       "description": "Write and review Java with the features its version supports, and upgrade Java step by step from 8 to 25",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "keywords": ["java", "jdk", "upgrade", "migration", "clean-code"]
     },
@@ -28,7 +28,7 @@
       "name": "spring-boot",
       "source": "./plugins/spring-boot",
       "description": "Write and review Spring Boot code with the features its version supports, and upgrade Spring Boot step by step from 2.0 to 4.2",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "license": "Apache-2.0",
       "keywords": ["spring-boot", "spring", "spring-security", "upgrade", "migration", "clean-code"]
     },
@@ -36,7 +36,7 @@
       "name": "spring-security",
       "source": "./plugins/spring-security",
       "description": "Write and review Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrade Spring Security step by step from 5.x to 7.2",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "keywords": ["spring-security", "oauth2", "token-exchange", "kotlin", "upgrade", "migration"]
     },
@@ -44,7 +44,7 @@
       "name": "junit",
       "source": "./plugins/junit",
       "description": "Write and review JUnit tests in Java and Kotlin with the features the project's version supports, and migrate from JUnit 4 to 5 and from 5 to 6",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "keywords": ["junit", "junit5", "junit6", "kotlin", "testing", "migration", "openrewrite", "clean-code"]
     },
@@ -67,10 +67,10 @@
     {
       "name": "spring-test",
       "source": "./plugins/spring-test",
-      "description": "Write and review Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, avoid the pitfalls that pass silently or slow the suite, and upgrade from @MockBean to @MockitoBean and the tests from Spring Boot 3.5 to 4.x",
-      "version": "1.0.0",
+      "description": "Write and review Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, add Spring Boot tests step by step to legacy applications whose context does not start without their database, downstream services or middleware, avoid the pitfalls that pass silently or slow the suite, and upgrade from @MockBean to @MockitoBean and the tests from Spring Boot 3.5 to 4.x",
+      "version": "1.1.0",
       "license": "Apache-2.0",
-      "keywords": ["spring-test", "spring-boot", "mockmvc", "mockito", "testing", "kotlin", "upgrade", "migration"]
+      "keywords": ["spring-test", "spring-boot", "mockmvc", "mockito", "testing", "kotlin", "upgrade", "migration", "legacy-code", "testcontainers"]
     },
     {
       "name": "spring-jdbc",
@@ -108,7 +108,7 @@
       "name": "archunit",
       "source": "./plugins/archunit",
       "description": "Write and review ArchUnit rules for Java and Kotlin that can really fail, with the features the project's version supports, and upgrade ArchUnit from 0.x to 1.5",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "keywords": ["archunit", "architecture", "testing", "junit", "kotlin", "upgrade", "migration", "clean-code"]
     },
@@ -132,7 +132,7 @@
       "name": "jspecify",
       "source": "./plugins/jspecify",
       "description": "Add JSpecify null-safety annotations to a Java code base, or migrate to them from JSR-305, Spring and others, and verify them with NullAway",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "license": "Apache-2.0",
       "keywords": ["java", "jspecify", "nullaway", "null-safety", "migration"]
     },
@@ -148,7 +148,7 @@
       "name": "simplify",
       "source": "./plugins/simplify",
       "description": "Find unused Maven dependencies and unused code, and simplify Java and Kotlin code with the patterns its version supports, without changing what the code does",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "keywords": ["simplify", "dead-code", "unused-dependencies", "maven", "refactoring", "kotlin"]
     },
@@ -175,6 +175,30 @@
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": ["flowable", "bpmn", "workflow", "process-engine", "migration", "spring-boot", "java"]
+    },
+    {
+      "name": "openrewrite",
+      "source": "./plugins/openrewrite",
+      "description": "Run OpenRewrite recipes on Maven and Gradle projects without surprises, and write and test your own recipes: where releases come from since they left Maven Central, licenses, dry runs and patches, Kotlin, CI checks, declarative recipes, Refaster templates and Java recipes with RewriteTest",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["openrewrite", "refactoring", "migration", "recipes", "maven", "gradle", "refaster", "java", "kotlin"]
+    },
+    {
+      "name": "pitest",
+      "source": "./plugins/pitest",
+      "description": "Mutation testing with PIT for Java and Kotlin in Maven and Gradle: set it up for the project's JUnit and Java version, run it on legacy code one package at a time, read the report, keep a threshold in CI, and write the tests that kill the surviving mutants",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["pitest", "pit", "mutation-testing", "testing", "junit", "maven", "gradle", "java", "kotlin", "legacy-code"]
+    },
+    {
+      "name": "clean-design",
+      "source": "./plugins/clean-design",
+      "description": "Assess and improve the design of legacy Java and Kotlin applications: find where it hurts with git hotspots, package cycles and coupling metrics, then modernize and simplify step by step without changing behavior - break cycles, pull rules into pure functions, replace static state, split god classes, and grow a modular monolith that Spring Modulith verifies",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["design", "architecture", "clean-code", "refactoring", "legacy-code", "modernization", "archunit", "spring-modulith", "java", "kotlin"]
     },
     {
       "name": "maven",

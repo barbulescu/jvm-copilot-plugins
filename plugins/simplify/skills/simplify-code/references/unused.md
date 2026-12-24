@@ -18,6 +18,9 @@ All except IntelliJ IDEA look at one class or one file. **No tool on the command
   -Drewrite.activeRecipes=org.openrewrite.staticanalysis.RemoveUnusedPrivateMethods
 ```
 
+`RELEASE` takes the last release on Maven Central; newer ones need an account and a Moderne subscription, see the
+openrewrite-run skill.
+
 Then read `target/rewrite/rewrite.patch`. Recipes for unused code: `org.openrewrite.staticanalysis.RemoveUnusedLocalVariables`,
 `org.openrewrite.staticanalysis.RemoveUnusedPrivateFields`, `org.openrewrite.staticanalysis.RemoveUnusedPrivateMethods` and
 `org.openrewrite.java.RemoveUnusedImports`. A removed variable can take a method call with it: check each removed

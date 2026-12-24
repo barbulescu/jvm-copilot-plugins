@@ -1,0 +1,9 @@
+{
+  "name": "openrewrite",
+  "description": "Run OpenRewrite recipes on Maven and Gradle projects without surprises, and write and test your own recipes: where releases come from since they left Maven Central, licenses, dry runs and patches, Kotlin, CI checks, declarative recipes, Refaster templates and Java recipes with RewriteTest",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["openrewrite", "refactoring", "migration", "recipes", "maven", "gradle", "refaster", "java", "kotlin"]
+}

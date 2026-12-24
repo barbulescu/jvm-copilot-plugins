@@ -94,6 +94,9 @@ build, and review the whole diff:
   -Drewrite.activeRecipes=org.openrewrite.java.testing.junit5.JUnit4to5Migration
 ```
 
+`RELEASE` takes the last release on Maven Central; newer ones need an account and a Moderne subscription, see the
+openrewrite-run skill.
+
 | Recipe | Use it for |
 |---|---|
 | `org.openrewrite.java.testing.junit5.JUnit4to5Migration` | JUnit 3 and 4 → 5, without Spring |

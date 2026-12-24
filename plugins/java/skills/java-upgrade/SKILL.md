@@ -76,8 +76,9 @@ Read only the guide for this step:
 5. Start the application and read the first lines of the log. Each `WARNING` from the JVM is an error in a later version.
 
 For many modules, OpenRewrite saves work. Its recipes are `org.openrewrite.java.migrate.Java8toJava11`, `UpgradeToJava17`,
-`UpgradeToJava21` and `UpgradeToJava25`. They also modernize code, so review the diff and commit it separately. Ask before
-you add the plugin to the build.
+`UpgradeToJava21` and `UpgradeToJava25`, in `rewrite-migrate-java`. They also modernize code, so review the diff and commit it
+separately. Ask before you add the plugin to the build. The openrewrite-run skill says which versions you can use without an
+account, and how to run a recipe without changing the build.
 
 ## 4. Check the behavior
 

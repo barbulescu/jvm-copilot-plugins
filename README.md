@@ -1,9 +1,10 @@
 # JVM plugins for GitHub Copilot
 
 A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Maven and Gradle,
-Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with
-Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, immutable types, Apache Camel and
-Flowable with their migration to plain Spring Boot, and a plugin that simplifies code and Maven dependencies.
+Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka,
+observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and
+JSpecify, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, mutation
+testing with PIT, assessing and improving legacy designs, and a plugin that simplifies code and Maven dependencies.
 
 | Plugin | What it does |
 |---|---|
@@ -16,7 +17,7 @@ Flowable with their migration to plain Spring Boot, and a plugin that simplifies
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
 | [`wiremock`](plugins/wiremock) | Writes and reviews WireMock tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently, and upgrades WireMock from 2.x to 3.x, from Spring Cloud Contract WireMock, and toward 4.0 |
 | [`testcontainers`](plugins/testcontainers) | Writes and reviews Testcontainers tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently or fail only in the whole suite, and upgrades Testcontainers to 1.21.4 and from 1.21 to 2.0 |
-| [`spring-test`](plugins/spring-test) | Writes and reviews Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, finds the pitfalls that pass silently or slow the suite, and upgrades from `@MockBean` to `@MockitoBean` and the tests from Spring Boot 3.5 to 4.x |
+| [`spring-test`](plugins/spring-test) | Writes and reviews Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, adds Spring Boot tests step by step to legacy applications whose context does not start without their database, downstream services or middleware, finds the pitfalls that pass silently or slow the suite, and upgrades from `@MockBean` to `@MockitoBean` and the tests from Spring Boot 3.5 to 4.x |
 | [`spring-jdbc`](plugins/spring-jdbc) | Writes and reviews data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with `JdbcClient` and aggregates, finds the pitfalls that lose data silently or fail only in production, and upgrades from `JdbcTemplate` to `JdbcClient` and from Spring Boot 3.5 to 4.x |
 | [`spring-http-clients`](plugins/spring-http-clients) | Writes and reviews HTTP clients in Spring applications in Java and Kotlin with `RestClient`, HTTP interfaces and `WebClient`, finds the pitfalls that hang threads or send the wrong request silently, and upgrades from `RestTemplate` and Feign to `RestClient` and from Spring Boot 3.5 to 4.x |
 | [`kafka`](plugins/kafka) | Writes and reviews Apache Kafka code in Spring applications in Java and Kotlin with `KafkaTemplate`, `@KafkaListener`, dead-letter topics and retry topics, finds the pitfalls that lose records or stop a consumer silently, and upgrades from Spring Boot 3.5 to 4.x with Spring for Apache Kafka 4 and kafka-clients 4 |
@@ -30,6 +31,9 @@ Flowable with their migration to plain Spring Boot, and a plugin that simplifies
 | [`immutability`](plugins/immutability) | Writes and reviews immutable types in Java and Kotlin and uses them with Spring Boot, finds the pitfalls that let state change silently, and makes existing code immutable step by step: records, data classes, collections, configuration properties, caches, Jackson, Spring Data JDBC and JPA |
 | [`apache-camel`](plugins/apache-camel) | Writes and reviews Apache Camel routes on Spring Boot, finds the defaults that lose or duplicate messages silently, and replaces the routes with plain Spring Boot one by one: `@Scheduled`, `RestClient`, `@Retryable`, `@JmsListener`, `@KafkaListener` and tables, with a test that checks the route and then its replacement |
 | [`flowable`](plugins/flowable) | Writes and reviews Flowable BPMN processes on Spring Boot, finds the behavior that surprises in transactions, async jobs, variables and versions, and replaces the processes with plain Spring Boot one by one: the state in a table, `@Transactional` and `@Scheduled`, the instances that wait moved with SQL, and the engine's tables dropped |
+| [`openrewrite`](plugins/openrewrite) | Runs OpenRewrite recipes on Maven and Gradle projects once or in CI, knows which releases resolve since they left Maven Central and what the licenses allow, and writes and tests your own recipes: declarative, Refaster and Java with `RewriteTest` |
+| [`pitest`](plugins/pitest) | Sets up and runs PIT mutation testing in Maven and Gradle for the project's JUnit and Java version, on legacy code one package at a time with a threshold in CI, and writes the tests that kill the surviving mutants, in Java and Kotlin |
+| [`clean-design`](plugins/clean-design) | Assesses the design of legacy Java and Kotlin applications with git hotspots, package cycles from jdeps and ArchUnit's coupling metrics, then improves it step by step without changing behavior: breaks cycles, pulls rules into pure functions, replaces static state, splits god classes, and grows a modular monolith that Spring Modulith verifies |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -176,6 +180,19 @@ Spring Boot test JARs: the version in which each feature came, the packages of t
 `patterns.md` in Java and Kotlin on Spring Boot 4.2 and 3.5, a probe for each pitfall and each change in behavior on Spring
 Boot 3.5 and 4.2, and the compile errors of `to-4.0.md`. It also checks every link. It prints a NOTE when a newer version is
 out. It downloads Maven into `$TMPDIR/verify-spring-test`, with its own local Maven repository.
+
+After a change to `spring-test-legacy`, run its check with JDK 21 and Docker, or Podman with `DOCKER_HOST` set:
+
+```bash
+kotlin tests/spring-test/VerifyLegacy.main.kts
+```
+
+It reads from the Spring Boot JARs the version in which each fix of the skill came and the configuration properties of
+each version. Then it builds a legacy application whose context does not start in a test - Postgres with Flyway, a remote
+call in `@PostConstruct`, a Kafka and a JMS listener on hosts that do not resolve, a scheduled job, a startup runner and
+configuration on the main class - and runs each step of `steps.md` on it on Spring Boot 3.5 and 4.2, and the steps for 2.7
+on 2.7, comparing the root cause or the log with the skill. It runs a probe for each pitfall and the final tests in Java
+and Kotlin, and checks every link. It downloads Maven into `$TMPDIR/verify-legacy`, with its own local Maven repository.
 
 ## Update `spring-jdbc`
 
@@ -348,6 +365,67 @@ tables; and the process in `examples.md` with its tests, its replacement, and th
 replacement once more without Flowable. It runs the searches of `flowable-to-spring-boot` and checks every link. It prints a
 NOTE when a newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-flowable`, with its own local
 Maven repository.
+
+## Update `openrewrite`
+
+After a change to a table, a command or an example, run the check with JDK 25:
+
+```bash
+kotlin tests/openrewrite/VerifyOpenRewrite.main.kts
+```
+
+It reads from Maven Central and the Gradle Plugin Portal which OpenRewrite releases are public and which of them resolve
+without an account, their licenses and the parameters of the Maven plugin, and checks that the Code Genome Project
+repository asks for credentials. Then it builds a sample project with Java and Kotlin sources for Maven and for Gradle,
+and runs on it the commands, the init script and the build configurations of `openrewrite-run`, with a probe for each
+pitfall. It builds the recipe module of `openrewrite-recipes` with its tests and a probe for each mistake, and runs the
+module's recipe on the sample from its coordinates. It checks every link and prints a NOTE when a newer version is out. It
+needs no Docker and no account. It downloads Maven and Gradle into `$TMPDIR/verify-openrewrite`, with its own local Maven
+repository and Gradle home.
+
+After a change to an OpenRewrite recipe in any skill, run the second check with any JDK from 17:
+
+```bash
+kotlin tests/openrewrite/VerifyRecipeNames.main.kts
+```
+
+It reads the newest release of each recipe module on Maven Central, which is what a command with `RELEASE` takes, and
+checks every recipe that a skill names: that it exists, that its command names the module that has it, that the recipes
+said to include others do, that the versions named as tested exist, and the licenses. It prints a NOTE when a module has
+a newer release than the one a skill names.
+
+## Update `pitest`
+
+After a change to a version, a setup block, a pitfall or an example, run the check with JDK 25:
+
+```bash
+kotlin tests/pitest/VerifyPitest.main.kts
+```
+
+It reads from Maven Central and the Gradle Plugin Portal the newest releases of PIT, its JUnit plugin and the Gradle
+plugin, the Java version that each PIT line is compiled for, and the parameters of the Maven plugin. Then it runs PIT on
+sample projects in Java and Kotlin with the setup blocks and commands of `pitest-run`, for Maven and for Gradle, with a
+probe for each pitfall, and on each example of `pitest-improve-tests`, comparing the mutants that survive with the table
+on the page. With JDK 11 and JDK 8 in `JAVA_HOME_11_X64` and `JAVA_HOME_8_X64`, or in `~/.sdkman`, it also runs the PIT
+releases for older Java. It checks every link and prints a NOTE when a newer version is out. It needs no Docker. It
+downloads Maven and Gradle into `$TMPDIR/verify-pitest`, with its own local Maven repository and Gradle home.
+
+## Update `clean-design`
+
+After a change to a command, a test, a move or a value on a page, run the check with JDK 21:
+
+```bash
+kotlin tests/clean-design/VerifyCleanDesign.main.kts
+```
+
+It reads the newest ArchUnit, Spring Modulith and Spring Boot releases from Maven Central and the Spring Boot version that
+each Spring Modulith line builds on. It runs the hotspot command of `clean-design-assess` on a git repository with a known
+history, and `jdeps` and the metrics test in Java and Kotlin on a sample shop with two package cycles, and compares the
+output with `measure.md`. It builds the shop before the moves of `clean-design-refactor`, after the first move and after all
+moves, with the same characterization test on each. On Spring Boot 3.5 and 4.2 it runs the Spring Modulith test before and
+after the moves, and starts contexts with bean cycles for each Spring trap. It checks every link and prints a NOTE when a
+newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-clean-design`, with its own local Maven
+repository.
 
 ## Update `maven`
 

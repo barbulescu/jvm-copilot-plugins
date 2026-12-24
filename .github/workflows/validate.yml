@@ -20,6 +20,8 @@ jobs:
         with:
           distribution: temurin
           java-version: |
+            8
+            11
             21
             25
       - run: kotlin tests/java/VerifyFeatures.main.kts
@@ -38,6 +40,7 @@ jobs:
       - run: kotlin tests/wiremock/VerifyWireMock.main.kts
       - run: kotlin tests/testcontainers/VerifyTestcontainers.main.kts
       - run: kotlin tests/spring-test/VerifySpringTest.main.kts
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/spring-test/VerifyLegacy.main.kts
       - run: kotlin tests/spring-jdbc/VerifySpringJdbc.main.kts
       - run: kotlin tests/spring-http-clients/VerifySpringHttpClients.main.kts
       - run: kotlin tests/kafka/VerifyKafka.main.kts
@@ -45,3 +48,7 @@ jobs:
       - run: kotlin tests/immutability/VerifyImmutability.main.kts
       - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/apache-camel/VerifyApacheCamel.main.kts
       - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/flowable/VerifyFlowable.main.kts
+      - run: kotlin tests/openrewrite/VerifyRecipeNames.main.kts
+      - run: kotlin tests/openrewrite/VerifyOpenRewrite.main.kts
+      - run: kotlin tests/pitest/VerifyPitest.main.kts
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/clean-design/VerifyCleanDesign.main.kts

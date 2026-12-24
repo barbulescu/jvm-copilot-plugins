@@ -1,0 +1,9 @@
+{
+  "name": "pitest",
+  "description": "Mutation testing with PIT for Java and Kotlin in Maven and Gradle: set it up for the project's JUnit and Java version, run it on legacy code one package at a time, read the report, keep a threshold in CI, and write the tests that kill the surviving mutants",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["pitest", "pit", "mutation-testing", "testing", "junit", "maven", "gradle", "java", "kotlin", "legacy-code"]
+}

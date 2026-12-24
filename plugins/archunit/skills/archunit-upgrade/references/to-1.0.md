@@ -49,3 +49,6 @@ may not compile afterwards. It has its own license (Moderne Source Available Lic
   -Drewrite.recipeArtifactCoordinates=org.openrewrite.recipe:rewrite-testing-frameworks:RELEASE \
   -Drewrite.activeRecipes=org.openrewrite.java.testing.archunit.ArchUnit0to1Migration
 ```
+
+`RELEASE` takes the last release on Maven Central; newer ones need an account and a Moderne subscription, see the
+openrewrite-run skill.

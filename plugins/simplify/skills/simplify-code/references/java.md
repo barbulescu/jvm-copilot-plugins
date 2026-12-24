@@ -84,6 +84,9 @@ Each recipe applies one pattern. Run it with `dryRun` and read `target/rewrite/r
   -Drewrite.activeRecipes=org.openrewrite.java.migrate.util.ListFirstAndLast
 ```
 
+`RELEASE` takes the last release on Maven Central; newer ones need an account and a Moderne subscription, see the
+openrewrite-run skill.
+
 | Pattern | Recipe | Artifact |
 |---|---|---|
 | Boolean expressions and returns | `org.openrewrite.staticanalysis.SimplifyBooleanExpression`, `org.openrewrite.staticanalysis.SimplifyBooleanReturn` | `rewrite-static-analysis` |

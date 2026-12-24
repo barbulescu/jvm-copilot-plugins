@@ -113,6 +113,9 @@ Available License). Run it without changing the build, and review the whole diff
   -Drewrite.activeRecipes=org.openrewrite.java.spring.security6.UpgradeSpringSecurity_6_5
 ```
 
+`RELEASE` takes the last release on Maven Central; newer ones need an account and a Moderne subscription, see the
+openrewrite-run skill.
+
 rewrite-spring 6.37.1 has `org.openrewrite.java.spring.security5.UpgradeSpringSecurity_5_7` and `_5_8`,
 `org.openrewrite.java.spring.security6.UpgradeSpringSecurity_6_0` to `_6_5`, and
 `org.openrewrite.java.spring.security7.UpgradeSpringSecurity_7_0`. With Spring Boot, run the Spring Boot recipe instead,

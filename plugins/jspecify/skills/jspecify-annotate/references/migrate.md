@@ -112,6 +112,9 @@ Available License). Run it without changing the build:
   -Drewrite.activeRecipes=org.openrewrite.java.jspecify.MigrateToJSpecify
 ```
 
+`RELEASE` takes the last release on Maven Central; newer ones need an account and a Moderne subscription, see the
+openrewrite-run skill.
+
 It changes the whole module at once, so finish the list from §3 first. Choose the recipe by what the project uses:
 
 | Recipe | Covers |
