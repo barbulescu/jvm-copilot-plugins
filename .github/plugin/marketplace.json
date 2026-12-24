@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, and simplifying code and Maven dependencies",
-    "version": "1.6.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, and simplifying code and Maven dependencies",
+    "version": "1.8.0"
   },
   "plugins": [
     {
@@ -151,6 +151,30 @@
       "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["simplify", "dead-code", "unused-dependencies", "maven", "refactoring", "kotlin"]
+    },
+    {
+      "name": "immutability",
+      "source": "./plugins/immutability",
+      "description": "Write, review and refactor immutable types in Java and Kotlin and use them with Spring Boot: records, data classes and collections that cannot change behind the caller's back, configuration properties, caches, Jackson, Spring Data JDBC and JPA, avoid the pitfalls that let state change silently, and make existing code immutable step by step",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["immutability", "records", "data-classes", "collections", "java", "kotlin", "spring-boot", "jackson", "lombok", "refactoring"]
+    },
+    {
+      "name": "apache-camel",
+      "source": "./plugins/apache-camel",
+      "description": "Work with Apache Camel routes on Spring Boot and migrate them to plain Spring Boot: the Camel and Spring Boot versions, the defaults that lose or duplicate messages silently, tests that keep working when a route is replaced, and route by route replacement with @Scheduled, RestClient, @Retryable, @JmsListener, @KafkaListener and the database",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["apache-camel", "camel", "integration", "migration", "spring-boot", "jms", "kafka", "scheduling", "java"]
+    },
+    {
+      "name": "flowable",
+      "source": "./plugins/flowable",
+      "description": "Work with Flowable BPMN processes on Spring Boot and migrate them to plain Spring Boot: the Flowable and Spring Boot versions, transactions, async jobs and retries, variables and process versions, the instances that still run, and process by process replacement with the state in a table of your own, @Transactional and @Scheduled",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["flowable", "bpmn", "workflow", "process-engine", "migration", "spring-boot", "java"]
     },
     {
       "name": "maven",

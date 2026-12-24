@@ -1,0 +1,9 @@
+{
+  "name": "immutability",
+  "description": "Write, review and refactor immutable types in Java and Kotlin and use them with Spring Boot: records, data classes and collections that cannot change behind the caller's back, configuration properties, caches, Jackson, Spring Data JDBC and JPA, avoid the pitfalls that let state change silently, and make existing code immutable step by step",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["immutability", "records", "data-classes", "collections", "java", "kotlin", "spring-boot", "jackson", "lombok", "refactoring"]
+}

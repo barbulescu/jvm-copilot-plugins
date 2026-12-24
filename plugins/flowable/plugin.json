@@ -1,0 +1,9 @@
+{
+  "name": "flowable",
+  "description": "Work with Flowable BPMN processes on Spring Boot and migrate them to plain Spring Boot: the Flowable and Spring Boot versions, transactions, async jobs and retries, variables and process versions, the instances that still run, and process by process replacement with the state in a table of your own, @Transactional and @Scheduled",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["flowable", "bpmn", "workflow", "process-engine", "migration", "spring-boot", "java"]
+}

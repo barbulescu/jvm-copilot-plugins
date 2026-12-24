@@ -42,3 +42,6 @@ jobs:
       - run: kotlin tests/spring-http-clients/VerifySpringHttpClients.main.kts
       - run: kotlin tests/kafka/VerifyKafka.main.kts
       - run: kotlin tests/observability/VerifyObservability.main.kts
+      - run: kotlin tests/immutability/VerifyImmutability.main.kts
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/apache-camel/VerifyApacheCamel.main.kts
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/flowable/VerifyFlowable.main.kts

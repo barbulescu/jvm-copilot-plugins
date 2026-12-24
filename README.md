@@ -2,8 +2,8 @@
 
 A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Maven and Gradle,
 Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with
-Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, and a plugin that simplifies
-code and Maven dependencies.
+Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, immutable types, Apache Camel and
+Flowable with their migration to plain Spring Boot, and a plugin that simplifies code and Maven dependencies.
 
 | Plugin | What it does |
 |---|---|
@@ -27,6 +27,9 @@ code and Maven dependencies.
 | [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package, or migrates to them from JSR-305, Spring and others, and verifies them with NullAway |
 | [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
 | [`simplify`](plugins/simplify) | Finds unused Maven dependencies and unused code, and simplifies Java and Kotlin code with the patterns its version supports, without changing what the code does |
+| [`immutability`](plugins/immutability) | Writes and reviews immutable types in Java and Kotlin and uses them with Spring Boot, finds the pitfalls that let state change silently, and makes existing code immutable step by step: records, data classes, collections, configuration properties, caches, Jackson, Spring Data JDBC and JPA |
+| [`apache-camel`](plugins/apache-camel) | Writes and reviews Apache Camel routes on Spring Boot, finds the defaults that lose or duplicate messages silently, and replaces the routes with plain Spring Boot one by one: `@Scheduled`, `RestClient`, `@Retryable`, `@JmsListener`, `@KafkaListener` and tables, with a test that checks the route and then its replacement |
+| [`flowable`](plugins/flowable) | Writes and reviews Flowable BPMN processes on Spring Boot, finds the behavior that surprises in transactions, async jobs, variables and versions, and replaces the processes with plain Spring Boot one by one: the state in a table, `@Transactional` and `@Scheduled`, the instances that wait moved with SQL, and the engine's tables dropped |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -297,6 +300,54 @@ and Error Prone checks that the skill names. To make it compile an example, star
 `VerifyKotlin` does the same for `kotlin.md` and the Kotlin rows of `libraries.md`, with each language version from 1.4 to 2.5,
 and runs the claims with a Turkish default locale. It checks the compiler warnings for unused code and the detekt rules. For a new
 library or compiler version, change the versions and checksums in the files.
+
+## Update `immutability`
+
+After a change to a table or an example, run the check with JDK 25 or newer:
+
+```bash
+kotlin tests/immutability/VerifyImmutability.main.kts
+```
+
+It reads the Spring Boot BOMs and the Kotlin standard library from Maven Central, and JEP 500 and the Jackson 3 migration guide,
+and compares them with the skills. It compiles a probe for each Java feature with `--release` of its version and of the one
+before. Then it builds Maven projects: plain Java with Lombok and plain Kotlin with the examples in `patterns.md` and a probe for
+each pitfall, and Spring Boot 3.5 and 4.2 projects on H2 with the Spring examples and probes, also without `-parameters`, without
+`jackson-module-kotlin`, and with JPA. It runs the search of `immutability-refactor` on samples and checks every link. It prints a
+NOTE when a newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-immutability`, with its own local
+Maven repository.
+
+## Update `apache-camel`
+
+After a change to a table or an example, run the check with JDK 21:
+
+```bash
+JAVA_HOME=/path/to/jdk-21 kotlin tests/apache-camel/VerifyApacheCamel.main.kts
+```
+
+It reads the Camel releases and the Spring Boot version of each line from Maven Central, and the supported Java versions and LTS
+lines from the Camel release notes, and compares them with the version table. Then it builds Maven projects for Camel 4.18 on
+Spring Boot 3.5 and Camel 4.24 on Spring Boot 4.2: the routes in `examples.md` with a probe for each pitfall, the replacements
+without Camel with a probe for each difference, and an application without a web server, run with and without the run controller
+and on virtual threads. It runs the search of `camel-to-spring-boot` on samples and checks every link. It prints a NOTE when a
+newer version is out. It needs no Docker: the brokers are the embedded Artemis of Spring Boot and the embedded Kafka of
+`spring-kafka-test`. It downloads Maven into `$TMPDIR/verify-apache-camel`, with its own local Maven repository.
+
+## Update `flowable`
+
+After a change to a table, a query or an example, run the check with JDK 21:
+
+```bash
+JAVA_HOME=/path/to/jdk-21 kotlin tests/flowable/VerifyFlowable.main.kts
+```
+
+It reads the Flowable releases and the Spring Boot and Java versions they are built on from Maven Central, and compares them
+with the version table. Then it builds Maven projects for Flowable 7.2 on Spring Boot 3.5 and Flowable 8.0 on Spring Boot 4.2,
+on H2: a probe for each pitfall, with the queries of `inventory.md` on running instances; the full starter, to count and drop its
+tables; and the process in `examples.md` with its tests, its replacement, and the SQL that moves the instances that wait, and the
+replacement once more without Flowable. It runs the searches of `flowable-to-spring-boot` and checks every link. It prints a
+NOTE when a newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-flowable`, with its own local
+Maven repository.
 
 ## Update `maven`
 
