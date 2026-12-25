@@ -55,3 +55,6 @@ jobs:
       - run: kotlin tests/flyway/VerifyFlyway.main.kts
       - run: kotlin tests/coverage/VerifyCoverage.main.kts
       - run: kotlin tests/resilience/VerifyResilience.main.kts
+      - run: kotlin tests/spring-web/VerifySpringWeb.main.kts
+      - run: kotlin tests/spring-webflux/VerifySpringWebFlux.main.kts
+      - run: kotlin tests/containers/VerifyContainers.main.kts

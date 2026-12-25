@@ -1,0 +1,9 @@
+{
+  "name": "containers",
+  "description": "Container images for Java and Kotlin applications and the JVM inside them: layered Dockerfiles for Spring Boot with an AOT cache and a non-root user, Jib with platforms, heap and GC under memory and CPU limits, signals and PID 1, graceful shutdown and health probes, each tested with Docker or Podman on Java 25 with Spring Boot 3.5 and 4.2",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["containers", "docker", "podman", "dockerfile", "jib", "jvm", "memory", "aot-cache", "graceful-shutdown", "kubernetes", "spring-boot", "java", "kotlin"]
+}

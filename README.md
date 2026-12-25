@@ -38,6 +38,9 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`flyway`](plugins/flyway) | Sets up Flyway in Spring Boot, Maven and Gradle and writes migrations that deploy without downtime, finds the PostgreSQL traps such as `create index concurrently` waiting forever on Flyway's lock, brings an existing database under Flyway with a baseline, and upgrades from Flyway 8 to 13 and Spring Boot 2.7 to 4.x |
 | [`coverage`](plugins/coverage) | Sets up JaCoCo and Kover in Maven and Gradle so that unit and integration tests in all modules count and the threshold really fails the build, finds the traps that drop the agent or match nothing silently, and uses coverage on legacy code to rank the risky untested classes and raise the threshold step by step |
 | [`resilience`](plugins/resilience) | Writes and reviews retries, circuit breakers, concurrency limits and fallbacks in Spring Boot with Spring Framework 7, Resilience4j and Spring Retry, with tests that count the calls, finds the traps that switch them off silently, and upgrades from Spring Retry and from Spring Boot 3.5 to 4.x |
+| [`spring-web`](plugins/spring-web) | Writes and reviews REST controllers with Spring MVC: records, status codes, validation with the field errors in problem details, API versioning and CORS, finds the defaults that answer 200, 400 or 500 where nobody expects it, and upgrades the web layer from Spring Boot 2.7 and 3.5 to 4.x |
+| [`spring-webflux`](plugins/spring-webflux) | Writes and reviews reactive APIs with Spring WebFlux and Kotlin coroutines, finds the code that blocks the event loop, never runs or loses its errors, upgrades from Spring Boot 3.5 to 4.x, and moves applications back to Spring MVC with virtual threads one step at a time |
+| [`containers`](plugins/containers) | Builds images for JVM applications with a layered Dockerfile and an AOT cache or with Jib, and runs the JVM well in containers: heap and GC under limits, signals and PID 1, graceful shutdown and health probes |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -492,6 +495,54 @@ maps. It builds Spring Boot projects with Maven: the examples of `patterns.md` i
 Resilience4j on 3.5 and 4.2 and Spring Retry on 3.5, with a probe for each pitfall that counts the calls. It reads the
 README of Spring Retry and checks every link, and prints a NOTE when a newer Resilience4j is out. It needs no Docker. It
 downloads Maven into `$TMPDIR/verify-resilience`, with its own local Maven repository.
+
+## Update `spring-web`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25:
+
+```bash
+kotlin tests/spring-web/VerifySpringWeb.main.kts
+```
+
+It reads the Spring Boot POMs and the configuration metadata for the starters and properties that the skills name, and
+compares `HttpHeaders` of Spring Framework 6.2 and 7.1 with `javap`. It builds Spring Boot applications with Maven and
+calls them over HTTP: the examples of `patterns.md` on Spring Boot 3.5 and 4.2, a probe application for each pitfall
+and each upgrade row on 2.7, 3.5 and 4.2, API versions, builds without `-parameters`, and Kotlin with and without
+`jackson-module-kotlin`. Spring Boot 2.7 and Kotlin on 3.5 run on JDK 21, from `JAVA_HOME_21_X64` or `~/.sdkman`. It
+checks every link. It needs no Docker. It downloads Maven into `$TMPDIR/verify-spring-web`, with its own local Maven
+repository.
+
+## Update `spring-webflux`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25:
+
+```bash
+kotlin tests/spring-webflux/VerifySpringWebFlux.main.kts
+```
+
+It reads the Spring Boot POMs and the configuration metadata for the starters and properties that the skills name, and
+the default worker count of Reactor Netty with `javap`. It builds Spring Boot applications with Maven and calls them over
+HTTP with one event loop thread: the examples of `patterns.md` on Spring Boot 3.5 and 4.2, a probe application for each
+pitfall and each upgrade row, both web starters together, each step of the move to Spring MVC with virtual threads, and
+Kotlin coroutines with and without `kotlinx-coroutines-reactor`. Kotlin on 3.5 runs on JDK 21, from `JAVA_HOME_21_X64`
+or `~/.sdkman`. It checks every link and anchor. It needs no Docker. It downloads Maven into
+`$TMPDIR/verify-spring-webflux`, with its own local Maven repository.
+
+## Update `containers`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25 and the `docker` or `podman` command:
+
+```bash
+kotlin tests/containers/VerifyContainers.main.kts
+```
+
+It runs `eclipse-temurin:25-jre` with memory and CPU limits and reads the heap and GC that the JVM chooses, fills the heap
+past the limit, and stops containers with each `ENTRYPOINT` form. It builds Spring Boot 3.5 and 4.2 jars with Maven and
+images from the Dockerfile of `patterns.md`, and checks the user, the heap, the AOT cache, graceful shutdown and the
+health probes over HTTP. It builds Jib images with and without the configuration of `patterns.md`. It reads the
+configuration metadata of Spring Boot, checks every link and anchor, and prints a NOTE when a newer Jib is out. The
+images keep their `verify-containers` tags for the next run. It downloads Maven into `$TMPDIR/verify-containers`, with
+its own local Maven repository.
 
 ## Update `maven`
 
