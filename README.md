@@ -106,6 +106,15 @@ It downloads three Kotlin compilers from Maven Central, compiles each feature wi
 and compares the result with `features.md`. To make it compile an example, start the Kotlin block with
 `// kotlin: <version>`.
 
+After a change to `run-catching.md`, run its check with JDK 17 or newer:
+
+```bash
+kotlin tests/kotlin/VerifyRunCatching.main.kts
+```
+
+It compiles a probe for each row with Kotlin 2.5 and runs it with kotlinx.coroutines, with the fix of the row where it has
+one, and compiles an unused `runCatching` with Kotlin 2.2 and 2.5 for the warning.
+
 ## Update `spring-boot`
 
 After a change to the version table, the feature table or an example, run the check with JDK 21 or newer:

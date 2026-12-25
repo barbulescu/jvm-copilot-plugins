@@ -129,7 +129,7 @@ object, `also` for a side effect such as logging. Nested scope functions hide wh
 - **Every coroutine has an owner.** Start it in a scope that ends with the request, job or component. No `GlobalScope`.
 - **Use `coroutineScope` for parallel work** inside a suspend function. If one part fails, the others are cancelled.
 - **Let `CancellationException` pass.** If you must catch `Exception`, rethrow it first. `runCatching` around a suspend call
-  breaks cancellation.
+  breaks cancellation, see [run-catching.md](run-catching.md).
 - **A suspend function does not block its caller.** Put blocking calls such as JDBC into `withContext(Dispatchers.IO)`.
 - **Inject the dispatcher** when tests need to control it.
 - `runBlocking` belongs in `main` and at the border to blocking code, never inside a suspend function.

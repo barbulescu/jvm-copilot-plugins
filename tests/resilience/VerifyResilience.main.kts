@@ -380,11 +380,8 @@ ${template.prependIndent("        ")}
     testedOn("| Spring Framework's `@Retryable` without `@EnableResilientMethods` |", "Boot 4.2")
 }
 
-fun kotlin() {
-    val md = read(patternsFile)
-    val stock = code(md, "// resilience: kotlin retry", "kotlin")
-    val test = code(md, "// resilience: retry test", "java")
-    fun pom(spring: Boolean) = bootPomFor("4.2", "<dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-stdlib</artifactId></dependency>",
+/** A Spring Boot 4.2 project whose main code is Kotlin, with or without the kotlin-spring plugin. */
+fun kotlinPom(spring: Boolean, dependencies: String = "") = bootPomFor("4.2", "<dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-stdlib</artifactId></dependency>$dependencies",
         """
 <plugin>
   <groupId>org.jetbrains.kotlin</groupId>
@@ -396,17 +393,159 @@ fun kotlin() {
     <configuration><sourceDirs><sourceDir>src/main/kotlin</sourceDir></sourceDirs></configuration></execution></executions>
   <dependencies><dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-maven-allopen</artifactId><version>${'$'}{kotlin.version}</version></dependency></dependencies>
 </plugin>""")
+
+val kotlinApplication = "package com.acme.shop\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication\nimport org.springframework.context.annotation.Configuration\nimport org.springframework.resilience.annotation.EnableResilientMethods\n\n@SpringBootApplication\nopen class ShopApplication\n\n@Configuration\n@EnableResilientMethods\nopen class ResilienceConfiguration\n"
+
+fun kotlin() {
+    val md = read(patternsFile)
+    val stock = code(md, "// resilience: kotlin retry", "kotlin")
+    val test = code(md, "// resilience: retry test", "java")
     val files = mapOf(
         "src/main/kotlin/com/acme/shop/ShopApplication.kt" to "package com.acme.shop\n\nimport org.springframework.boot.autoconfigure.SpringBootApplication\nimport org.springframework.context.annotation.Configuration\nimport org.springframework.resilience.annotation.EnableResilientMethods\n\n@SpringBootApplication\nopen class ShopApplication\n\n@Configuration\n@EnableResilientMethods\nopen class ResilienceConfiguration\n",
         "src/main/kotlin/com/acme/shop/StockApi.kt" to "package com.acme.shop\n\ninterface StockApi {\n    fun stock(sku: String): Int\n}\n\nclass StockUnavailableException : RuntimeException(\"inventory unavailable\")\n",
         "src/main/kotlin/com/acme/shop/Stock.kt" to stock,
         "src/test/java/com/acme/shop/StockTest.java" to test,
     )
-    val ok = exec(project("kotlin", files + ("pom.xml" to pom(true))), mvn("test"))
+    val ok = exec(project("kotlin", files + ("pom.xml" to kotlinPom(true))), mvn("test"))
     check(ok.exit == 0 && "Tests run: 2, Failures: 0, Errors: 0" in ok.output, "The Kotlin example should pass the same test: ${ok.tail()}")
-    val final = exec(project("kotlin-final", files + ("pom.xml" to pom(false))), mvn("test"))
+    val final = exec(project("kotlin-final", files + ("pom.xml" to kotlinPom(false))), mvn("test"))
     check(final.exit != 0 && "final class" in final.output, "Without kotlin-spring the context should not start because the class is final: ${final.tail()}")
     testedOn("| A Kotlin class without the `kotlin-spring` plugin |", "Boot 4.2")
+}
+
+val prices = """
+package com.acme.shop
+
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker
+import io.github.resilience4j.retry.annotation.Retry
+import java.util.concurrent.atomic.AtomicInteger
+import org.springframework.resilience.annotation.Retryable
+import org.springframework.stereotype.Service
+
+@Service
+class Prices {
+    private val counter = AtomicInteger()
+
+    fun calls(): Int = counter.get()
+
+    fun reset() = counter.set(0)
+
+    @Retryable(delay = 10)
+    fun swallowed(sku: String): Int? = runCatching { remote(sku) }.getOrNull()
+
+    @Retryable(delay = 10)
+    fun price(sku: String): Int = remote(sku)
+
+    @Retry(name = "prices")
+    fun retriedSwallowed(sku: String): Int? = runCatching { remote(sku) }.getOrNull()
+
+    @CircuitBreaker(name = "prices")
+    fun guardedSwallowed(sku: String): Int? = runCatching { remote(sku) }.getOrNull()
+
+    @CircuitBreaker(name = "prices")
+    fun guarded(sku: String): Int = remote(sku)
+
+    private fun remote(sku: String): Int {
+        counter.incrementAndGet()
+        throw IllegalStateException("prices down")
+    }
+}
+
+@Service
+class Quotes(private val prices: Prices) {
+    fun quote(sku: String): Int? = runCatching { prices.price(sku) }.getOrNull()
+}
+""".trimStart()
+
+val swallowTest = """
+package com.acme.shop;
+
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest(properties = {"resilience4j.circuitbreaker.instances.prices.minimum-number-of-calls=5", "resilience4j.circuitbreaker.instances.prices.sliding-window-size=5"})
+class SwallowTest {
+    @Autowired
+    Prices prices;
+
+    @Autowired
+    Quotes quotes;
+
+    @Autowired
+    CircuitBreakerRegistry breakers;
+
+    @BeforeEach
+    void reset() {
+        prices.reset();
+        breakers.circuitBreaker("prices").reset();
+    }
+
+    String breaker() {
+        var breaker = breakers.circuitBreaker("prices");
+        return breaker.getState() + " failed=" + breaker.getMetrics().getNumberOfFailedCalls();
+    }
+
+    @Test
+    void retryable() {
+        Integer result = prices.swallowed("a");
+        System.out.println("PROBE swallowed calls=" + prices.calls() + " returned " + result);
+    }
+
+    @Test
+    void caller() {
+        Integer result = quotes.quote("a");
+        System.out.println("PROBE caller calls=" + prices.calls() + " returned " + result);
+    }
+
+    @Test
+    void retry() {
+        Integer result = prices.retriedSwallowed("a");
+        System.out.println("PROBE retry calls=" + prices.calls() + " returned " + result);
+    }
+
+    @Test
+    void breakerSwallowed() {
+        for (int i = 0; i < 10; i++) {
+            prices.guardedSwallowed("a");
+        }
+        System.out.println("PROBE breaker-swallowed calls=" + prices.calls() + " breaker=" + breaker());
+    }
+
+    @Test
+    void breakerThrown() {
+        for (int i = 0; i < 10; i++) {
+            try {
+                prices.guarded("a");
+            } catch (RuntimeException e) {
+                // counted by the breaker
+            }
+        }
+        System.out.println("PROBE breaker-thrown calls=" + prices.calls() + " breaker=" + breaker());
+    }
+}
+""".trimStart()
+
+/** runCatching in Kotlin inside the method that a retry or a breaker guards, and in the caller. */
+fun kotlinRunCatching() {
+    val md = read(patternsFile)
+    val files = mapOf(
+        "pom.xml" to kotlinPom(true, code(md, "<!-- resilience: resilience4j boot 4 -->", "xml")),
+        "src/main/kotlin/com/acme/shop/ShopApplication.kt" to kotlinApplication,
+        "src/main/kotlin/com/acme/shop/Prices.kt" to prices,
+        "src/test/java/com/acme/shop/SwallowTest.java" to swallowTest,
+    )
+    val run = exec(project("kotlin-run-catching", files), mvn("test"))
+    val p = probes(run)
+    check(run.exit == 0, "The runCatching probes should run: ${run.tail()}")
+    check(p["swallowed"] == "calls=1 returned null" && p["retry"] == "calls=1 returned null", "runCatching inside @Retryable and @Retry should leave one call: ${p["swallowed"]}, ${p["retry"]}")
+    check(p["caller"] == "calls=4 returned null", "runCatching in the caller should come after all 4 calls: ${p["caller"]}")
+    check(p["breaker-swallowed"] == "calls=10 breaker=CLOSED failed=0" && p["breaker-thrown"] == "calls=5 breaker=OPEN failed=5", "The breaker should count swallowed failures as successes: ${p["breaker-swallowed"]}, ${p["breaker-thrown"]}")
+    val text = flat(read(pitfallsFile))
+    check("`CLOSED` with 0 failed calls after 10 failures" in text && "makes all 4 calls first" in text, "pitfalls.md should give the breaker state and the calls")
+    testedOn("| `runCatching`, or `try` and `catch`, inside a method with `@Retryable`, `@Retry` or `@CircuitBreaker` |", "Boot 4.2")
 }
 
 // ---------------------------------------------------------------- Resilience4j
@@ -811,6 +950,7 @@ work = Files.createTempDirectory("verify-resilience")
 versions()
 spring7()
 kotlin()
+kotlinRunCatching()
 for (line in boots.keys) resilience4j(line)
 springRetry()
 boot4()

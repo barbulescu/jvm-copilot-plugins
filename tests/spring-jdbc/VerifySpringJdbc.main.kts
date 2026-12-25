@@ -769,6 +769,134 @@ fun pitfalls() {
 fun observations(output: String): Map<String, String> =
     Regex("OBSERVE ([\\w-]+)=(.*)").findAll(output).associate { it.groupValues[1] to it.groupValues[2].trim() }
 
+// ---------------------------------------------------------------- runCatching and transactions
+
+val runCatchingSchema = """
+    create table if not exists purchase (id bigserial primary key, name varchar(100) not null unique);
+    create table if not exists audit (id bigserial primary key, text varchar(100) not null);
+""".trimIndent() + "\n"
+
+val runCatchingProbe = $$"""
+    package probe
+
+    import org.junit.jupiter.api.BeforeEach
+    import org.junit.jupiter.api.Test
+    import org.springframework.beans.factory.annotation.Autowired
+    import org.springframework.boot.test.context.SpringBootTest
+    import org.springframework.context.annotation.Import
+    import org.springframework.jdbc.core.simple.JdbcClient
+    import org.springframework.stereotype.Service
+    import org.springframework.transaction.annotation.Propagation
+    import org.springframework.transaction.annotation.Transactional
+
+    @Service
+    class AuditLog(private val jdbc: JdbcClient) {
+        @Transactional
+        fun record(text: String) = insert(text)
+
+        @Transactional(propagation = Propagation.REQUIRES_NEW)
+        fun recordAlone(text: String) = insert(text)
+
+        @Transactional(propagation = Propagation.NESTED)
+        fun recordNested(text: String) = insert(text)
+
+        private fun insert(text: String) {
+            jdbc.sql("insert into audit (text) values (:text)").param("text", text).update()
+            require(text != "bad") { "bad audit entry" }
+        }
+    }
+
+    @Service
+    class Purchases(private val jdbc: JdbcClient) {
+        @Transactional(propagation = Propagation.NESTED)
+        fun insertNested(name: String) = insert(name)
+
+        fun insert(name: String) {
+            jdbc.sql("insert into purchase (name) values (:name)").param("name", name).update()
+        }
+    }
+
+    @Service
+    class Orders(private val purchases: Purchases, private val audit: AuditLog) {
+        @Transactional
+        fun place(name: String, audited: String) {
+            purchases.insert(name)
+            when (audited) {
+                "joined" -> runCatching { audit.record("bad") }.getOrNull()
+                "alone" -> runCatching { audit.recordAlone("bad") }.getOrNull()
+                "nested" -> runCatching { audit.recordNested("bad") }.getOrNull()
+            }
+        }
+
+        @Transactional
+        fun placeTwice(name: String, next: String?, nested: Boolean) {
+            purchases.insert(name)
+            if (nested) runCatching { purchases.insertNested(name) }.getOrNull() else runCatching { purchases.insert(name) }.getOrNull()
+            if (next != null) purchases.insert(next)
+        }
+    }
+
+    @SpringBootTest
+    @Import(TestcontainersConfiguration::class)
+    class RunCatchingProbeTest {
+        @Autowired lateinit var orders: Orders
+        @Autowired lateinit var jdbc: JdbcClient
+
+        @BeforeEach
+        fun clean() {
+            jdbc.sql("delete from purchase").update()
+            jdbc.sql("delete from audit").update()
+        }
+
+        fun observe(key: String, action: () -> Any?) {
+            val value = try {
+                action().toString()
+            } catch (e: Exception) {
+                "EXCEPTION ${e.javaClass.name} :: ${e.message}"
+            }
+            println("OBSERVE $key=${value.replace('\n', ' ')}")
+            val purchases = jdbc.sql("select count(*) from purchase").query(Long::class.java).single()
+            val audits = jdbc.sql("select count(*) from audit").query(Long::class.java).single()
+            println("OBSERVE $key-rows=purchase $purchases audit $audits")
+        }
+
+        @Test fun joined() = observe("joined") { orders.place("A", "joined") }
+        @Test fun alone() = observe("alone") { orders.place("B", "alone") }
+        @Test fun nested() = observe("nested") { orders.place("C", "nested") }
+        @Test fun abortedNext() = observe("aborted-next") { orders.placeTwice("D", "E", false) }
+        @Test fun abortedCommit() = observe("aborted-commit") { orders.placeTwice("F", null, false) }
+        @Test fun savepoint() = observe("savepoint") { orders.placeTwice("G", "H", true) }
+    }
+""".trimIndent() + "\n"
+
+/** runCatching in Kotlin around a failed @Transactional call and around a failed statement, on PostgreSQL. */
+fun runCatchingTransactions() {
+    val pitfalls = flat(read(pitfallsFile))
+    for (boot in listOf(boot35, boot42)) {
+        val files = mapOf(
+            "src/main/java/probe/ExampleApplication.java" to application("probe"),
+            "src/test/kotlin/probe/TestcontainersConfiguration.kt" to kotlinContainers("probe"),
+            "src/test/kotlin/probe/RunCatchingProbeTest.kt" to runCatchingProbe,
+            "src/test/resources/schema.sql" to runCatchingSchema,
+            "src/test/resources/application.properties" to "spring.sql.init.mode=always\n",
+        )
+        val dir = project("run-catching-$boot", boot, jdbcDependencies(boot, "spring-boot-starter-jdbc"), true, files)
+        val result = mvnTest(dir)
+        check(passed(report(dir, "RunCatchingProbeTest", "probe")), "The runCatching probes should run on Spring Boot $boot:\n${failure(dir, "RunCatchingProbeTest", "probe", result)}")
+        val seen = observations(result.output)
+        val on = "on Spring Boot $boot"
+        val rollbackOnly = quote(pitfalls, "its commit fails with `UnexpectedRollbackException`: ")
+        check(seen["joined"] == "EXCEPTION org.springframework.transaction.UnexpectedRollbackException :: $rollbackOnly" && seen["joined-rows"] == "purchase 0 audit 0", "runCatching around a failed inner @Transactional call should fail the commit and lose all rows $on: ${seen["joined"]}, ${seen["joined-rows"]}")
+        check(seen["alone"] == "kotlin.Unit" && seen["alone-rows"] == "purchase 1 audit 0" && seen["nested"] == "kotlin.Unit" && seen["nested-rows"] == "purchase 1 audit 0", "REQUIRES_NEW and NESTED should keep the outer row $on: ${seen["alone-rows"]}, ${seen["nested-rows"]}")
+        val aborted = quote(pitfalls, "The next statement fails with ")
+        check(seen["aborted-next"]?.contains(aborted) == true && seen["aborted-next-rows"] == "purchase 0 audit 0", "The statement after a caught failure should fail $on: ${seen["aborted-next"]}")
+        check(seen["aborted-commit"] == "kotlin.Unit" && seen["aborted-commit-rows"] == "purchase 0 audit 0", "The commit after a caught failure should roll back without an error $on: ${seen["aborted-commit"]}, ${seen["aborted-commit-rows"]}")
+        check(seen["savepoint"] == "kotlin.Unit" && seen["savepoint-rows"] == "purchase 2 audit 0", "A NESTED method should let the transaction go on $on: ${seen["savepoint"]}, ${seen["savepoint-rows"]}")
+    }
+    testedOn(pitfallsFile, "around a call to another bean's `@Transactional` method that fails", "3.5", "4.2")
+    testedOn(pitfallsFile, "around a failed statement in a transaction on PostgreSQL", "3.5", "4.2")
+}
+
 // ---------------------------------------------------------------- migrations
 
 val flywayMigration = "create table greeting (id bigserial primary key, text varchar(100));\n"
@@ -1061,6 +1189,7 @@ versions()
 jars()
 checkExamples()
 pitfalls()
+runCatchingTransactions()
 migrations()
 upgrades()
 links()

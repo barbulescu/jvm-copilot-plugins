@@ -87,8 +87,9 @@ Each of these compiles and then does the wrong thing.
   `-Xjdk-release=17`. A JVM target of 17 is not enough.
 - **`max()` and `min()`.** Up to 1.4 they returned `null` for an empty collection. From 1.7 they throw. Old code such as
   `list.max() ?: 0` compiles again on 1.7, with a warning only.
-- **`runCatching` catches everything**, also `OutOfMemoryError` and the `CancellationException` of coroutines. A
-  cancelled coroutine then continues to run. Use `try` with the exception you expect.
+- **`runCatching` catches everything**, also `OutOfMemoryError`, `InterruptedException` and the `CancellationException`
+  of coroutines. A cancelled coroutine then continues to run. Use `try` with the exception you expect. See
+  [run-catching.md](run-catching.md).
 - **`copy()` goes around a private constructor.** A data class with validation in a factory can still be changed to an
   invalid state. Validate in `init`, or use a normal class. From 2.0.20, `@ConsistentCopyVisibility` makes `copy()`
   private as well.

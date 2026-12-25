@@ -25,6 +25,7 @@ jobs:
             25
       - run: kotlin tests/java/VerifyFeatures.main.kts
       - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/kotlin/VerifyFeatures.main.kts
+      - run: kotlin tests/kotlin/VerifyRunCatching.main.kts
       - run: kotlin tests/spring-boot/VerifyVersions.main.kts
       - run: kotlin tests/spring-security/VerifyFeatures.main.kts
       - run: kotlin tests/junit/VerifyFeatures.main.kts
