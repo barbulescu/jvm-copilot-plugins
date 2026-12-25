@@ -42,6 +42,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`spring-webflux`](plugins/spring-webflux) | Writes and reviews reactive APIs with Spring WebFlux and Kotlin coroutines, finds the code that blocks the event loop, never runs or loses its errors, upgrades from Spring Boot 3.5 to 4.x, and moves applications back to Spring MVC with virtual threads one step at a time |
 | [`containers`](plugins/containers) | Builds images for JVM applications with a layered Dockerfile and an AOT cache or with Jib, and runs the JVM well in containers: heap and GC under limits, signals and PID 1, graceful shutdown and health probes |
 | [`opentelemetry`](plugins/opentelemetry) | Adds OpenTelemetry to JVM applications with the Java agent, the Spring Boot starter or the SDK and a Collector, finds the port, protocol and flush traps that send nothing without an error, and upgrades the agent from 1.x to 2.x with the renamed attributes and metrics |
+| [`grafana-lgtm`](plugins/grafana-lgtm) | Runs Grafana's LGTM stack for Spring Boot locally and in tests with Testcontainers, makes metrics, traces and logs arrive there, loads dashboards and alert rules as code, and writes PromQL, LogQL and TraceQL with the names that Spring Boot and the OpenTelemetry agent send |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -570,6 +571,22 @@ each pitfall. It compares agent 1.33.6 with the current agent on Java 21 and run
 the Collector of `patterns.md`, and starts older Collectors for their defaults. It checks the documentation and every
 link, and prints a NOTE when a newer agent or SDK is out. The Collector images keep their `verify-otel` tags for the next
 run. It downloads Maven and the agents into `$TMPDIR/verify-opentelemetry`, with its own local Maven repository.
+
+## Update `grafana-lgtm`
+
+After a change to a version, an example, a query or a pitfall, run the check with JDK 25, the `docker` or `podman`
+command and a Docker environment for Testcontainers:
+
+```bash
+kotlin tests/grafana-lgtm/VerifyGrafanaLgtm.main.kts
+```
+
+It reads the `grafana/otel-lgtm` image: its versions, start scripts, data sources and dashboards. It builds a Spring
+Boot 3.5 and a 4.2 application with the code of `patterns.md`, runs its `TelemetryTest` and a probe for each pitfall
+against the container, each in its own JVM, and runs every query of `queries.md`. It runs a Spring Boot 4.2 application
+with the OpenTelemetry Java agent against the image and runs the same queries. It checks the documentation and every
+link, and prints a NOTE when a newer image, agent or appender is out. It downloads Maven and the agent into
+`$TMPDIR/verify-grafana-lgtm`, with its own local Maven repository.
 
 ## Update `maven`
 

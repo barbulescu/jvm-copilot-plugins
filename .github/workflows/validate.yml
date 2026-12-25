@@ -60,3 +60,4 @@ jobs:
       - run: kotlin tests/spring-webflux/VerifySpringWebFlux.main.kts
       - run: kotlin tests/containers/VerifyContainers.main.kts
       - run: kotlin tests/opentelemetry/VerifyOpenTelemetry.main.kts
+      - run: kotlin tests/grafana-lgtm/VerifyGrafanaLgtm.main.kts

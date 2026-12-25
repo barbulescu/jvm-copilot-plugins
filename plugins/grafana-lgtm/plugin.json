@@ -1,0 +1,9 @@
+{
+  "name": "grafana-lgtm",
+  "description": "Grafana's LGTM stack for JVM applications: the grafana/otel-lgtm image with Grafana, Prometheus, Tempo and Loki for local development and integration tests with Testcontainers, the Spring Boot settings that make metrics, traces and logs arrive there, dashboards and alert rules as code checked in a test, and PromQL, LogQL and TraceQL for Spring Boot and the OpenTelemetry agent, each tested with Spring Boot 3.5 and 4.2",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["grafana", "lgtm", "otel-lgtm", "prometheus", "tempo", "loki", "promql", "logql", "traceql", "testcontainers", "dashboards", "alerting", "spring-boot", "opentelemetry", "java"]
+}

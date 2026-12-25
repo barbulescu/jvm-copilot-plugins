@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.15.0"
+    "version": "1.16.0"
   },
   "plugins": [
     {
@@ -263,6 +263,14 @@
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": ["opentelemetry", "otel", "javaagent", "collector", "otlp", "tracing", "logs", "semantic-conventions", "sampling", "spring-boot", "upgrade", "java", "kotlin"]
+    },
+    {
+      "name": "grafana-lgtm",
+      "source": "./plugins/grafana-lgtm",
+      "description": "Grafana's LGTM stack for JVM applications: the grafana/otel-lgtm image with Grafana, Prometheus, Tempo and Loki for local development and integration tests with Testcontainers, the Spring Boot settings that make metrics, traces and logs arrive there, dashboards and alert rules as code checked in a test, and PromQL, LogQL and TraceQL for Spring Boot and the OpenTelemetry agent, each tested with Spring Boot 3.5 and 4.2",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["grafana", "lgtm", "otel-lgtm", "prometheus", "tempo", "loki", "promql", "logql", "traceql", "testcontainers", "dashboards", "alerting", "spring-boot", "opentelemetry", "java"]
     },
     {
       "name": "maven",
