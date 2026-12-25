@@ -1,0 +1,9 @@
+{
+  "name": "opentelemetry",
+  "description": "OpenTelemetry for JVM applications: the Java agent, the OpenTelemetry Spring Boot starter or the SDK, the Collector between application and backend, OTLP ports and protocols, service names, sampling, spans across threads, logs with trace IDs and the stable semantic conventions, each tested against a real Collector on Java 25 with Spring Boot 3.5 and 4.2, and the upgrade from agent 1.x to 2.x",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["opentelemetry", "otel", "javaagent", "collector", "otlp", "tracing", "logs", "semantic-conventions", "sampling", "spring-boot", "upgrade", "java", "kotlin"]
+}

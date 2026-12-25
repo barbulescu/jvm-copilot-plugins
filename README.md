@@ -41,6 +41,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`spring-web`](plugins/spring-web) | Writes and reviews REST controllers with Spring MVC: records, status codes, validation with the field errors in problem details, API versioning and CORS, finds the defaults that answer 200, 400 or 500 where nobody expects it, and upgrades the web layer from Spring Boot 2.7 and 3.5 to 4.x |
 | [`spring-webflux`](plugins/spring-webflux) | Writes and reviews reactive APIs with Spring WebFlux and Kotlin coroutines, finds the code that blocks the event loop, never runs or loses its errors, upgrades from Spring Boot 3.5 to 4.x, and moves applications back to Spring MVC with virtual threads one step at a time |
 | [`containers`](plugins/containers) | Builds images for JVM applications with a layered Dockerfile and an AOT cache or with Jib, and runs the JVM well in containers: heap and GC under limits, signals and PID 1, graceful shutdown and health probes |
+| [`opentelemetry`](plugins/opentelemetry) | Adds OpenTelemetry to JVM applications with the Java agent, the Spring Boot starter or the SDK and a Collector, finds the port, protocol and flush traps that send nothing without an error, and upgrades the agent from 1.x to 2.x with the renamed attributes and metrics |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -543,6 +544,23 @@ health probes over HTTP. It builds Jib images with and without the configuration
 configuration metadata of Spring Boot, checks every link and anchor, and prints a NOTE when a newer Jib is out. The
 images keep their `verify-containers` tags for the next run. It downloads Maven into `$TMPDIR/verify-containers`, with
 its own local Maven repository.
+
+## Update `opentelemetry`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25, JDK 21 and the `docker` or `podman`
+command:
+
+```bash
+kotlin tests/opentelemetry/VerifyOpenTelemetry.main.kts
+```
+
+It runs the OpenTelemetry Collector with the configuration of `patterns.md` and the debug exporter, and reads the spans,
+logs and metrics that arrive. It builds Spring Boot 3.5 and 4.2 applications with Maven and runs them with the Java
+agent, with the OpenTelemetry Spring Boot starter and with Spring Boot's own tracing, runs jobs with the SDK, and probes
+each pitfall. It compares agent 1.33.6 with the current agent on Java 21 and runs it on Java 25, forwards spans through
+the Collector of `patterns.md`, and starts older Collectors for their defaults. It checks the documentation and every
+link, and prints a NOTE when a newer agent or SDK is out. The Collector images keep their `verify-otel` tags for the next
+run. It downloads Maven and the agents into `$TMPDIR/verify-opentelemetry`, with its own local Maven repository.
 
 ## Update `maven`
 

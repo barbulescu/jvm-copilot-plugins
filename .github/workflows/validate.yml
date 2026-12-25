@@ -58,3 +58,4 @@ jobs:
       - run: kotlin tests/spring-web/VerifySpringWeb.main.kts
       - run: kotlin tests/spring-webflux/VerifySpringWebFlux.main.kts
       - run: kotlin tests/containers/VerifyContainers.main.kts
+      - run: kotlin tests/opentelemetry/VerifyOpenTelemetry.main.kts
