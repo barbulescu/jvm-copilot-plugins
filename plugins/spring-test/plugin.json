@@ -1,7 +1,7 @@
 {
   "name": "spring-test",
   "description": "Write and review Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, add Spring Boot tests step by step to legacy applications whose context does not start without their database, downstream services or middleware, avoid the pitfalls that pass silently or slow the suite, and upgrade from @MockBean to @MockitoBean and the tests from Spring Boot 3.5 to 4.x",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

@@ -1,0 +1,9 @@
+{
+  "name": "approval-testing",
+  "description": "Approval and snapshot tests for Java and Kotlin with ApprovalTests and Selfie: pin the output of legacy code as a golden master before refactoring, choose inputs from its conditions, scrub dates and ids, approve changes in review, keep CI read-only, and check with PIT that the golden master notices changes",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["approval-testing", "approvaltests", "snapshot-testing", "selfie", "golden-master", "characterization-tests", "legacy-code", "testing", "java", "kotlin"]
+}

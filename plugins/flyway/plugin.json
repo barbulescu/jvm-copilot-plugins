@@ -1,0 +1,9 @@
+{
+  "name": "flyway",
+  "description": "Database migrations with Flyway for Java and Kotlin applications in Spring Boot, Maven and Gradle: write migrations that deploy without downtime, test them on the real database, avoid the traps of PostgreSQL such as CREATE INDEX CONCURRENTLY, bring an existing database under Flyway with a baseline, and upgrade from Flyway 8 to 13 and Spring Boot 2.7 to 4.x",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["flyway", "database", "migrations", "schema", "postgresql", "spring-boot", "maven", "gradle", "legacy-code", "java", "kotlin"]
+}

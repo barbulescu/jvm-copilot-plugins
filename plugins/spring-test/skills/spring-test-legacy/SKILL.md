@@ -42,6 +42,7 @@ with five blockers, each step with the root cause it gives on Spring Boot 2.7, 3
 | `spring.jms.listener.auto-startup` | 2.7 | - |
 | `MockMvcTester` | 3.4 | `MockMvc` with Hamcrest matchers |
 | Test slices in their own modules, such as `spring-boot-webmvc-test` | 4.0 | `spring-boot-test-autoconfigure` |
+| `spring.test.context.cache.pause=never` in `spring.properties` | 4.0.2 | Not needed before 4.0; 4.0.0 and 4.0.1 pause contexts without a way to stop it |
 
 State the result in one line, for example "Spring Boot 3.5, Postgres with Flyway, a rates client called in
 `@PostConstruct`, one Kafka and one JMS listener, a scheduled job, a startup runner, `@EnableJpaRepositories` on the main
@@ -71,6 +72,7 @@ Read the last `Caused by:` in the output, find it in the table, apply the fix, r
 | `java.net.UnknownHostException: rates.invalid` after `Invocation of init method failed` | A remote call in `@PostConstruct` | `@MockitoBean(types = RatesClient.class)`: Spring never creates the real bean, so its `@PostConstruct` never runs |
 | `No resolvable bootstrap urls given in bootstrap.servers` | A `@KafkaListener` | `spring.kafka.listener.auto-startup=false` in `application-test.properties` |
 | None, but the log has a `JMSException` with `AMQ219007: Cannot connect to server(s)` | A `@JmsListener` on Artemis | `spring.jms.listener.auto-startup=false` |
+| None, but `AMQ219007` comes back on Spring Boot 4 after a test slice ran between two full tests | Spring Framework 7 starts the paused test context again, and with it the JMS listeners | `spring.test.context.cache.pause=never` in `src/test/resources/spring.properties` |
 | None, but a job or a runner prints during the tests | `@Scheduled`, `CommandLineRunner` | A property that switches them off, see step 5 |
 
 For `@RabbitListener`, `spring.rabbitmq.listener.simple.auto-startup=false` switches the listeners off, from Spring Boot

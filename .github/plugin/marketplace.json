@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, mutation testing with PIT, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.11.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
+    "version": "1.12.0"
   },
   "plugins": [
     {
@@ -68,7 +68,7 @@
       "name": "spring-test",
       "source": "./plugins/spring-test",
       "description": "Write and review Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, add Spring Boot tests step by step to legacy applications whose context does not start without their database, downstream services or middleware, avoid the pitfalls that pass silently or slow the suite, and upgrade from @MockBean to @MockitoBean and the tests from Spring Boot 3.5 to 4.x",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "Apache-2.0",
       "keywords": ["spring-test", "spring-boot", "mockmvc", "mockito", "testing", "kotlin", "upgrade", "migration", "legacy-code", "testcontainers"]
     },
@@ -199,6 +199,38 @@
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": ["design", "architecture", "clean-code", "refactoring", "legacy-code", "modernization", "archunit", "spring-modulith", "java", "kotlin"]
+    },
+    {
+      "name": "approval-testing",
+      "source": "./plugins/approval-testing",
+      "description": "Approval and snapshot tests for Java and Kotlin with ApprovalTests and Selfie: pin the output of legacy code as a golden master before refactoring, choose inputs from its conditions, scrub dates and ids, approve changes in review, keep CI read-only, and check with PIT that the golden master notices changes",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["approval-testing", "approvaltests", "snapshot-testing", "selfie", "golden-master", "characterization-tests", "legacy-code", "testing", "java", "kotlin"]
+    },
+    {
+      "name": "flyway",
+      "source": "./plugins/flyway",
+      "description": "Database migrations with Flyway for Java and Kotlin applications in Spring Boot, Maven and Gradle: write migrations that deploy without downtime, test them on the real database, avoid the traps of PostgreSQL such as CREATE INDEX CONCURRENTLY, bring an existing database under Flyway with a baseline, and upgrade from Flyway 8 to 13 and Spring Boot 2.7 to 4.x",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["flyway", "database", "migrations", "schema", "postgresql", "spring-boot", "maven", "gradle", "legacy-code", "java", "kotlin"]
+    },
+    {
+      "name": "coverage",
+      "source": "./plugins/coverage",
+      "description": "Code coverage for Java and Kotlin with JaCoCo and Kover in Maven and Gradle: measure unit and integration tests across modules, set a threshold that really fails the build, exclude generated code, write the XML that Sonar reads, and use coverage on legacy code to find the risky untested classes and raise the threshold step by step",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["coverage", "code-coverage", "jacoco", "kover", "testing", "maven", "gradle", "sonar", "legacy-code", "java", "kotlin"]
+    },
+    {
+      "name": "resilience",
+      "source": "./plugins/resilience",
+      "description": "Retries, circuit breakers, concurrency limits and fallbacks for calls to other services in Spring Boot applications, in Java and Kotlin: Spring Framework 7's @Retryable and @ConcurrencyLimit, Resilience4j 2.4 and Spring Retry, with tests that count the calls, the traps that switch them off silently, and the upgrade from Spring Retry and Spring Boot 3.5 to 4.x",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["resilience", "retry", "circuit-breaker", "resilience4j", "spring-retry", "bulkhead", "spring-boot", "upgrade", "migration", "java", "kotlin"]
     },
     {
       "name": "maven",

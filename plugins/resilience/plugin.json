@@ -1,0 +1,9 @@
+{
+  "name": "resilience",
+  "description": "Retries, circuit breakers, concurrency limits and fallbacks for calls to other services in Spring Boot applications, in Java and Kotlin: Spring Framework 7's @Retryable and @ConcurrencyLimit, Resilience4j 2.4 and Spring Retry, with tests that count the calls, the traps that switch them off silently, and the upgrade from Spring Retry and Spring Boot 3.5 to 4.x",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["resilience", "retry", "circuit-breaker", "resilience4j", "spring-retry", "bulkhead", "spring-boot", "upgrade", "migration", "java", "kotlin"]
+}

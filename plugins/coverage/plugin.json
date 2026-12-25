@@ -1,0 +1,9 @@
+{
+  "name": "coverage",
+  "description": "Code coverage for Java and Kotlin with JaCoCo and Kover in Maven and Gradle: measure unit and integration tests across modules, set a threshold that really fails the build, exclude generated code, write the XML that Sonar reads, and use coverage on legacy code to find the risky untested classes and raise the threshold step by step",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["coverage", "code-coverage", "jacoco", "kover", "testing", "maven", "gradle", "sonar", "legacy-code", "java", "kotlin"]
+}

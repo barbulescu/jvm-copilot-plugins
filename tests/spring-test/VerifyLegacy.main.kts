@@ -101,6 +101,15 @@ fun versions() {
     row("`MockMvcTester`", "3.4")
     check(!hasClass(bootJar("spring-boot-test", boot42), "org.springframework.boot.test.mock.mockito.MockBean"), "@MockBean should be removed in Spring Boot 4")
     row("Test slices in their own modules, such as `spring-boot-webmvc-test`", "4.0")
+    // Spring Framework 7.0.0 (Spring Boot 4.0.0) pauses cached test contexts; the property to stop it came in 7.0.3 (Boot 4.0.2)
+    val pause = "spring.test.context.cache.pause"
+    fun springTest(version: String) = download("org/springframework/spring-test/$version/spring-test-$version.jar")
+    fun hasText(jar: Path, entry: String, value: String) = ZipFile(jar.toFile()).use { zip -> zip.getEntry(entry)?.let { String(zip.getInputStream(it).readAllBytes(), Charsets.ISO_8859_1).contains(value) } ?: false }
+    val defaultCache = "org/springframework/test/context/cache/DefaultContextCache.class"
+    val cacheClass = "org/springframework/test/context/cache/ContextCache.class"
+    check(hasText(springTest("7.0.0"), defaultCache, "restartContextIfNecessary") && !hasText(springTest(framework(boot35)), defaultCache, "restartContextIfNecessary") && framework("4.0.0").startsWith("7.0."), "Spring Framework 7.0 should restart paused test contexts, 6.2 not")
+    check(hasText(springTest("7.0.3"), cacheClass, pause) && !hasText(springTest("7.0.2"), cacheClass, pause) && framework("4.0.2") == "7.0.3" && framework("4.0.1") == "7.0.2", "$pause should come in Spring Framework 7.0.3, with Spring Boot 4.0.2")
+    row("`$pause=never` in `spring.properties`", "4.0.2")
     check(hasClass(bootJar("spring-boot-webmvc-test", boot42), "org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest"), "WebMvcTest should be in spring-boot-webmvc-test")
 }
 
@@ -612,10 +621,19 @@ fun steps(line: String) {
         test + "LegacyApplicationTests.java" to testClass("LegacyApplicationTests", "@LegacyApplicationTest", "", sleep),
         "src/test/resources/application-test.properties" to testProperties,
     )
-    val p4 = project("final", line, changed(md) + finalTests)
-    val r4 = exec(p4, mvn("test"))
+    // In alphabetical order the web slice runs between the two full tests, on macOS and Linux alike
+    val springProperties = if (line == "4.2") mapOf("src/test/resources/spring.properties" to block(md, "# legacy: spring properties", "properties").removePrefix("# legacy: spring properties\n")) else emptyMap()
+    val p4 = project("final", line, changed(md) + finalTests + springProperties)
+    val r4 = exec(p4, mvn("test", "-Dsurefire.runOrder=alphabetical"))
     check(testsPassed(r4, 4), "Boot $line: the final tests should pass: ${r4.tail()}")
-    check("cleanup job ran" !in r4.output && "reference data loader ran" !in r4.output && "AMQ219007" !in r4.output, "Boot $line: the test properties should switch off the job, the runner and JMS")
+    val left = listOf("cleanup job ran", "reference data loader ran", "AMQ219007").filter { it in r4.output }
+    check(left.isEmpty(), "Boot $line: the test properties should switch off the job, the runner and JMS, but the log has: $left")
+    if (line == "4.2") {
+        val paused = project("final-paused", line, changed(md) + finalTests)
+        val r5 = exec(paused, mvn("test", "-Dsurefire.runOrder=alphabetical"))
+        check(testsPassed(r5, 4) && "AMQ219007" in r5.output && "restartContextIfNecessary" in r5.output, "Boot 4.2: without spring.properties, the context that starts again should start the JMS listener: ${r5.tail()}")
+        testedOn("| A test slice between two full tests on Spring Boot 4 |", line)
+    }
     val misses = Regex("missCount = (\\d+)").findAll(r4.output).map { it.groupValues[1].toInt() }.maxOrNull()
     check(misses == 3, "Boot $line: the final tests should start 3 contexts, one for @LegacyApplicationTest and one for each slice: $misses")
 

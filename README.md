@@ -34,6 +34,10 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`openrewrite`](plugins/openrewrite) | Runs OpenRewrite recipes on Maven and Gradle projects once or in CI, knows which releases resolve since they left Maven Central and what the licenses allow, and writes and tests your own recipes: declarative, Refaster and Java with `RewriteTest` |
 | [`pitest`](plugins/pitest) | Sets up and runs PIT mutation testing in Maven and Gradle for the project's JUnit and Java version, on legacy code one package at a time with a threshold in CI, and writes the tests that kill the surviving mutants, in Java and Kotlin |
 | [`clean-design`](plugins/clean-design) | Assesses the design of legacy Java and Kotlin applications with git hotspots, package cycles from jdeps and ArchUnit's coupling metrics, then improves it step by step without changing behavior: breaks cycles, pulls rules into pure functions, replaces static state, splits god classes, and grows a modular monolith that Spring Modulith verifies |
+| [`approval-testing`](plugins/approval-testing) | Writes approval and snapshot tests in Java and Kotlin with ApprovalTests and Selfie, pins the output of legacy code as a golden master before a refactoring with inputs chosen from its conditions, keeps CI read-only, and checks with PIT that the golden master notices changes |
+| [`flyway`](plugins/flyway) | Sets up Flyway in Spring Boot, Maven and Gradle and writes migrations that deploy without downtime, finds the PostgreSQL traps such as `create index concurrently` waiting forever on Flyway's lock, brings an existing database under Flyway with a baseline, and upgrades from Flyway 8 to 13 and Spring Boot 2.7 to 4.x |
+| [`coverage`](plugins/coverage) | Sets up JaCoCo and Kover in Maven and Gradle so that unit and integration tests in all modules count and the threshold really fails the build, finds the traps that drop the agent or match nothing silently, and uses coverage on legacy code to rank the risky untested classes and raise the threshold step by step |
+| [`resilience`](plugins/resilience) | Writes and reviews retries, circuit breakers, concurrency limits and fallbacks in Spring Boot with Spring Framework 7, Resilience4j and Spring Retry, with tests that count the calls, finds the traps that switch them off silently, and upgrades from Spring Retry and from Spring Boot 3.5 to 4.x |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -426,6 +430,68 @@ moves, with the same characterization test on each. On Spring Boot 3.5 and 4.2 i
 after the moves, and starts contexts with bean cycles for each Spring trap. It checks every link and prints a NOTE when a
 newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-clean-design`, with its own local Maven
 repository.
+
+## Update `approval-testing`
+
+After a change to a version, a setup block, a pitfall or an example, run the check with JDK 25:
+
+```bash
+kotlin tests/approval-testing/VerifyApprovalTesting.main.kts
+```
+
+It compares the versions in the skills with Maven Central, and reads the reporters of ApprovalTests from its sources and the
+modes of Selfie from its classes. It builds the examples of `patterns.md` in Java and Kotlin with Maven, approves them as
+the skill says and runs them again, and switches Selfie between its modes. It runs a probe for each pitfall, the golden
+master of `golden-master.md` with PIT, the endpoint on Spring Boot 3.5 and 4.2, and a Gradle build with a German default
+locale, and checks every link. The tests never open a diff tool. It needs no Docker. It downloads Maven and Gradle into
+`$TMPDIR/verify-approval-testing`, with its own local Maven repository and Gradle home.
+
+## Update `flyway`
+
+After a change to a version, a setup block, a migration or a pitfall, run the check with JDK 25 and Docker, or Podman:
+
+```bash
+kotlin tests/flyway/VerifyFlyway.main.kts
+```
+
+It compares the versions in the skills with Maven Central and the Spring Boot BOMs, reads the Flyway properties and starter
+of Spring Boot 3.5 and 4.2, and reads the release notes of PostgreSQL for the `\restrict` lines of `pg_dump`. It starts one
+PostgreSQL 17 container with the `docker` or `podman` command and runs against it a probe for each pitfall with the Java
+API of Flyway 8 to 13, the examples of `patterns.md` on Spring Boot 3.5 and 4.2 and with the Maven and Gradle plugins,
+and the baseline of `baseline.md` with `pg_dump` in the container. It checks every link and prints a NOTE when a newer
+Flyway is out. It downloads Maven and Gradle into `$TMPDIR/verify-flyway`, with its own local Maven repository and Gradle
+home, and stops the container at the end.
+
+## Update `coverage`
+
+After a change to a version, a setup block, a pitfall or a legacy command, run the check with JDK 25:
+
+```bash
+kotlin tests/coverage/VerifyCoverage.main.kts
+```
+
+It compares the versions in the skills with Maven Central, the Gradle Plugin Portal and the change history of JaCoCo, and
+reads the change log of Lombok. It builds sample projects with each block of `patterns.md` - JaCoCo in Maven with one and
+with several modules, JaCoCo and Kover in Gradle, Kover in Maven - with a probe for each pitfall, and compares the messages
+and the numbers of the reports with the pages. It runs the commands of `steps.md` on a git repository with a known
+history. With JDK 21 in `JAVA_HOME_21_X64` or in `~/.sdkman`, it also compares Lombok 1.18.32 and 1.18.34. It checks every
+link and prints a NOTE when a newer version is out. It needs no Docker. It downloads Maven and Gradle into
+`$TMPDIR/verify-coverage`, with its own local Maven repository and Gradle home.
+
+## Update `resilience`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25:
+
+```bash
+kotlin tests/resilience/VerifyResilience.main.kts
+```
+
+It compares the versions in the skills with Maven Central and the Spring Boot BOMs, and reads with `javap` the release of
+Spring Framework in which each resilience feature came and the attributes of the annotations that `resilience-upgrade`
+maps. It builds Spring Boot projects with Maven: the examples of `patterns.md` in Java and Kotlin on Spring Boot 4.2,
+Resilience4j on 3.5 and 4.2 and Spring Retry on 3.5, with a probe for each pitfall that counts the calls. It reads the
+README of Spring Retry and checks every link, and prints a NOTE when a newer Resilience4j is out. It needs no Docker. It
+downloads Maven into `$TMPDIR/verify-resilience`, with its own local Maven repository.
 
 ## Update `maven`
 

@@ -10,6 +10,7 @@ is Spring Boot 2.7.18, Boot 3.5 is 3.5.16, Boot 4.2 is 4.2.1.
 | A Kafka host that does not resolve | The startup fails with `No resolvable bootstrap urls given in bootstrap.servers` | `spring.kafka.listener.auto-startup=false` | Boot 3.5, Boot 4.2 |
 | `spring.kafka.listener.auto-startup` before Spring Boot 3.1 | Ignored: the startup still fails | `autoStartup = "${app.kafka.auto-startup:true}"` on each `@KafkaListener` | Boot 2.7 |
 | An Artemis broker that does not resolve | The context starts; the log shows a `JMSException` with `AMQ219007: Cannot connect to server(s)`, and the listener retries | `spring.jms.listener.auto-startup=false` | Boot 3.5, Boot 4.2 |
+| A test slice between two full tests on Spring Boot 4 | The paused context starts again with its JMS listeners, despite `spring.jms.listener.auto-startup=false`: `AMQ219007` comes back. Which tests run in between depends on the order of the test classes, which differs between macOS and Linux | `spring.test.context.cache.pause=never` in `src/test/resources/spring.properties` | Boot 4.2 |
 | `@Scheduled` jobs | They run during the tests, on the test database | `@EnableScheduling` on a configuration class with a property | Boot 3.5, Boot 4.2 |
 | `CommandLineRunner` | Runs before the first test of each context | `@ConditionalOnProperty` on the runner | Boot 3.5, Boot 4.2 |
 | A remote call moved to `ApplicationReadyEvent` | The test still fails: tests publish the event too | Load on first use, or mock the client | Boot 3.5, Boot 4.2 |

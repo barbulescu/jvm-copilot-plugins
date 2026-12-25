@@ -86,6 +86,17 @@ The context starts with `spring.kafka.listener.auto-startup=false` alone, but th
 `AMQ219007: Cannot connect to server(s)` from the JMS listener, the runner prints `reference data loader ran`, and the job runs
 while the tests run. The other three properties switch them off, the last two after the changes of step 5.
 
+On Spring Boot 4, Spring Framework 7 pauses a cached test context while a test class with another context runs, such as a
+test slice, and starts it again for the next test that uses it. That start also starts the JMS listener containers,
+whatever `spring.jms.listener.auto-startup` says, and `AMQ219007` comes back. The Kafka listeners stay stopped. Switch
+the pausing off in `src/test/resources/spring.properties`, not in `application-test.properties`. The property came in
+Spring Boot 4.0.2; 4.0.0 and 4.0.1 pause the contexts without a way to stop it:
+
+```properties
+# legacy: spring properties
+spring.test.context.cache.pause=never
+```
+
 ## Step 4: one annotation for all tests
 
 ```java

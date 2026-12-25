@@ -51,3 +51,7 @@ jobs:
       - run: kotlin tests/openrewrite/VerifyOpenRewrite.main.kts
       - run: kotlin tests/pitest/VerifyPitest.main.kts
       - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/clean-design/VerifyCleanDesign.main.kts
+      - run: kotlin tests/approval-testing/VerifyApprovalTesting.main.kts
+      - run: kotlin tests/flyway/VerifyFlyway.main.kts
+      - run: kotlin tests/coverage/VerifyCoverage.main.kts
+      - run: kotlin tests/resilience/VerifyResilience.main.kts
