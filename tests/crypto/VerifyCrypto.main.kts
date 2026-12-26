@@ -188,12 +188,14 @@ public class Algorithms {
     }
 
     public static void main(String[] args) throws Exception {
+        System.out.println("PROBE version " + System.getProperty("java.version"));
         for (String name : args) System.out.println("PROBE " + name + " " + has(name));
     }
 }
 """.trimStart()
 
-class Feature(val row: String, val since: Int, val names: List<String>)
+/** [backports]: the first update of an older JDK that has the feature, such as 21 to 13 for 21.0.13. */
+class Feature(val row: String, val since: Int, val names: List<String>, val backports: Map<Int, Int> = emptyMap())
 
 val features = listOf(
     Feature("| `AES/GCM/NoPadding`, `PBKDF2WithHmacSHA256`, `HmacSHA256`, RSA-OAEP | 8 |", 8,
@@ -204,10 +206,15 @@ val features = listOf(
     Feature("| `Ed25519` and `Ed448` | 15 |", 15, listOf("Signature:Ed25519", "Signature:Ed448")),
     Feature("| `HexFormat`; AES key wrap `AES/KW/NoPadding` | 17 |", 17, listOf("class:java.util.HexFormat", "cipher:AES/KW/NoPadding")),
     Feature("| Default sizes RSA 3072, EC P-384, AES 256 (before: 2048, P-256, 128) | 19 |", 19, listOf("defaults:new")),
-    Feature("| `KEM` API with `DHKEM` | 21 |", 21, listOf("KEM:DHKEM")),
-    Feature("| `ML-KEM` and `ML-DSA`, resistant to quantum computers | 24 |", 24, listOf("KEM:ML-KEM", "Signature:ML-DSA")),
+    Feature("| `DHKEM` with the `KEM` API | 21 |", 21, listOf("KEM:DHKEM")),
+    Feature("| `ML-KEM` and `ML-DSA`, resistant to quantum computers | 24; 17.0.21 and 21.0.13 |", 24, listOf("KEM:ML-KEM", "Signature:ML-DSA"), mapOf(17 to 21, 21 to 13)),
     Feature("| `KDF` API with `HKDF-SHA256` | 25 |", 25, listOf("KDF:HKDF-SHA256")),
 )
+
+/** The update of a java.version: 492 for 1.8.0_492, 21 for 17.0.21, 0 for 25. */
+fun update(version: String): Int =
+    if (version.startsWith("1.8.0_")) version.removePrefix("1.8.0_").substringBefore('-').toInt()
+    else version.split('.', '-', '+').getOrNull(2)?.toIntOrNull() ?: 0
 
 fun jdkTable() {
     val skill = read(codeFile)
@@ -218,8 +225,8 @@ fun jdkTable() {
     for (feature in features) {
         check(feature.row in skill, "crypto-code should have the row ${feature.row}")
         for ((jdk, result) in found) {
-            val expected = (jdk >= feature.since).toString()
-            for (name in feature.names) check(result[name] == expected, "JDK $jdk should ${if (jdk >= feature.since) "have" else "not have"} $name: ${result[name]}")
+            val has = jdk >= feature.since || feature.backports[jdk]?.let { update(result.getValue("version")) >= it } == true
+            for (name in feature.names) check(result[name] == has.toString(), "JDK ${result["version"]} should ${if (has) "have" else "not have"} $name: ${result[name]}")
         }
     }
     val rows = skill.substringAfter("## 3. JDK versions").substringBefore("## 4.").lines().filter { it.startsWith("| ") && !it.startsWith("| Feature ") }

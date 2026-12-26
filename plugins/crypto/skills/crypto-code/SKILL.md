@@ -54,12 +54,13 @@ from the tables here, write a test that tampers with the output, and read `refer
 | A fingerprint, a cache key, a content hash | `SHA-256`, hex with `HexFormat` (JDK 17) or `String.format("%064x", ...)` | 8 |
 | Sign | `Ed25519`; `SHA256withECDSA` on P-256 where Ed25519 is not accepted | 15; 8 |
 | An ES256 signature for JOSE | `SHA256withECDSAinP1363Format`, or a JOSE library | 11 |
-| Encrypt for a public key | KEM (`DHKEM` with X25519, `ML-KEM`) and AES-GCM with the shared key; RSA-OAEP with `OAEPParameterSpec` for a few bytes | 21, 24; 8 |
+| Encrypt for a public key | KEM (`DHKEM` with X25519, `ML-KEM`) and AES-GCM with the shared key; RSA-OAEP with `OAEPParameterSpec` for a few bytes | 21, 24 and 21.0.13; 8 |
 | Keep a key on disk | PKCS12 keystore, password from the environment or a secret manager | 8 |
 
 ## 3. JDK versions
 
-Each row was read from the providers of JDK 8, 11, 17, 21 and 25.
+Each row was read from the providers of JDK 8, 11, 17, 21 and 25, and the backports from Temurin 17.0.20, 17.0.21,
+21.0.12 and 21.0.13.
 
 | Feature | Since |
 |---|---|
@@ -69,8 +70,8 @@ Each row was read from the providers of JDK 8, 11, 17, 21 and 25.
 | `Ed25519` and `Ed448` | 15 |
 | `HexFormat`; AES key wrap `AES/KW/NoPadding` | 17 |
 | Default sizes RSA 3072, EC P-384, AES 256 (before: 2048, P-256, 128) | 19 |
-| `KEM` API with `DHKEM` | 21 |
-| `ML-KEM` and `ML-DSA`, resistant to quantum computers | 24 |
+| `DHKEM` with the `KEM` API | 21 |
+| `ML-KEM` and `ML-DSA`, resistant to quantum computers | 24; 17.0.21 and 21.0.13 |
 | `KDF` API with `HKDF-SHA256` | 25 |
 
 ## 4. Spring Security Crypto

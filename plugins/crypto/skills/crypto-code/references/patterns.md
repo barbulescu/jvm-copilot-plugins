@@ -585,8 +585,8 @@ public final class RsaOaep {
 }
 ```
 
-From JDK 21, a KEM gives the sender a fresh AES key and the receiver the same one; `ML-KEM` (JDK 24) works the same,
-with `KeyPairGenerator.getInstance("ML-KEM")`. Name the algorithm of the key in `decapsulate`, or the key is
+From JDK 21, a KEM gives the sender a fresh AES key and the receiver the same one; `ML-KEM` (JDK 24, 21.0.13 and
+17.0.21) works the same, with `KeyPairGenerator.getInstance("ML-KEM")`. Name the algorithm of the key in `decapsulate`, or the key is
 `Generic`:
 
 ```java
