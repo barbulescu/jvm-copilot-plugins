@@ -295,7 +295,9 @@ fun lock(mode: String): String = runBlocking {
     var x = 0
     suspend fun increment() {
         val value = x
-        delay(1)
+        // Without the mutex, long enough that all 100 read before the first writes, also on a busy CI runner: with 1 ms, the
+        // first wrote before the last read there, and x was 2. With the mutex, they run one after another.
+        delay(if (mode == "mutex") 1L else 100L)
         x = value + 1
     }
     (1..100).map { launch(dispatcher) { if (mode == "mutex") mutex.withLock { increment() } else increment() } }.joinAll()
