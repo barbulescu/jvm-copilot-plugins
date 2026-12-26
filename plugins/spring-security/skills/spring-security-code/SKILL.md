@@ -1,6 +1,6 @@
 ---
 name: spring-security-code
-description: Write, review or refactor Spring Security configuration and code in Java or with the Kotlin DSL, using only what the project's Spring Security version (5.0 to 7.2) supports. Covers filter chains, request and method authorization, CSRF, CORS, sessions and passwords, OAuth2 login, resource servers, calls to other services with client credentials, token relay and token exchange, the authorization server, the caching of keys, tokens, users and method results, and tests, with the traps that leave data open without any error. Use when writing or reviewing security code, securing an endpoint or a method, calling another service with OAuth2, caching something that depends on the user, or asking whether a Spring Security feature is available. To raise the Spring Security version itself, use spring-security-upgrade.
+description: Write, review or refactor Spring Security configuration and code in Java or with the Kotlin DSL, using only what the project's Spring Security version (5.0 to 7.2) supports. Covers filter chains, request and method authorization, CSRF, CORS, sessions and passwords, OAuth2 login, resource servers, calls to other services with client credentials, token relay and token exchange, the authorization server, the caching of keys, tokens, users and method results, the user in Kotlin coroutines, and tests, with the traps that leave data open without any error. Use when writing or reviewing security code, securing an endpoint or a method, calling another service with OAuth2, caching something that depends on the user, or asking whether a Spring Security feature is available. To raise the Spring Security version itself, use spring-security-upgrade.
 ---
 
 # Spring Security code
@@ -74,6 +74,9 @@ depends on the user. Spring Security already caches some of these, under keys th
 Read [references/kotlin.md](references/kotlin.md) for the Kotlin DSL: its import differs before 6.0, and some features
 have no Kotlin DSL.
 
+Read [references/coroutines.md](references/coroutines.md) before you use the user, `@PreAuthorize` or `@PostAuthorize` in
+a `suspend` function of Spring MVC: after the first suspension the user is gone, unless the project keeps it.
+
 ## 7. Verify
 
 1. Compile and run the tests with the project's own wrapper (`./mvnw`, `./gradlew`), for the changed module first.
@@ -93,7 +96,7 @@ Report problems in this order, each with the file, the line and the consequence:
    than static files
 2. Token checks: no issuer or audience check, tokens forwarded to the wrong service, secrets in code or logs
 3. Leaks: cache keys without the user, a cache asked before the authorization, error details, `@AuthenticationPrincipal`
-   that is `null`
+   that is `null`, the user read or `@PreAuthorize` called after a suspension in a `suspend` function
 4. Code that does not work on the project's version
 5. Responsibility, cohesion and coupling
 6. Older style where a supported feature would be clearly better

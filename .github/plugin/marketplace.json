@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI and Embabel agents, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.19.0"
+    "version": "1.20.0"
   },
   "plugins": [
     {
@@ -20,9 +20,9 @@
       "name": "kotlin",
       "source": "./plugins/kotlin",
       "description": "Write and review Kotlin with the features its version supports, and upgrade Kotlin step by step from 1.4 to 2.5",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "Apache-2.0",
-      "keywords": ["kotlin", "k2", "upgrade", "migration", "clean-code"]
+      "keywords": ["kotlin", "k2", "coroutines", "upgrade", "migration", "clean-code"]
     },
     {
       "name": "spring-boot",
@@ -36,9 +36,9 @@
       "name": "spring-security",
       "source": "./plugins/spring-security",
       "description": "Write and review Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrade Spring Security step by step from 5.x to 7.2",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "license": "Apache-2.0",
-      "keywords": ["spring-security", "oauth2", "token-exchange", "kotlin", "upgrade", "migration"]
+      "keywords": ["spring-security", "oauth2", "token-exchange", "kotlin", "coroutines", "upgrade", "migration"]
     },
     {
       "name": "junit",
@@ -76,17 +76,17 @@
       "name": "spring-jdbc",
       "source": "./plugins/spring-jdbc",
       "description": "Write and review data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with JdbcClient and aggregates, avoid the pitfalls that lose data silently or fail only in production, and upgrade from JdbcTemplate to JdbcClient and from Spring Boot 3.5 to 4.x",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "Apache-2.0",
-      "keywords": ["spring-jdbc", "spring-data-jdbc", "jdbc", "sql", "postgresql", "spring-boot", "kotlin", "upgrade", "migration"]
+      "keywords": ["spring-jdbc", "spring-data-jdbc", "jdbc", "sql", "postgresql", "spring-boot", "kotlin", "coroutines", "upgrade", "migration"]
     },
     {
       "name": "spring-http-clients",
       "source": "./plugins/spring-http-clients",
       "description": "Write and review HTTP clients in Spring applications in Java and Kotlin with RestClient, HTTP interfaces and WebClient, avoid the pitfalls that hang threads or send the wrong request silently, and upgrade from RestTemplate and Feign to RestClient and from Spring Boot 3.5 to 4.x",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "Apache-2.0",
-      "keywords": ["spring-http-clients", "restclient", "resttemplate", "webclient", "http-interface", "feign", "spring-boot", "kotlin", "upgrade", "migration"]
+      "keywords": ["spring-http-clients", "restclient", "resttemplate", "webclient", "http-interface", "feign", "spring-boot", "kotlin", "coroutines", "upgrade", "migration"]
     },
     {
       "name": "kafka",
@@ -124,9 +124,9 @@
       "name": "detekt",
       "source": "./plugins/detekt",
       "description": "Configure, run and review detekt 2.x in Kotlin projects so that its rules really run, write custom rules with the Kotlin Analysis API, and upgrade from detekt 1.23 to 2.x",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "license": "Apache-2.0",
-      "keywords": ["detekt", "kotlin", "static-analysis", "gradle", "maven", "upgrade", "migration", "clean-code"]
+      "keywords": ["detekt", "kotlin", "coroutines", "static-analysis", "gradle", "maven", "upgrade", "migration", "clean-code"]
     },
     {
       "name": "jspecify",
@@ -236,9 +236,9 @@
       "name": "spring-web",
       "source": "./plugins/spring-web",
       "description": "REST APIs with Spring MVC in Java and Kotlin: controllers with records, status codes and Location headers, validation with field errors in RFC 9457 problem details, API versioning of Spring Framework 7, CORS and uploads, the defaults that answer 200, 400 or 500 where nobody expects it, and the upgrade from Spring Boot 2.7 to 3.5 and 4.x with Jackson 3",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "Apache-2.0",
-      "keywords": ["spring-web", "spring-mvc", "rest", "api", "problem-details", "validation", "api-versioning", "jackson", "spring-boot", "upgrade", "java", "kotlin"]
+      "keywords": ["spring-web", "spring-mvc", "rest", "api", "problem-details", "validation", "api-versioning", "jackson", "spring-boot", "upgrade", "java", "kotlin", "coroutines"]
     },
     {
       "name": "spring-webflux",
@@ -260,9 +260,9 @@
       "name": "opentelemetry",
       "source": "./plugins/opentelemetry",
       "description": "OpenTelemetry for JVM applications: the Java agent, the OpenTelemetry Spring Boot starter or the SDK, the Collector between application and backend, OTLP ports and protocols, service names, sampling, spans across threads, logs with trace IDs and the stable semantic conventions, each tested against a real Collector on Java 25 with Spring Boot 3.5 and 4.2, and the upgrade from agent 1.x to 2.x",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "Apache-2.0",
-      "keywords": ["opentelemetry", "otel", "javaagent", "collector", "otlp", "tracing", "logs", "semantic-conventions", "sampling", "spring-boot", "upgrade", "java", "kotlin"]
+      "keywords": ["opentelemetry", "otel", "javaagent", "collector", "otlp", "tracing", "logs", "semantic-conventions", "sampling", "spring-boot", "upgrade", "java", "kotlin", "coroutines"]
     },
     {
       "name": "grafana-lgtm",

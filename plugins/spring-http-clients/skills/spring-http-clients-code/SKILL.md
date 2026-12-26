@@ -1,6 +1,6 @@
 ---
 name: spring-http-clients-code
-description: Write, review and fix HTTP clients in Spring applications in Java and Kotlin - RestClient, HTTP interfaces with @HttpExchange and @ImportHttpServices, WebClient and RestTemplate - with the features of the project's Spring Boot version (3.2 to 4.2). Builds clients from the RestClient.Builder of Spring Boot, with timeouts, URI templates and error handling, tested with MockRestServiceServer or WireMock. Knows the pitfalls that hang threads or send the wrong request without an error, each tested on Spring Boot 3.5 and 4.2 - RestClient.create() that ignores the timeouts and redirects of Spring Boot, retrieve() that sends nothing, query strings built by concatenation, a plus sign that the server reads as a space, the 5 connections per host of Apache HttpClient, error bodies in exception messages. Use when writing or reviewing code that calls HTTP services, or when a call hangs or sends the wrong data. For WireMock tests use wiremock-code, to upgrade use spring-http-clients-upgrade.
+description: Write, review and fix HTTP clients in Spring applications in Java and Kotlin - RestClient, HTTP interfaces with @HttpExchange and @ImportHttpServices, WebClient and RestTemplate - with the features of the project's Spring Boot version (3.2 to 4.2). Builds clients from the RestClient.Builder of Spring Boot, with timeouts, URI templates and error handling, tested with MockRestServiceServer or WireMock. Knows the pitfalls that hang threads or send the wrong request without an error, tested on Spring Boot 3.5 and 4.2: RestClient.create() that ignores the timeouts and redirects of Spring Boot, retrieve() that sends nothing, query strings built by concatenation, a plus sign that the server reads as a space, the 5 connections per host of Apache HttpClient, error bodies in exception messages, withTimeout that does not stop a RestClient call. Use when writing or reviewing code that calls HTTP services, or when a call hangs or sends wrong data. WireMock tests: wiremock-code. Upgrades: spring-http-clients-upgrade.
 ---
 
 # HTTP clients in Spring
@@ -53,6 +53,7 @@ Features by version:
 | A remote API with several endpoints | An HTTP interface on `RestClient` |
 | A reactive application, or many calls in parallel without threads | `WebClient`, and never `block()` on an event loop thread |
 | Existing `RestTemplate` code | Move it to `RestClient`: the `spring-http-clients-upgrade` skill |
+| Kotlin coroutines | `WebClient` with `awaitBody()`, or `RestClient` in `runInterruptible(Dispatchers.IO)`: read `references/coroutines.md` |
 
 `references/patterns.md` has complete examples in Java and Kotlin, with their tests.
 
@@ -69,7 +70,7 @@ Features by version:
 ## 4. Check the pitfalls
 
 Read `references/pitfalls.md`. Search the code for each one and report which apply. Each one was tested on the versions
-in the last column.
+in the last column. In Kotlin coroutines, read `references/coroutines.md` too: `withTimeout` does not stop a blocking call.
 
 ## 5. Verify
 

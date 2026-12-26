@@ -166,6 +166,10 @@ val declaredProbes = listOf(
     experimental("Companion blocks", "-Xcompanion-blocks-and-extensions", "class C { companion { val a = 1 } }\ncompanion fun C.b() = 1"),
     experimental("more than one property", "-Xfull-value-classes", "value class C(val a: Int, val b: Int)"),
     experimental(
+        "Explicit context arguments", "-Xexplicit-context-arguments",
+        "interface Log\ncontext(log: Log) fun save() {}\nfun f(audit: Log) = save(log = audit)",
+    ),
+    experimental(
         "Own contracts", "kotlin.contracts.ExperimentalContracts",
         "import kotlin.contracts.*\nfun f(a: Any?) { contract { returns() implies (a != null) }\n requireNotNull(a) }",
     ),

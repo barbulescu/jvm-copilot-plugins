@@ -1,6 +1,6 @@
 ---
 name: kotlin-code
-description: Write, review or refactor Kotlin code for the JVM using only what the project's Kotlin version (1.4 to 2.5) supports, with strong design rules (single responsibility, high cohesion, low coupling). Detects the language version, API version and JVM target per module, then picks language features and standard library functions from a compiler-verified table. Knows the runtime traps of runCatching: cancelled coroutines that run on, lost interrupts, caught OutOfMemoryError, map that does not catch. Use when writing or reviewing Kotlin, making Kotlin code more idiomatic without changing its version, or asking whether a Kotlin feature is available. To raise the Kotlin version itself, use kotlin-upgrade.
+description: Write, review or refactor Kotlin code for the JVM using only what the project's Kotlin version (1.4 to 2.5) supports, with strong design rules (single responsibility, high cohesion, low coupling). Detects the language version, API version and JVM target per module, then picks features and library functions from a compiler-verified table. Knows the runtime traps of runCatching (cancelled coroutines that run on, lost interrupts) and of coroutines, tested on kotlinx.coroutines 1.8 and 1.11: try around await that does not stop the failure, withTimeout that does not stop a blocking call, limitedParallelism that is no limit and no lock, MDC values lost on another thread, GlobalScope, runBlocking that deadlocks, flows that run twice. Knows when context parameters fit and how to leave context receivers. Use when writing or reviewing Kotlin, making Kotlin code more idiomatic without changing its version, or asking whether a Kotlin feature is available. To raise the Kotlin version itself, use kotlin-upgrade.
 ---
 
 # Kotlin code
@@ -52,6 +52,10 @@ Read [references/design.md](references/design.md) before you add a class, split 
   `object` singletons that do I/O.
 - **Make wrong states impossible:** sealed types, value classes and non-null types before checks at runtime.
 
+Coroutines: read [references/coroutines.md](references/coroutines.md) before you launch, add a timeout, switch a dispatcher
+or put a value into the MDC. Context parameters: read [references/context-parameters.md](references/context-parameters.md)
+before you declare one or replace context receivers.
+
 ## 4. Verify
 
 1. Compile and run the tests with the project's own wrapper (`./gradlew`, `./mvnw`), for the changed module first.
@@ -63,8 +67,10 @@ Read [references/design.md](references/design.md) before you add a class, split 
 
 Report problems in this order, each with the file, the line and the consequence:
 
-1. Wrong behavior, including the traps at the end of `features.md` and each `runCatching` in
-   [references/run-catching.md](references/run-catching.md)
+1. Wrong behavior, including the traps at the end of `features.md`, each `runCatching` in
+   [references/run-catching.md](references/run-catching.md), the coroutine traps in
+   [references/coroutines.md](references/coroutines.md), and the context parameter traps in
+   [references/context-parameters.md](references/context-parameters.md)
 2. Code that does not work with the project's Kotlin version or JVM target
 3. Responsibility, cohesion and coupling
 4. Code that is Java written in Kotlin, where a supported feature would be clearly better

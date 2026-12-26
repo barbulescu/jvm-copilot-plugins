@@ -1,9 +1,9 @@
 {
   "name": "spring-web",
   "description": "REST APIs with Spring MVC in Java and Kotlin: controllers with records, status codes and Location headers, validation with field errors in RFC 9457 problem details, API versioning of Spring Framework 7, CORS and uploads, the defaults that answer 200, 400 or 500 where nobody expects it, and the upgrade from Spring Boot 2.7 to 3.5 and 4.x with Jackson 3",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",
-  "keywords": ["spring-web", "spring-mvc", "rest", "api", "problem-details", "validation", "api-versioning", "jackson", "spring-boot", "upgrade", "java", "kotlin"]
+  "keywords": ["spring-web", "spring-mvc", "rest", "api", "problem-details", "validation", "api-versioning", "jackson", "spring-boot", "upgrade", "java", "kotlin", "coroutines"]
 }

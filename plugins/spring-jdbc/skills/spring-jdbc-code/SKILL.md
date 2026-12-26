@@ -1,6 +1,6 @@
 ---
 name: spring-jdbc-code
-description: Write, review and fix data access with Spring JDBC and Spring Data JDBC in Java and Kotlin - JdbcClient, JdbcTemplate, NamedParameterJdbcTemplate, Spring Data JDBC repositories and JdbcAggregateTemplate - with the features of the project's Spring Boot version (3.2 to 4.2). Chooses SQL with JdbcClient or an aggregate with a repository, models aggregates with references by id, tests against the real database. Knows the pitfalls that lose data silently or fail only in production, each tested on PostgreSQL with Spring Boot 3.5 and 4.2 - save() with an id set by the application writes nothing, the id that only the returned copy has, child rows deleted and inserted on each save, quoted upper-case table names, single() on a SQL NULL, lists on positional parameters, over 65,535 parameters, batch counts of -2, a caught failure that still rolls the transaction back. Use when writing or reviewing JDBC code, repositories or SQL in Spring. For database tests use testcontainers-code, to upgrade spring-jdbc-upgrade.
+description: Write, review and fix data access with Spring JDBC and Spring Data JDBC in Java and Kotlin - JdbcClient, JdbcTemplate, repositories and JdbcAggregateTemplate - with the features of the project's Spring Boot version (3.2 to 4.2). Chooses JdbcClient or an aggregate, models aggregates with references by id, tests against the real database. Knows the pitfalls that lose data silently or fail only in production, tested on PostgreSQL with Spring Boot 3.5 and 4.2: save() with an id set by the application writes nothing, the id that only the returned copy has, child rows deleted and inserted on each save, quoted upper-case table names, single() on a SQL NULL, lists on positional parameters, over 65,535 parameters, batch counts of -2, a caught failure that still rolls the transaction back, @Transactional on a suspend function without a transaction, a second DataSource that replaces the first. Use for JDBC code, repositories or SQL in Spring. Database tests: testcontainers-code. Upgrades: spring-jdbc-upgrade.
 ---
 
 # Spring JDBC and Spring Data JDBC
@@ -78,6 +78,9 @@ Features by version:
 
 Read `references/pitfalls.md`. Search the code for each one and report which apply. Each one was tested on the versions
 in the last column.
+
+Read `references/coroutines.md` before you use a transaction from Kotlin coroutines, call other services in a transaction,
+or add a second `DataSource`.
 
 ## 5. Verify
 

@@ -27,7 +27,7 @@ or earlier.
 | Type aliases inside a class | 2.3 | Top-level type alias |
 | `return` in an expression body with a declared return type | 2.3 | Block body |
 | `when` takes earlier checks into account | 2.3 | `else` with `error(...)` |
-| Context parameters | 2.4 | Normal parameter; often still the clearer choice |
+| Context parameters | 2.4 | Normal parameter; often still the clearer choice, see `context-parameters.md` |
 | `@all:` annotation target | 2.4 | `@param:`, `@field:` and others one by one |
 | Explicit backing fields | 2.4 | Second property `_name` |
 | Reified type in `catch` | 2.4 | Catch a common type and check it |
@@ -72,6 +72,7 @@ On the JVM, stay with `java.time` and `java.util.UUID` when frameworks or databa
 | Enum entries and sealed subclasses without their prefix | `-Xcontext-sensitive-resolution` |
 | Companion blocks and companion extensions | `-Xcompanion-blocks-and-extensions` |
 | Value classes with more than one property | `-Xfull-value-classes` |
+| Explicit context arguments, such as `save(log = audit)` | `-Xexplicit-context-arguments` |
 | Own contracts | `kotlin.contracts.ExperimentalContracts` |
 | `kotlin.concurrent.atomics` | `kotlin.concurrent.atomics.ExperimentalAtomicApi` |
 | `allDistinct`, `allEqual` | `kotlin.ExperimentalStdlibApi` |

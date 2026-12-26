@@ -75,8 +75,26 @@ separately.
   of the module, and public only for the API. Kotlin has no package-private, so a Gradle or Maven module is the boundary
   that the compiler protects.
 - **Point dependencies at the domain.** Domain code does not import Spring, JPA or HTTP types.
-- **Do not expose mutable types.** Return `List`, not `MutableList`; `StateFlow`, not `MutableStateFlow`.
+- **Do not expose mutable types.** Return `List`, not `MutableList`; `StateFlow`, not `MutableStateFlow`. From 2.4, an
+  explicit backing field does this with one property, as below; before 2.4, use a private `_items` property. The
+  property returns the mutable object itself, so code that casts it can still change it. Where that must not happen,
+  such as in a library, keep `toList()` or `asStateFlow()`, see the `StateFlow` row in [coroutines.md](coroutines.md).
+- **Use context parameters only for what a whole block shares,** such as a unit of work, and with a type of your own. No
+  call shows them, and every function on the way must declare them. See [context-parameters.md](context-parameters.md).
 - **No cycles between packages.** The `architecture-tests` plugin can enforce this.
+
+```kotlin
+// kotlin: 2.4
+class Cart {
+    // A List outside the class, a MutableList inside it.
+    val items: List<String>
+        field = mutableListOf()
+
+    fun add(item: String) {
+        items.add(item)
+    }
+}
+```
 
 More than about five constructor parameters usually means too many responsibilities. Default values only hide that.
 
@@ -133,6 +151,8 @@ object, `also` for a side effect such as logging. Nested scope functions hide wh
 - **A suspend function does not block its caller.** Put blocking calls such as JDBC into `withContext(Dispatchers.IO)`.
 - **Inject the dispatcher** when tests need to control it.
 - `runBlocking` belongs in `main` and at the border to blocking code, never inside a suspend function.
+
+The traps behind these rules, each tested, are in [coroutines.md](coroutines.md).
 
 **Limit:** do not introduce coroutines into a blocking code base for a single call. On Java 21 and newer, virtual threads may be
 the smaller change.

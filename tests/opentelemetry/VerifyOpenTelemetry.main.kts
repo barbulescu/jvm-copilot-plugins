@@ -252,6 +252,8 @@ public class ShopApplication {
 val orderController = """
 package com.acme.shop;
 
+import io.opentelemetry.api.GlobalOpenTelemetry;
+import io.opentelemetry.api.trace.Span;
 import java.util.concurrent.ExecutorService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -273,6 +275,9 @@ class OrderController {
     @GetMapping("/orders/{id}")
     String order(@PathVariable long id) throws Exception {
         log.info("looking up order {}", id);
+        Span global = GlobalOpenTelemetry.getTracer("shop").spanBuilder("global span").startSpan();
+        log.info("global span recording {}", global.isRecording());
+        global.end();
         return pricingExecutor.submit(() -> pricing.price(id)).get();
     }
 }
@@ -349,6 +354,13 @@ fun checkChild(probe: Probe, what: String) {
     }
 }
 
+/** With the agent, GlobalOpenTelemetry is the agent's: its span records and arrives below the server span. */
+fun checkGlobal(probe: Probe, what: String) {
+    val global = probe.named("global span")
+    val servers = probe.server().map { it.fields["ID"] }
+    check(global.isNotEmpty() && global.all { it.fields["Parent ID"] in servers } && "global span recording true" in probe.output, "$what: the span of GlobalOpenTelemetry should arrive below the server span: ${probe.summary()}")
+}
+
 fun agentPattern(jar: Path) {
     val md = read(patterns)
     val script = code(md, "# otel: agent", "sh")
@@ -358,6 +370,7 @@ fun agentPattern(jar: Path) {
     val resolved = env.mapValues { (_, value) -> value.replace("http://otel-collector:4318", "http://localhost:HTTP_PORT") }
     // a short run exports the JVM gauges only with a short interval
     val probe = boot("agent-pattern", jar, agent(agentVersion), resolved + ("OTEL_METRIC_EXPORT_INTERVAL" to "1000"), requests = 40, settle = 3000)
+    checkGlobal(probe, "Spring Boot 4.2 with the agent")
     val servers = probe.server()
     check(servers.size in 2..22, "About one request in four should be sampled with parentbased_traceidratio 0.25: ${servers.size} of 40")
     check("About one request in four has spans with the sampler above." in md, "patterns.md should say what the sampler keeps")
@@ -459,6 +472,8 @@ fun starter(line: String) {
     if (wrapped != null) {
         val probe = boot("starter-$line-wrapped", wrapped, null, properties = resolved)
         checkChild(probe, "Spring Boot $line, the starter with Context.taskWrapping")
+        check(probe.named("global span").isEmpty() && "global span recording false" in probe.output && "global span recording true" !in probe.output, "Spring Boot $line: with the starter, the tracer of GlobalOpenTelemetry should be a no-op: ${probe.summary()}")
+        testedOn(pitfalls, "| `GlobalOpenTelemetry.getTracer(...)` with the starter |", token)
         val server = probe.server().firstOrNull()
         val logLine = javaLines(probe.output).firstOrNull { "looking up order 7" in it }
         check(server != null && logLine != null && traceIdPattern.find(logLine)?.groupValues?.get(1) == server.fields["Trace ID"], "Spring Boot $line: the starter should put the trace ID in the log line: $logLine")
@@ -847,7 +862,11 @@ if (agent42 != null) {
     agentPattern(agent42)
     agentPitfalls(agent42)
 }
-if (agent35 != null) checkChild(boot("agent-3.5", agent35, agent(agentVersion), mapOf("OTEL_EXPORTER_OTLP_ENDPOINT" to "http://localhost:HTTP_PORT")), "Spring Boot 3.5 with the agent")
+if (agent35 != null) {
+    val probe = boot("agent-3.5", agent35, agent(agentVersion), mapOf("OTEL_EXPORTER_OTLP_ENDPOINT" to "http://localhost:HTTP_PORT"))
+    checkChild(probe, "Spring Boot 3.5 with the agent")
+    checkGlobal(probe, "Spring Boot 3.5 with the agent")
+}
 for (line in boots.keys) starter(line)
 mixed()
 sdk()

@@ -1,6 +1,6 @@
 ---
 name: opentelemetry-code
-description: Add and review OpenTelemetry in JVM applications - choose the Java agent, the OpenTelemetry Spring Boot starter, the SDK for jobs, or Spring Boot's own tracing; set the OTLP endpoint, protocol, service name, resource and sampling; add spans with @WithSpan or the Tracer API; keep spans together across threads; correlate logs; run a Collector between application and backend. Knows the traps that send nothing without an error, each tested against a real Collector on Java 25 with Spring Boot 3.5 and 4.2 - the agent on port 4317, the SDK on port 4318, a Collector that listens on localhost only, a hand-built SDK that loses the last spans at exit, unknown_service:java, @WithSpan without AspectJ in the starter, executors that start new traces, the agent together with Spring Boot's tracing that doubles the server spans, and the agent that exports every log line. Use when adding OpenTelemetry or when telemetry does not arrive. For Micrometer, use observability-code; to upgrade the agent, opentelemetry-upgrade.
+description: Add and review OpenTelemetry in JVM applications - choose the Java agent, the OpenTelemetry Spring Boot starter, the SDK for jobs, or Spring Boot's own tracing; set the OTLP endpoint, protocol, service name, resource and sampling; add spans with @WithSpan or the Tracer API; keep spans together across threads and coroutines; correlate logs; run a Collector between application and backend. Knows the traps that send nothing without an error, tested against a real Collector on Java 25 with Spring Boot 3.5 and 4.2 - the agent on port 4317, the SDK on port 4318, a Collector that listens on localhost only, a hand-built SDK that loses the last spans at exit, unknown_service:java, @WithSpan without AspectJ in the starter, executors that start new traces, the agent together with Spring Boot's tracing that doubles the server spans, and the agent that exports every log line. Use when adding OpenTelemetry or when telemetry does not arrive. Micrometer: observability-code. Agent upgrades: opentelemetry-upgrade.
 ---
 
 # Add OpenTelemetry to JVM applications
@@ -49,6 +49,7 @@ configuration.
 | Sampling | `OTEL_TRACES_SAMPLER=parentbased_traceidratio` and `OTEL_TRACES_SAMPLER_ARG=0.25`; the default keeps every trace |
 | A span for a method | `@WithSpan` and `@SpanAttribute`; the starter needs AspectJ for them |
 | Work on another thread | `Context.taskWrapping(executor)` with the starter or the SDK |
+| Kotlin coroutines | The agent carries the context; with the starter or the SDK `withContext(Context.current().asContextElement())`, see `references/coroutines.md` |
 | Trace IDs in log lines | `logging.pattern.correlation=[%X{trace_id:-} %X{span_id:-}] ` with the agent or the starter |
 | Logs over OTLP | On by default with the agent and the starter; `OTEL_LOGS_EXPORTER=none` when logs are shipped otherwise |
 | Metrics in tests | `OTEL_METRIC_EXPORT_INTERVAL=1000`, 60 s by default |
@@ -63,6 +64,8 @@ configuration.
 | `SdkTracerProvider` without `close()` | The last spans are lost at exit |
 | The agent and `spring-boot-starter-opentelemetry` together | Two server spans per request |
 | Executors from `Executors.new...` with the starter or the SDK | Their spans start new traces |
+| `GlobalOpenTelemetry` with the starter | A no-op tracer: its spans never arrive. Use the `OpenTelemetry` bean |
+| `makeCurrent()` in a `suspend` function, or coroutines with the starter or the SDK | Wrong parents and new traces after a suspension, see `references/coroutines.md` |
 | High-cardinality values in span names | Span names are grouped in the backend: put IDs in attributes |
 
 ## Verify

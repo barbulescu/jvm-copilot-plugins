@@ -26,12 +26,16 @@ jobs:
       - run: kotlin tests/java/VerifyFeatures.main.kts
       - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/kotlin/VerifyFeatures.main.kts
       - run: kotlin tests/kotlin/VerifyRunCatching.main.kts
+      - run: kotlin tests/kotlin/VerifyCoroutines.main.kts
+      - run: kotlin tests/kotlin/VerifyContextParameters.main.kts
       - run: kotlin tests/spring-boot/VerifyVersions.main.kts
       - run: kotlin tests/spring-security/VerifyFeatures.main.kts
+      - run: kotlin tests/spring-security/VerifyCoroutines.main.kts
       - run: kotlin tests/junit/VerifyFeatures.main.kts
       - run: kotlin tests/archunit/VerifyFeatures.main.kts
       - run: kotlin tests/konsist/VerifyFeatures.main.kts
       - run: kotlin tests/detekt/VerifyConfig.main.kts
+      - run: kotlin tests/detekt/VerifyCoroutines.main.kts
       - run: kotlin tests/simplify/VerifyDependencies.main.kts
       - run: kotlin tests/simplify/VerifyJava.main.kts
       - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/simplify/VerifyKotlin.main.kts
@@ -42,7 +46,9 @@ jobs:
       - run: kotlin tests/spring-test/VerifySpringTest.main.kts
       - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/spring-test/VerifyLegacy.main.kts
       - run: kotlin tests/spring-jdbc/VerifySpringJdbc.main.kts
+      - run: kotlin tests/spring-jdbc/VerifyCoroutines.main.kts
       - run: kotlin tests/spring-http-clients/VerifySpringHttpClients.main.kts
+      - run: kotlin tests/spring-http-clients/VerifyCoroutines.main.kts
       - run: kotlin tests/kafka/VerifyKafka.main.kts
       - run: kotlin tests/observability/VerifyObservability.main.kts
       - run: kotlin tests/immutability/VerifyImmutability.main.kts
@@ -57,9 +63,11 @@ jobs:
       - run: kotlin tests/coverage/VerifyCoverage.main.kts
       - run: kotlin tests/resilience/VerifyResilience.main.kts
       - run: kotlin tests/spring-web/VerifySpringWeb.main.kts
+      - run: kotlin tests/spring-web/VerifyCoroutines.main.kts
       - run: kotlin tests/spring-webflux/VerifySpringWebFlux.main.kts
       - run: kotlin tests/containers/VerifyContainers.main.kts
       - run: kotlin tests/opentelemetry/VerifyOpenTelemetry.main.kts
+      - run: kotlin tests/opentelemetry/VerifyCoroutines.main.kts
       - run: kotlin tests/grafana-lgtm/VerifyGrafanaLgtm.main.kts
       - run: kotlin tests/spring-ai/VerifySpringAi.main.kts
       - run: kotlin tests/embabel/VerifyEmbabel.main.kts

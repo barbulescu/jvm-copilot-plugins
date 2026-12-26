@@ -118,6 +118,24 @@ kotlin tests/kotlin/VerifyRunCatching.main.kts
 It compiles a probe for each row with Kotlin 2.5 and runs it with kotlinx.coroutines, with the fix of the row where it has
 one, and compiles an unused `runCatching` with Kotlin 2.2 and 2.5 for the warning.
 
+After a change to `coroutines.md`, run its check with JDK 17 or newer:
+
+```bash
+kotlin tests/kotlin/VerifyCoroutines.main.kts
+```
+
+It compiles a probe for each row with Kotlin 2.5 against kotlinx.coroutines 1.8.1 and 1.11.0, the versions of Spring Boot
+3.5 and 4.2, runs it with the fix of the row, and compares both with the table.
+
+After a change to `context-parameters.md`, run its check with JDK 17 or newer:
+
+```bash
+kotlin tests/kotlin/VerifyContextParameters.main.kts
+```
+
+It compiles and runs a probe for each trap with Kotlin 2.4.21 and 2.5.0, compiles the rules that end in a compiler error,
+and compiles context receivers and context parameters with 2.2.21, 2.3.21, 2.4.21 and 2.5.0 for the migration table.
+
 ## Update `spring-boot`
 
 After a change to the version table, the feature table or an example, run the check with JDK 21 or newer:
@@ -142,6 +160,16 @@ them with the tables in the skills and with what the upgrade guides call removed
 and Kotlin examples. It does not check the behavior described in the guides; the guides say which versions that was tested on.
 To make it compile an example, start the block with `// security: <version>`, or `// security: <version> to <version>` for
 code that only works up to a version.
+
+After a change to `coroutines.md`, run its check with JDK 25 and JDK 21 in `JAVA_HOME_21_X64` or `~/.sdkman`:
+
+```bash
+kotlin tests/spring-security/VerifyCoroutines.main.kts
+```
+
+It builds a Kotlin MVC application with `suspend` handlers, HTTP Basic and method security on Spring Boot 3.5 and 4.2, with
+`SecurityContextElement` as the page shows it, and calls it as users with and without the role: without context propagation,
+with it, and on 4.2 also without `spring-boot-reactor`. It compares each row with what the application did.
 
 ## Update `junit`
 
@@ -230,6 +258,17 @@ and Flyway and Liquibase with and without their starters. It also checks every l
 is out. It needs Docker, or Podman with `DOCKER_HOST` set, and pulls `postgres:17-alpine`. It downloads Maven into
 `$TMPDIR/verify-spring-jdbc`, with its own local Maven repository.
 
+After a change to `coroutines.md`, run its check with JDK 25 and JDK 21 in `JAVA_HOME_21_X64` or `~/.sdkman`, and Docker:
+
+```bash
+kotlin tests/spring-jdbc/VerifyCoroutines.main.kts
+```
+
+It tests a Kotlin application on Spring Boot 3.5 and 4.2 against PostgreSQL: `@Transactional` on `suspend` functions,
+statements on other threads inside a transaction, calls to other services inside and outside a transaction with a pool of
+2 connections, and a second `DataSource` with and without `defaultCandidate`. It builds the code blocks of the page as they
+are, and reads `Bean.class` of Spring Framework 6.1 and 6.2 for `defaultCandidate`.
+
 ## Update `spring-http-clients`
 
 After a change to a table or an example, run the check with JDK 21 or newer:
@@ -245,6 +284,16 @@ packages of Spring Boot 3.5, 4.0 and 4.2. Then it builds Maven projects: the exa
 for each pitfall on Spring Boot 3.5 and 4.2 against a JDK `HttpServer`, and a probe for each change of the upgrade. It
 also checks every link. It prints a NOTE when a newer version is out. It downloads Maven into
 `$TMPDIR/verify-spring-http-clients`, with its own local Maven repository.
+
+After a change to `coroutines.md`, run its check with JDK 25 and JDK 21 in `JAVA_HOME_21_X64` or `~/.sdkman`:
+
+```bash
+kotlin tests/spring-http-clients/VerifyCoroutines.main.kts
+```
+
+It calls a JDK `HttpServer` that answers after 2 seconds from coroutines with a timeout of 300 ms, in Kotlin on Spring Boot
+3.5 and 4.2: `RestClient` with Reactor Netty, Apache HttpClient 5, the JDK client and `SimpleClientHttpRequestFactory`,
+`WebClient`, and HTTP interfaces with `suspend` methods. It compares each row with the time and the exception of the call.
 
 ## Update `kafka`
 
@@ -312,6 +361,16 @@ kotlin tests/detekt/VerifyConfig.main.kts
 It compares the tables in `to-2.0.md` with the default configurations of detekt 1.23.8 and 2.0.0-alpha.8. It runs the YAML examples
 and the custom rules: each active rule must report something for broken code, and nothing for clean code. To make it run an example,
 start the block with `# detekt: 2` or `// detekt: 2`. For a new version of detekt, change the versions and checksums in the file.
+
+After a change to `coroutines.md`, run its check with JDK 21 or newer:
+
+```bash
+kotlin tests/detekt/VerifyCoroutines.main.kts
+```
+
+It compares the table with the coroutines rule set of detekt 2.0.0-alpha.8, and runs detekt on code that breaks each rule and on
+code that follows them: with each rule on, with the default configuration and with the YAML block that starts with
+`# detekt: coroutines`, in light and full mode. Each rule must report the line that breaks it.
 
 ## Update `simplify`
 
@@ -525,6 +584,16 @@ and each upgrade row on 2.7, 3.5 and 4.2, API versions, builds without `-paramet
 checks every link. It needs no Docker. It downloads Maven into `$TMPDIR/verify-spring-web`, with its own local Maven
 repository.
 
+After a change to `coroutines.md`, run its check with JDK 25 and JDK 21 in `JAVA_HOME_21_X64` or `~/.sdkman`:
+
+```bash
+kotlin tests/spring-web/VerifyCoroutines.main.kts
+```
+
+It builds a Kotlin application with `suspend` handlers on Spring Boot 3.5 and 4.2 and calls it over HTTP: with and without
+`kotlinx-coroutines-reactor`, and with context propagation, with and without `spring-boot-reactor`. It builds the code blocks
+of the page as they are, and compares each row with what the application did.
+
 ## Update `spring-webflux`
 
 After a change to a version, an example or a pitfall, run the check with JDK 25:
@@ -573,6 +642,17 @@ each pitfall. It compares agent 1.33.6 with the current agent on Java 21 and run
 the Collector of `patterns.md`, and starts older Collectors for their defaults. It checks the documentation and every
 link, and prints a NOTE when a newer agent or SDK is out. The Collector images keep their `verify-otel` tags for the next
 run. It downloads Maven and the agents into `$TMPDIR/verify-opentelemetry`, with its own local Maven repository.
+
+After a change to `coroutines.md`, run its check with JDK 25 and JDK 21 in `JAVA_HOME_21_X64` or `~/.sdkman`:
+
+```bash
+kotlin tests/opentelemetry/VerifyCoroutines.main.kts
+```
+
+It runs a Kotlin application with `suspend` handlers on Spring Boot 3.5 and 4.2 with the agent, with and without
+`add-baggage`, and with the Spring Boot starter. The spans go to the log with the `logging-otlp` exporter, so it needs no
+Collector and no Docker. It compares the parents of the spans and the trace IDs of the log lines with the table, and
+builds the starter on Spring Boot 3.5 with its Kotlin 1.9.
 
 ## Update `grafana-lgtm`
 

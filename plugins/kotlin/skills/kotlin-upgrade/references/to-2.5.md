@@ -10,6 +10,7 @@
 | `Number.toChar()` | 2.3 | `toInt().toChar()` |
 | `subSequence(start = , end = )` | 2.3 | `startIndex`, `endIndex` |
 | Language version 1.8 | 2.3 | Remove the setting |
+| Context receivers, `context(Log)` with `-Xcontext-receivers` | 2.3 | Context parameters: `context(log: Log)` and `log.info(...)`, see `../../kotlin-code/references/context-parameters.md` |
 | Language version 1.9, and with it the old compiler | 2.4 | Remove the setting |
 | Null annotations from `jakarta.annotation` are enforced | 2.4 | Handle the `null` |
 | `is` checks that can never be true | 2.4 | Delete them. They often show a bug |
@@ -22,7 +23,7 @@
 | After `a == b`, `a` is no longer non-null if `b` comes from Java | 2.5 | Check for `null` |
 | Collections from Java with `@Unmodifiable` are read-only | 2.5 | Copy with `toMutableList()` |
 
-**With `allWarningsAsErrors`,** these also stop the build: `readLine()` (2.4, use `readlnOrNull()`), language version 2.2
+**With `allWarningsAsErrors`,** these also stop the build: `readLine()` (2.4, use `readlnOrNull()`), `-Xcontext-parameters` (2.4, remove it), language version 2.2
 (2.5), and **unused return values (2.5)**. The last one can be a long list, such as `"a".trim()` without using the result. Each
 entry is worth a look: the code does nothing, or a result was forgotten. To postpone it, use
 `-Xreturn-value-checker=disable`.
