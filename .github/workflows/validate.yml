@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Every day every check runs, also those that no change selected: they read live versions, images and pages.
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,6 +20,46 @@ jobs:
       - run: kotlin scripts/validate.main.kts
         env:
           JAVA_OPTS: -Dorg.slf4j.simpleLogger.defaultLogLevel=error
+
+  # A push or pull request runs the checks that its changes can affect, see scripts/select-checks.main.kts.
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      checks: ${{ steps.select.outputs.checks }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          case "$EVENT" in
+            push) from="$BEFORE" ;;
+            pull_request) from="$BASE" ;;
+            *) from="" ;;
+          esac
+          # A new branch, a force push or a schedule has no commit to compare with: then every check runs.
+          if [ -n "$from" ] && git cat-file -e "$from^{commit}" 2>/dev/null; then
+            checks=$(git diff --name-only "$from" HEAD | kotlin scripts/select-checks.main.kts)
+          else
+            checks=$(kotlin scripts/select-checks.main.kts all)
+          fi
+          echo "checks=$checks" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: select
+    if: needs.select.outputs.checks != '[]'
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select.outputs.checks) }}
+    steps:
+      - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -23,51 +67,18 @@ jobs:
           java-version: |
             21
             25
-      - run: kotlin tests/java/VerifyFeatures.main.kts
-      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/kotlin/VerifyFeatures.main.kts
-      - run: kotlin tests/kotlin/VerifyRunCatching.main.kts
-      - run: kotlin tests/kotlin/VerifyCoroutines.main.kts
-      - run: kotlin tests/kotlin/VerifyContextParameters.main.kts
-      - run: kotlin tests/spring-boot/VerifyVersions.main.kts
-      - run: kotlin tests/spring-security/VerifyFeatures.main.kts
-      - run: kotlin tests/spring-security/VerifyCoroutines.main.kts
-      - run: kotlin tests/junit/VerifyFeatures.main.kts
-      - run: kotlin tests/archunit/VerifyFeatures.main.kts
-      - run: kotlin tests/konsist/VerifyFeatures.main.kts
-      - run: kotlin tests/detekt/VerifyConfig.main.kts
-      - run: kotlin tests/detekt/VerifyCoroutines.main.kts
-      - run: kotlin tests/simplify/VerifyDependencies.main.kts
-      - run: kotlin tests/simplify/VerifyJava.main.kts
-      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/simplify/VerifyKotlin.main.kts
-      - run: kotlin tests/maven/VerifyMaven.main.kts
-      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/gradle/VerifyGradle.main.kts
-      - run: kotlin tests/wiremock/VerifyWireMock.main.kts
-      - run: kotlin tests/testcontainers/VerifyTestcontainers.main.kts
-      - run: kotlin tests/spring-test/VerifySpringTest.main.kts
-      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/spring-test/VerifyLegacy.main.kts
-      - run: kotlin tests/spring-jdbc/VerifySpringJdbc.main.kts
-      - run: kotlin tests/spring-jdbc/VerifyCoroutines.main.kts
-      - run: kotlin tests/spring-http-clients/VerifySpringHttpClients.main.kts
-      - run: kotlin tests/spring-http-clients/VerifyCoroutines.main.kts
-      - run: kotlin tests/kafka/VerifyKafka.main.kts
-      - run: kotlin tests/observability/VerifyObservability.main.kts
-      - run: kotlin tests/immutability/VerifyImmutability.main.kts
-      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/apache-camel/VerifyApacheCamel.main.kts
-      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/flowable/VerifyFlowable.main.kts
-      - run: kotlin tests/openrewrite/VerifyRecipeNames.main.kts
-      - run: kotlin tests/openrewrite/VerifyOpenRewrite.main.kts
-      - run: kotlin tests/pitest/VerifyPitest.main.kts
-      - run: JAVA_HOME=$JAVA_HOME_21_X64 kotlin tests/clean-design/VerifyCleanDesign.main.kts
-      - run: kotlin tests/approval-testing/VerifyApprovalTesting.main.kts
-      - run: kotlin tests/flyway/VerifyFlyway.main.kts
-      - run: kotlin tests/coverage/VerifyCoverage.main.kts
-      - run: kotlin tests/resilience/VerifyResilience.main.kts
-      - run: kotlin tests/spring-web/VerifySpringWeb.main.kts
-      - run: kotlin tests/spring-web/VerifyCoroutines.main.kts
-      - run: kotlin tests/spring-webflux/VerifySpringWebFlux.main.kts
-      - run: kotlin tests/containers/VerifyContainers.main.kts
-      - run: kotlin tests/opentelemetry/VerifyOpenTelemetry.main.kts
-      - run: kotlin tests/opentelemetry/VerifyCoroutines.main.kts
-      - run: kotlin tests/grafana-lgtm/VerifyGrafanaLgtm.main.kts
-      - run: kotlin tests/spring-ai/VerifySpringAi.main.kts
-      - run: kotlin tests/embabel/VerifyEmbabel.main.kts
+      - id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # The downloads of the check, saved once a week: the 10 GB of the repository's caches hold one copy of each.
+      - if: matrix.cache != ''
+        uses: actions/cache@v6
+        with:
+          path: /tmp/${{ matrix.cache }}
+          key: ${{ matrix.id }}-${{ steps.week.outputs.week }}
+          restore-keys: ${{ matrix.id }}-
+      - env:
+          CHECK: ${{ matrix.check }}
+          JDK: ${{ matrix.jdk }}
+        run: |
+          jdk_home="JAVA_HOME_${JDK}_X64"
+          JAVA_HOME="${!jdk_home}" kotlin "$CHECK"
