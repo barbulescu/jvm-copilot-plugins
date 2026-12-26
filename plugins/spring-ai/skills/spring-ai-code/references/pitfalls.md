@@ -1,0 +1,23 @@
+# Pitfalls of Spring AI in Kotlin
+
+Each row was tested on Java 25 with Spring AI 2.1.1, Spring Boot 4.2.1 and Kotlin 2.4.21: through `ChatClient` with a
+scripted chat model (Tool), through the OpenAI starter against a local OpenAI endpoint (OpenAI), or on a stateless MCP
+server called over HTTP (MCP). Kotlin 2.3 is Kotlin 2.3.21, the version of Spring Boot 4.1, on the same Spring AI.
+
+| Trap | What happens | What to do | Tested on |
+|---|---|---|---|
+| A Kotlin default value on a tool parameter, `days: Int = 3` | The schema marks it required, and the default is never applied: when the model leaves it out, Spring AI passes `null`. For `Int`, `call()` fails with `IllegalArgumentException`, for `String` the model gets `Parameter specified as non-null is null` as the tool result, and the MCP server answers `required property 'days' not found` | `days: Int?` without a default, and `days ?: 3` in the body | Tool, MCP |
+| `@ToolParam(description = ...)` on a nullable parameter | `required` is `true` by default, so the schema requires the nullable parameter; the same with `@McpToolParam` | `@ToolParam(description = "...", required = false)` | Tool, MCP |
+| `@ToolParam(required = false)` on a non-null parameter | The model leaves it out and gets `Parameter specified as non-null is null` instead of a result | Make the parameter nullable | Tool |
+| A `suspend` tool function | The schema is right, but every call fails: the model gets `Exception occurred in tool: weather (NullPointerException)`, an MCP client `null` with `isError` | A plain function, with `runBlocking` around the `suspend` calls inside | Tool, MCP |
+| An `internal` tool function | The tool is called `lookup$shop`, after the Kotlin module: `call()` fails with `No ToolCallback found for tool name: lookup` when the model calls `lookup`, and the MCP server does not start: `Tool name contains invalid characters` | Public, or `@Tool(name = "lookup")` | Tool, MCP |
+| `FunctionToolCallback.builder("weather") { request: WeatherRequest -> ... }` | Kotlin passes the trailing lambda as a `Consumer`, not as a `Function`: the lambda runs, and the model gets `null` as the tool result | `builder("weather", Function { request: WeatherRequest -> ... })`, a function reference, or `builder<WeatherRequest, Weather>("weather") { ... }` | Tool |
+| A value class parameter, `id: OrderId` | The JVM name of the function gets a hash: the tool is called `order-NnUN6m4` | `@Tool(name = "order")`; the argument converts | Tool |
+| A `ToolCallback` bean next to an MCP server starter | The MCP server publishes every `ToolCallback` bean as an MCP tool, next to the `@McpTool` functions: a tool made for the chat is open to every MCP client. `spring.ai.mcp.server.tool-callback-converter` set to `false`, which the configuration metadata does not list, removes the `@McpTool` tools as well | No `ToolCallback` bean: build the callback where the `ChatClient` is built, or use `@Tool` functions of a component, which the MCP server does not publish | MCP |
+| No `-java-parameters` | The parameters are `arg0` and `arg1` in the schema, and arguments sent by name arrive as `null` | The Spring Boot parent and Gradle plugin set it; otherwise `<javaParameters>true</javaParameters>` or `javaParameters = true` | Tool |
+| No `kotlin-reflect` | Every property of a data class and every nullable tool parameter is required: the model has to invent values | `org.jetbrains.kotlin:kotlin-reflect`, which the OpenAI starter brings | Tool |
+| No Jackson 3 Kotlin module, or only the one of Jackson 2 | `entity<T>()` fails with `Parameter specified as non-null is null` when the model leaves out a property with a default, which the schema allows | `tools.jackson.module:jackson-module-kotlin` | Tool |
+| `entity(List::class.java)` | The elements are `LinkedHashMap`: a `ClassCastException` comes later | `entity<List<Film>>()` | Tool |
+| `ThreadLocal`, MDC or `SecurityContextHolder` in a tool while streaming | The tools of `stream()` run on `boundedElastic`: the values are `null`, while `call()` sees them | `toolContext(mapOf(...))` | Tool |
+| `@JsonProperty` or `@JsonPropertyDescription` on a constructor parameter | Kotlin 2.3 puts it on the parameter only: the schema has `finalAnswer` and no description, while Jackson expects `final_answer`, so an answer that follows the schema does not convert | `@field:JsonProperty` and `@field:JsonPropertyDescription`, or Kotlin 2.4, which also puts them on the field | Kotlin 2.3 |
+| `spring.ai.openai.base-url` without `/v1` | Spring AI 2.x sends to `<base-url>/chat/completions`, so an OpenAI-compatible server answers 404 | `http://host:port/v1` | OpenAI |

@@ -43,6 +43,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`containers`](plugins/containers) | Builds images for JVM applications with a layered Dockerfile and an AOT cache or with Jib, and runs the JVM well in containers: heap and GC under limits, signals and PID 1, graceful shutdown and health probes |
 | [`opentelemetry`](plugins/opentelemetry) | Adds OpenTelemetry to JVM applications with the Java agent, the Spring Boot starter or the SDK and a Collector, finds the port, protocol and flush traps that send nothing without an error, and upgrades the agent from 1.x to 2.x with the renamed attributes and metrics |
 | [`grafana-lgtm`](plugins/grafana-lgtm) | Runs Grafana's LGTM stack for Spring Boot locally and in tests with Testcontainers, makes metrics, traces and logs arrive there, loads dashboards and alert rules as code, and writes PromQL, LogQL and TraceQL with the names that Spring Boot and the OpenTelemetry agent send |
+| [`spring-ai`](plugins/spring-ai) | Writes and reviews Spring AI 2.1 in Kotlin: chat clients, structured output into data classes, tools, MCP server tools, streaming into a `Flow`, session memory and tests without a model, finds the Kotlin traps that change the JSON schema or fail every tool call without an error, and upgrades from Spring AI 1.1 to 2.0 and 2.1 |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -587,6 +588,24 @@ against the container, each in its own JVM, and runs every query of `queries.md`
 with the OpenTelemetry Java agent against the image and runs the same queries. It checks the documentation and every
 link, and prints a NOTE when a newer image, agent or appender is out. It downloads Maven and the agent into
 `$TMPDIR/verify-grafana-lgtm`, with its own local Maven repository.
+
+## Update `spring-ai`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25 and JDK 21:
+
+```bash
+kotlin tests/spring-ai/VerifySpringAi.main.kts
+```
+
+It reads the Spring AI and Spring Boot POMs for the versions, and the Spring AI jars with `javap`, their configuration
+metadata and the Javadoc for the classes, methods, properties and annotation defaults that the skills name. It builds
+Kotlin projects with Maven and runs them: a probe for each pitfall with a scripted chat model, again without the Jackson
+3 Kotlin module, with the one of Jackson 2, without `kotlin-reflect`, without `-java-parameters` and with Kotlin 2.3; a
+stateless MCP server with the same traps, called over HTTP; the examples of `patterns.md` and their tests against a
+local server that answers like the OpenAI Chat Completions API; and each upgrade row on Spring AI 1.1.8 with Spring Boot
+3.5 and Kotlin 1.9 against 2.1.1. Kotlin 1.9 runs on JDK 21, from `JAVA_HOME_21_X64` or `~/.sdkman`. It checks every
+link. It needs no Docker and no API key. It downloads Maven into `$TMPDIR/verify-spring-ai`, with its own local Maven
+repository.
 
 ## Update `maven`
 

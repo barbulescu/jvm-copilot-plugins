@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.17.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
+    "version": "1.18.0"
   },
   "plugins": [
     {
@@ -271,6 +271,14 @@
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": ["grafana", "lgtm", "otel-lgtm", "prometheus", "tempo", "loki", "promql", "logql", "traceql", "testcontainers", "dashboards", "alerting", "spring-boot", "opentelemetry", "java"]
+    },
+    {
+      "name": "spring-ai",
+      "source": "./plugins/spring-ai",
+      "description": "Spring AI 2.1 in Kotlin and Java: ChatClient, structured output into data classes with entity<T>(), tools with @Tool and FunctionToolCallback, MCP server tools with @McpTool, streaming into a Flow, session memory and tests without a model, the Kotlin traps that the JSON schema and the tool calls hide, each tested on Spring AI 2.1.1 with Spring Boot 4.2.1, Kotlin 2.4.21 and Java 25, and the upgrade from Spring AI 1.1 to 2.0 and 2.1 with the changes that give no error",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["spring-ai", "llm", "chatclient", "tools", "tool-calling", "structured-output", "mcp", "openai", "session-memory", "coroutines", "spring-boot", "upgrade", "kotlin", "java"]
     },
     {
       "name": "maven",

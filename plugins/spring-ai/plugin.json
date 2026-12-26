@@ -1,0 +1,9 @@
+{
+  "name": "spring-ai",
+  "description": "Spring AI 2.1 in Kotlin and Java: ChatClient, structured output into data classes with entity<T>(), tools with @Tool and FunctionToolCallback, MCP server tools with @McpTool, streaming into a Flow, session memory and tests without a model, the Kotlin traps that the JSON schema and the tool calls hide, each tested on Spring AI 2.1.1 with Spring Boot 4.2.1, Kotlin 2.4.21 and Java 25, and the upgrade from Spring AI 1.1 to 2.0 and 2.1 with the changes that give no error",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["spring-ai", "llm", "chatclient", "tools", "tool-calling", "structured-output", "mcp", "openai", "session-memory", "coroutines", "spring-boot", "upgrade", "kotlin", "java"]
+}
