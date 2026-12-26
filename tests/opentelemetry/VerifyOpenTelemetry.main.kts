@@ -713,7 +713,7 @@ fun links() {
     val files = Files.walk(Path.of("plugins/opentelemetry")).use { walk -> walk.filter { it.toString().endsWith(".md") }.toList() }
     for (file in files) Regex("https://[^\\s)`>\\]\"<]+").findAll(read(file)).forEach { url -> url.value.replace(Regex("[.,]\$"), "").takeUnless { "example.com" in it }?.let { urls += it } }
     for (url in urls) {
-        val response = http.send(HttpRequest.newBuilder(URI.create(url.substringBefore('#'))).build(), HttpResponse.BodyHandlers.ofString())
+        val response = send(url.substringBefore('#'))
         check(response.statusCode() == 200, "The link does not answer (${response.statusCode()}): $url")
         val anchor = url.substringAfter('#', "")
         if (anchor.isNotEmpty() && response.statusCode() == 200) check(Regex("id=\"?${Regex.escape(anchor)}[\"\\s>]").containsMatchIn(response.body()), "The anchor is missing: $url")
@@ -721,6 +721,20 @@ fun links() {
 }
 
 // ---------------------------------------------------------------- helpers
+
+/** Asks again after a 429, a 5xx or a dropped connection: hosts answer CI runners so now and then, and the next request passes. */
+fun send(url: String): HttpResponse<String> {
+    for (attempt in 1..3) {
+        try {
+            val response = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.ofString())
+            if (attempt == 3 || (response.statusCode() != 429 && response.statusCode() < 500)) return response
+        } catch (e: IOException) {
+            if (attempt == 3) throw e
+        }
+        Thread.sleep(10_000L * attempt)
+    }
+    throw IllegalStateException("Unreachable")
+}
 
 val tested = mutableMapOf<Pair<Path, String>, MutableSet<String>>()
 

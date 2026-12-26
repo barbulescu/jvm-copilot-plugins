@@ -820,12 +820,26 @@ fun links() {
         Regex("https://[^\\s)`>\\]\"]+").findAll(read(file)).forEach { urls += it.value.replace(Regex("[.,]\$"), "") }
     }
     for (url in urls) {
-        val status = http.send(HttpRequest.newBuilder(URI.create(url.substringBefore('#'))).build(), HttpResponse.BodyHandlers.discarding()).statusCode()
+        val status = send(url.substringBefore('#')).statusCode()
         check(status == 200, "The link does not answer ($status): $url")
     }
 }
 
 // ---------------------------------------------------------------- helpers
+
+/** Asks again after a 429, a 5xx or a dropped connection: hosts answer CI runners so now and then, and the next request passes. */
+fun send(url: String): HttpResponse<String> {
+    for (attempt in 1..3) {
+        try {
+            val response = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.ofString())
+            if (attempt == 3 || (response.statusCode() != 429 && response.statusCode() < 500)) return response
+        } catch (e: IOException) {
+            if (attempt == 3) throw e
+        }
+        Thread.sleep(10_000L * attempt)
+    }
+    throw IllegalStateException("Unreachable")
+}
 
 data class Result(val exit: Int, val output: String) {
     fun tail(): String = javaLines(output).takeLast(25).joinToString("\n")

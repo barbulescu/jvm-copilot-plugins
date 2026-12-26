@@ -572,12 +572,26 @@ fun links() {
     val files = Files.walk(Path.of("plugins/pitest")).use { walk -> walk.filter { it.toString().endsWith(".md") }.toList() }
     for (file in files) Regex("https://[^\\s)`>\\]\"<]+").findAll(read(file)).forEach { urls += it.value.replace(Regex("[.,]\$"), "") }
     for (url in urls) {
-        val code = http.send(HttpRequest.newBuilder(URI.create(url.substringBefore('#'))).build(), HttpResponse.BodyHandlers.discarding()).statusCode()
+        val code = send(url.substringBefore('#')).statusCode()
         check(code == 200, "The link does not answer ($code): $url")
     }
 }
 
 // ---------------------------------------------------------------- helpers
+
+/** Asks again after a 429, a 5xx or a dropped connection: hosts answer CI runners so now and then, and the next request passes. */
+fun send(url: String): HttpResponse<String> {
+    for (attempt in 1..3) {
+        try {
+            val response = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.ofString())
+            if (attempt == 3 || (response.statusCode() != 429 && response.statusCode() < 500)) return response
+        } catch (e: IOException) {
+            if (attempt == 3) throw e
+        }
+        Thread.sleep(10_000L * attempt)
+    }
+    throw IllegalStateException("Unreachable")
+}
 
 data class Result(val exit: Int, val output: String) {
     fun tail(): String = javaLines(output).filter { it.isNotBlank() }.takeLast(20).joinToString("\n").take(3000)

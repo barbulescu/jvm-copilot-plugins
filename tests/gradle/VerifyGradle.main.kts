@@ -741,6 +741,20 @@ fun wrapperFiles(dir: Path): List<String> = listOf("gradle/wrapper/gradle-wrappe
 
 // ---------------------------------------------------------------- helpers
 
+/** Asks again after a 429, a 5xx or a dropped connection: hosts answer CI runners so now and then, and the next request passes. */
+fun send(url: String): HttpResponse<String> {
+    for (attempt in 1..3) {
+        try {
+            val response = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.ofString())
+            if (attempt == 3 || (response.statusCode() != 429 && response.statusCode() < 500)) return response
+        } catch (e: IOException) {
+            if (attempt == 3) throw e
+        }
+        Thread.sleep(10_000L * attempt)
+    }
+    throw IllegalStateException("Unreachable")
+}
+
 data class Result(val exit: Int, val output: String) {
     fun tail(): String = output.lines().takeLast(15).joinToString("\n")
 }
@@ -894,7 +908,7 @@ fun deleteTree(dir: Path) {
 
 fun sha256(file: Path): String = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)))
 
-fun status(url: String): Int = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.discarding()).statusCode()
+fun status(url: String): Int = send(url).statusCode()
 
 fun get(url: String): String {
     val response = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.ofString())

@@ -1088,6 +1088,20 @@ fun links() {
 
 // ---------------------------------------------------------------- helpers
 
+/** Asks again after a 429, a 5xx or a dropped connection: hosts answer CI runners so now and then, and the next request passes. */
+fun send(url: String): HttpResponse<String> {
+    for (attempt in 1..3) {
+        try {
+            val response = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.ofString())
+            if (attempt == 3 || (response.statusCode() != 429 && response.statusCode() < 500)) return response
+        } catch (e: IOException) {
+            if (attempt == 3) throw e
+        }
+        Thread.sleep(10_000L * attempt)
+    }
+    throw IllegalStateException("Unreachable")
+}
+
 val tested = mutableMapOf<String, MutableSet<String>>()
 
 fun testedOn(text: String, vararg where: String) {
@@ -1159,7 +1173,7 @@ fun flat(markdown: String): String = markdown.replace(Regex("\\s+"), " ")
 fun fetch(url: String): HttpResponse<String> {
     var target = url
     repeat(5) {
-        val response = http.send(HttpRequest.newBuilder(URI.create(target)).build(), HttpResponse.BodyHandlers.ofString())
+        val response = send(target)
         val location = response.headers().firstValue("location").orElse(null)
         if (response.statusCode() !in 300..399 || location == null) return response
         target = URI.create(target).resolve(location).toString().replaceFirst(Regex("^http://"), "https://")
