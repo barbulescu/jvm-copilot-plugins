@@ -1,7 +1,7 @@
 # JVM plugins for GitHub Copilot
 
 A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Maven and Gradle,
-Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka,
+Spring Boot, Spring Security, cryptography, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka,
 observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and
 JSpecify, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, mutation
 testing with PIT, assessing and improving legacy designs, and a plugin that simplifies code and Maven dependencies.
@@ -14,6 +14,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`gradle`](plugins/gradle) | Writes and reviews Gradle builds in the Kotlin and Groovy DSL and the Gradle Wrapper with the practices the project's Gradle version supports, finds the pitfalls that pass silently, and upgrades Gradle step by step from 6 to 9 |
 | [`spring-boot`](plugins/spring-boot) | Writes and reviews Spring Boot code with the features its version supports, and upgrades Spring Boot step by step from 2.0 to 4.2 |
 | [`spring-security`](plugins/spring-security) | Writes and reviews Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrades Spring Security step by step from 5.x to 7.2 |
+| [`crypto`](plugins/crypto) | Writes and reviews encryption, keys, hashing, password hashing, signatures and secure randomness with the JCA of JDK 8 to 25 and Spring Security Crypto, finds the misuses that run without an error and still leak, and fixes them in legacy code without losing the ciphertexts, password hashes and tokens already stored |
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
 | [`wiremock`](plugins/wiremock) | Writes and reviews WireMock tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently, and upgrades WireMock from 2.x to 3.x, from Spring Cloud Contract WireMock, and toward 4.0 |
 | [`testcontainers`](plugins/testcontainers) | Writes and reviews Testcontainers tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently or fail only in the whole suite, and upgrades Testcontainers to 1.21.4 and from 1.21 to 2.0 |
@@ -170,6 +171,24 @@ kotlin tests/spring-security/VerifyCoroutines.main.kts
 It builds a Kotlin MVC application with `suspend` handlers, HTTP Basic and method security on Spring Boot 3.5 and 4.2, with
 `SecurityContextElement` as the page shows it, and calls it as users with and without the role: without context propagation,
 with it, and on 4.2 also without `spring-boot-reactor`. It compares each row with what the application did.
+
+## Update `crypto`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25:
+
+```bash
+kotlin tests/crypto/VerifyCrypto.main.kts
+```
+
+It needs JDK 8, 11, 17 and 21 as well, from `JAVA_HOME_<n>_X64` or `~/.sdkman/candidates/java`. It reads the providers
+of each JDK for the table of versions, and runs a probe for each pitfall on the JDKs that its row names, in Kotlin with
+the `kotlin` command, and with Spring Security Crypto 6.5 and 7.2, whose releases it reads with `javap`. It compiles the
+examples of `patterns.md` and `migrations.md`, runs their tests with JUnit and a driver that uses each of them on JDK 25
+and, for the Java 8 ones, on JDK 8, and checks that the Kotlin and the Java `Aead` read each other's messages. It runs the
+grep commands of `migrations.md` on code with each misuse and on the examples, and SpotBugs with find-sec-bugs in Maven
+as `crypto-legacy` configures it. It compares the versions with Maven Central and the Spring Boot BOMs, checks every
+link, and prints a NOTE when a newer Spring Security Crypto, Bouncy Castle, SpotBugs plugin or find-sec-bugs is out. It
+needs no Docker. It downloads Maven into `$TMPDIR/verify-crypto`, with its own local Maven repository.
 
 ## Update `junit`
 

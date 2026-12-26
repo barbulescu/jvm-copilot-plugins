@@ -1,0 +1,9 @@
+{
+  "name": "crypto",
+  "description": "Encryption, keys, hashing, password hashing, signatures and secure randomness in Java and Kotlin with the JCA/JCE of JDK 8 to 25 and Spring Security Crypto: AES-GCM with a key id, keys in PKCS12 and derived with HKDF, tokens and HMACs compared in constant time, the misuses that encrypt or hash without an error and still leak, and the migration of legacy ciphertexts, password hashes and hard-coded keys without losing stored data",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["crypto", "cryptography", "jca", "jce", "aes-gcm", "encryption", "hashing", "password-hashing", "secure-random", "keystore", "signatures", "spring-security-crypto", "find-sec-bugs", "java", "kotlin"]
+}
