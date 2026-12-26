@@ -44,6 +44,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`opentelemetry`](plugins/opentelemetry) | Adds OpenTelemetry to JVM applications with the Java agent, the Spring Boot starter or the SDK and a Collector, finds the port, protocol and flush traps that send nothing without an error, and upgrades the agent from 1.x to 2.x with the renamed attributes and metrics |
 | [`grafana-lgtm`](plugins/grafana-lgtm) | Runs Grafana's LGTM stack for Spring Boot locally and in tests with Testcontainers, makes metrics, traces and logs arrive there, loads dashboards and alert rules as code, and writes PromQL, LogQL and TraceQL with the names that Spring Boot and the OpenTelemetry agent send |
 | [`spring-ai`](plugins/spring-ai) | Writes and reviews Spring AI 2.1 in Kotlin: chat clients, structured output into data classes, tools, MCP server tools, streaming into a `Flow`, session memory and tests without a model, finds the Kotlin traps that change the JSON schema or fail every tool call without an error, and upgrades from Spring AI 1.1 to 2.0 and 2.1 |
+| [`embabel`](plugins/embabel) | Writes and reviews Embabel Agent 1.5 agents in Kotlin: actions that the planner chains by type, typed model calls with validation, tools, goals over MCP and tests without a model, finds the Kotlin traps that leave a plan stuck or fail every tool call, and compares Embabel with Spring AI in features, recommended usage and maturity |
 | [`architecture-tests`](plugins/architecture-tests) | Recommends and adds ArchUnit, Konsist and detekt rules |
 
 ## Install
@@ -606,6 +607,23 @@ local server that answers like the OpenAI Chat Completions API; and each upgrade
 3.5 and Kotlin 1.9 against 2.1.1. Kotlin 1.9 runs on JDK 21, from `JAVA_HOME_21_X64` or `~/.sdkman`. It checks every
 link. It needs no Docker and no API key. It downloads Maven into `$TMPDIR/verify-spring-ai`, with its own local Maven
 repository.
+
+## Update `embabel`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25:
+
+```bash
+kotlin tests/embabel/VerifyEmbabel.main.kts
+```
+
+It reads the Embabel, Spring AI and Spring Boot POMs for the versions and the dates of the comparison, the Embabel jars
+with `javap`, their configuration metadata and the model catalog, and the Embabel guide for what the skills say about
+it. It builds Kotlin projects with Maven and runs them on Embabel 1.5.6 with Spring Boot 4.1.1: a probe for each pitfall,
+with planning tests that mock the model, and against a local server that answers like the OpenAI API through the
+`openai-custom` and the OpenAI starters, again on Spring Boot 4.2.1 with Kotlin 2.4.21 and the Spring AI 2.1.1 BOM; the
+examples of `patterns.md` with their tests and an MCP client over HTTP, and the same with the defaults that the pitfalls
+name. It checks every link, and the GitHub numbers of the comparison when the GitHub API answers. It needs no Docker and
+no API key. It downloads Maven into `$TMPDIR/verify-embabel`, with its own local Maven repository.
 
 ## Update `maven`
 

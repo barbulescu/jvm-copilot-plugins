@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.18.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI and Embabel agents, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
+    "version": "1.19.0"
   },
   "plugins": [
     {
@@ -279,6 +279,14 @@
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": ["spring-ai", "llm", "chatclient", "tools", "tool-calling", "structured-output", "mcp", "openai", "session-memory", "coroutines", "spring-boot", "upgrade", "kotlin", "java"]
+    },
+    {
+      "name": "embabel",
+      "source": "./plugins/embabel",
+      "description": "Embabel Agent 1.5 in Kotlin: agents whose @Action functions the GOAP planner chains by their parameter and return types, LLM calls through OperationContext.ai() with createObject<T>() into validated data classes, tools with @LlmTool, goals exported over MCP and tests without a model with FakeOperationContext and EmbabelMockitoIntegrationTest, the Kotlin traps that leave a plan stuck or a tool failing, each tested on Embabel 1.5.6 with Spring Boot 4.1.1, Kotlin 2.3.21 and Java 25, and how Embabel compares with Spring AI in features, recommended usage and maturity",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["embabel", "agents", "goap", "planning", "llm", "tools", "structured-output", "mcp", "spring-ai", "spring-boot", "testing", "kotlin"]
     },
     {
       "name": "maven",

@@ -62,3 +62,4 @@ jobs:
       - run: kotlin tests/opentelemetry/VerifyOpenTelemetry.main.kts
       - run: kotlin tests/grafana-lgtm/VerifyGrafanaLgtm.main.kts
       - run: kotlin tests/spring-ai/VerifySpringAi.main.kts
+      - run: kotlin tests/embabel/VerifyEmbabel.main.kts
