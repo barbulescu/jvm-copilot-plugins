@@ -28,14 +28,21 @@ val jdk21 = setOf(
     "spring-test/VerifyLegacy",
 )
 
+// The checks whose downloads CI does not cache: 1.2 and 0.9 GB, so that the others fit in the 10 GB of the repository's caches.
+val uncached = setOf(
+    "gradle/VerifyGradle",
+    "openrewrite/VerifyOpenRewrite",
+)
+
 class Check(val script: Path) {
     val name = "${script.parent.name}/${script.name.removeSuffix(".main.kts")}"
     val text = script.readText()
     val plugins = Regex("\"plugins/([a-z0-9-]+)").findAll(text).map { it.groupValues[1] }.toSet() + script.parent.name
     val walksAllPlugins = "Path.of(\"plugins\")" in text
     // The folder in java.io.tmpdir where the check keeps its downloads, which CI caches.
-    val cache = Regex("Path\\.of\\(System\\.getProperty\\(\"java\\.io\\.tmpdir\"\\), \"(verify-[a-z0-9-]+)\"\\)").find(text)?.groupValues?.get(1).orEmpty()
     val jdk = if (name in jdk21) 21 else 25
+    val cache = if (name in uncached) "" else
+        Regex("Path\\.of\\(System\\.getProperty\\(\"java\\.io\\.tmpdir\"\\), \"(verify-[a-z0-9-]+)\"\\)").find(text)?.groupValues?.get(1).orEmpty()
 
     fun affectedBy(file: String): Boolean {
         if (file.startsWith("tests/")) return file.startsWith("tests/${script.parent.name}/")
@@ -54,9 +61,9 @@ val checks = Files.list(Path.of("tests")).use { dirs -> dirs.filter(Files::isDir
     // The longest checks are the largest scripts: they start first, while the runners are limited.
     .sortedByDescending { it.text.length }
 
-val unknown = jdk21 - checks.map { it.name }.toSet()
+val unknown = (jdk21 + uncached) - checks.map { it.name }.toSet()
 if (unknown.isNotEmpty()) {
-    System.err.println("jdk21 names checks that do not exist: $unknown")
+    System.err.println("jdk21 or uncached names checks that do not exist: $unknown")
     exitProcess(2)
 }
 

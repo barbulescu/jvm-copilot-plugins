@@ -69,7 +69,8 @@ jobs:
             25
       - id: week
         run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
-      # The downloads of the check, saved once a week: the 10 GB of the repository's caches hold one copy of each.
+      # The downloads of the check, saved once a week. The largest are left out, see scripts/select-checks.main.kts,
+      # so that one copy of each of the others fits in the 10 GB of the repository's caches.
       - if: matrix.cache != ''
         uses: actions/cache@v6
         with:
