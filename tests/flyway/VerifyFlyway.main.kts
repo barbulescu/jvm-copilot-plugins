@@ -65,7 +65,8 @@ fun javaLines(text: String): List<String> = text.lines().let { if (it.isNotEmpty
 // ---------------------------------------------------------------- the database
 
 lateinit var engine: String
-lateinit var container: String
+/** Empty until the container runs: Kotlin 2.5 scripts fail on ::container.isInitialized of a top-level lateinit var. */
+var container = ""
 var port = 0
 
 fun startDatabase() {
@@ -83,7 +84,7 @@ fun startDatabase() {
 }
 
 fun stopDatabase() {
-    if (::container.isInitialized) exec(work, listOf(engine, "stop", container))
+    if (container.isNotEmpty()) exec(work, listOf(engine, "stop", container))
 }
 
 fun psql(db: String, sql: String): Result = exec(work, listOf(engine, "exec", container, "psql", "-h", "127.0.0.1", "-U", "shop", "-d", db, "-v", "ON_ERROR_STOP=1", "-tAc", sql))
