@@ -1,7 +1,7 @@
 # JVM plugins for GitHub Copilot
 
 A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin projects: the languages, Maven and Gradle,
-Spring Boot, Spring Security, cryptography, TLS with SSL bundles, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka,
+Spring Boot, Spring Security, cryptography, TLS with SSL bundles, Java Flight Recorder, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka,
 observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and
 JSpecify, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, mutation
 testing with PIT, assessing and improving legacy designs, and a plugin that simplifies code and Maven dependencies.
@@ -16,6 +16,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`spring-security`](plugins/spring-security) | Writes and reviews Spring Security configuration in Java and Kotlin with the features its version supports, including OAuth2, token exchange and caching, and upgrades Spring Security step by step from 5.x to 7.2 |
 | [`crypto`](plugins/crypto) | Writes and reviews encryption, keys, hashing, password hashing, signatures and secure randomness with the JCA of JDK 8 to 25 and Spring Security Crypto, finds the misuses that run without an error and still leak, and fixes them in legacy code without losing the ciphertexts, password hashes and tokens already stored |
 | [`ssl`](plugins/ssl) | Configures TLS in Spring Boot with SSL bundles in Java and Kotlin: keystores and truststores in PKCS12 and PEM, HTTPS servers and mutual TLS, `RestClient`, `WebClient`, HTTP interfaces, Kafka, Redis and the other connections, certificates that rotate without a restart and expire visibly, finds the settings that let clients in without a certificate or keep an old one without an error, and moves trust-all code, `javax.net.ssl` properties and `server.ssl` key stores to bundles and from Spring Boot 3.5 to 4.x |
+| [`jfr`](plugins/jfr) | Records Java Flight Recorder data on JDK 8 to 25 so that it survives a restart, a SIGKILL and a container, with the settings that catch short locks and exceptions and without the secrets of the environment, writes custom events in Java and Kotlin with the field types, units and names that JFR keeps, records Spring startup steps and tests events, and analyses recordings by question with `jfr view`, `jfr print`, `jfr scrub` and `RecordingFile` |
 | [`junit`](plugins/junit) | Writes and reviews JUnit tests in Java and Kotlin with the features the project's version supports, and migrates from JUnit 4 to 5 and from 5 to 6 |
 | [`wiremock`](plugins/wiremock) | Writes and reviews WireMock tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently, and upgrades WireMock from 2.x to 3.x, from Spring Cloud Contract WireMock, and toward 4.0 |
 | [`testcontainers`](plugins/testcontainers) | Writes and reviews Testcontainers tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently or fail only in the whole suite, and upgrades Testcontainers to 1.21.4 and from 1.21 to 2.0 |
@@ -208,6 +209,26 @@ Kafka, Redis, RabbitMQ and MongoDB without their servers. It builds the examples
 that the script of `certificates.md` makes, runs the other commands of `certificates.md`, the openssl ones only with
 OpenSSL 3, and the grep of `ssl-upgrade` on legacy code, and checks every link. It needs no Docker. It downloads Maven
 into `$TMPDIR/verify-ssl`, with its own local Maven repository.
+
+## Update `jfr`
+
+After a change to a JDK, a setting, an example or a pitfall, run the check with JDK 25:
+
+```bash
+kotlin tests/jfr/VerifyJfr.main.kts
+```
+
+It needs JDK 8, 11, 17 and 21 as well, from `JAVA_HOME_<n>_X64` or `~/.sdkman/candidates/java`, and the `kotlin` and
+`kotlinc` commands. It fills the table of JDK versions of `jfr-record` from probes on each JDK, reads `default.jfc`,
+`profile.jfc` and `jfr help configure` for the settings, and runs a probe for each pitfall on the JDKs that its row
+names: what a JVM writes at exit, after SIGTERM, SIGKILL and `ExitOnOutOfMemoryError`, typos in options, thresholds,
+stack depth, the secrets in a recording, a jlink image without `jdk.jfr` and the tools of the Temurin 25 JRE, which it
+downloads once a week. It runs the commands of the skills, with `jcmd` against running JVMs, compiles and runs the
+custom events of `patterns.md` with their JUnit tests on JDK 8 and 25 and in Kotlin, records the startup of Spring Boot
+3.5 and 4.2 in Java and Kotlin, and runs every recipe of `jfr-analyze` on recordings of a workload with a known hot
+method, allocation site, lock, socket read, exceptions, leak and pinned virtual thread. CPU-time sampling is checked as
+recorded on Linux and as refused elsewhere. It checks every link, with `curl` for bugs.openjdk.org, which refuses the
+Java HTTP client. It needs no Docker. It downloads Maven into `$TMPDIR/verify-jfr`, with its own local Maven repository.
 
 ## Update `junit`
 

@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, cryptography with the JCA and Spring Security Crypto, TLS with Spring SSL bundles, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI and Embabel agents, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.22.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, cryptography with the JCA and Spring Security Crypto, TLS with Spring SSL bundles, Java Flight Recorder, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI and Embabel agents, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
+    "version": "1.23.0"
   },
   "plugins": [
     {
@@ -55,6 +55,14 @@
       "version": "1.0.0",
       "license": "Apache-2.0",
       "keywords": ["ssl", "tls", "mtls", "ssl-bundles", "keystore", "truststore", "pkcs12", "pem", "certificates", "spring-boot", "restclient", "webclient", "kafka", "java", "kotlin", "upgrade", "migration"]
+    },
+    {
+      "name": "jfr",
+      "source": "./plugins/jfr",
+      "description": "Java Flight Recorder on JDK 8 to 25 in Java and Kotlin: recordings that survive a restart, a SIGKILL and a container, with the settings that catch short locks and exceptions and without the secrets of the environment; custom events with the field types, units and names that JFR keeps, Spring startup events and tests that assert events; and the analysis with jfr view, jfr print, scrub and RecordingFile, by question: CPU, allocation, GC, locks, I/O, exceptions, pinned virtual threads, method timing and CPU-time sampling of JDK 25",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["jfr", "java-flight-recorder", "flight-recorder", "profiling", "performance", "jcmd", "jdk-mission-control", "custom-events", "virtual-threads", "spring-boot", "java", "kotlin"]
     },
     {
       "name": "junit",
