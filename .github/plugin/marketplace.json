@@ -244,7 +244,7 @@
       "name": "spring-webflux",
       "source": "./plugins/spring-webflux",
       "description": "Reactive REST APIs with Spring WebFlux in Java and Kotlin: controllers with Mono, Flux and coroutines, the event loop and what blocks it, streaming with NDJSON and server-sent events, validation and problem details, WebTestClient tests, the traps that skip calls or lose errors without a trace, the upgrade from Spring Boot 3.5 to 4.x, and the way back to Spring MVC with virtual threads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["spring-webflux", "webflux", "reactor", "reactive", "coroutines", "netty", "streaming", "virtual-threads", "spring-boot", "upgrade", "migration", "java", "kotlin"]
     },

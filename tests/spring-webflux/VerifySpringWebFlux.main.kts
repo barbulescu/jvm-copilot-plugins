@@ -39,6 +39,10 @@ val central = "https://repo1.maven.org/maven2/"
 val http: HttpClient = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build()
 val cache: Path = Path.of(System.getProperty("java.io.tmpdir"), "verify-spring-webflux")
 val repository: Path = cache.resolve("repository")
+
+// Reactor Netty brings the native epoll transport for Linux x86-64 only. Elsewhere, its event loop threads are "nio".
+val transport = if (System.getProperty("os.name") == "Linux" && System.getProperty("os.arch") in setOf("amd64", "x86_64")) "epoll" else "nio"
+val threadNames = "Named `webflux-http-epoll-*` on Linux x86-64, where Reactor Netty brings the native epoll transport, and `webflux-http-nio-*` elsewhere, such as macOS or Linux on ARM"
 val problems = mutableListOf<String>()
 val notes = mutableListOf<String>()
 var checks = 0
@@ -452,14 +456,20 @@ fun probeApp(line: String) {
     val pitfalls = read(pitfallsFile)
     val skill = read(codeFile)
 
-    check(Regex("^200 text/plain;charset=UTF-8 - yes Thread\\[#\\d+,webflux-http-nio-\\d+,5,main]$").matches(p["thread"] ?: "") && "Named `webflux-http-nio-*`" in skill, "Spring Boot $line: handlers should run on webflux-http-nio threads: ${p["thread"]}")
+    check(Regex("^200 text/plain;charset=UTF-8 - yes Thread\\[#\\d+,webflux-http-$transport-\\d+,5,main]$").matches(p["thread"] ?: "") && threadNames in skill, "Spring Boot $line: handlers should run on webflux-http-$transport threads: ${p["thread"]}")
+    val nettyPoms = Files.list(repository.resolve("io/projectreactor/netty/reactor-netty-core")).use { it.toList() }
+        .flatMap { dir -> Files.list(dir).use { files -> files.filter { it.toString().endsWith(".pom") }.toList() } }
+    val transports = nettyPoms.flatMap { pom ->
+        Regex("<artifactId>netty-transport-native-(\\w+)</artifactId>\\s*<version>[^<]*</version>\\s*<classifier>([^<]+)</classifier>").findAll(read(pom)).map { it.groupValues[1] + ":" + it.groupValues[2] }
+    }.toSet()
+    check(nettyPoms.isNotEmpty() && transports == setOf("epoll:linux-x86_64"), "Spring Boot $line: Reactor Netty should bring a native transport only for Linux x86-64: $transports")
     check("Netty started on port" in run.output && "Tomcat started" !in run.output, "Spring Boot $line: the WebFlux starter should start Netty")
     val blocking = p["fastWhileBlocking"]?.toIntOrNull() ?: -1
     val offloaded = p["fastWhileOffloaded"]?.toIntOrNull() ?: -1
     check(blocking in 600..1000 && offloaded in 0..300, "Spring Boot $line: with one worker, a fast request should wait about 0.8 s behind a blocking call and not behind an offloaded one: $blocking ms, $offloaded ms")
     testedOn("| A blocking call in a handler, such as JDBC, `RestTemplate` or `Thread.sleep` |", token)
-    val blockMessage = Regex("block\\(\\)/blockFirst\\(\\)/blockLast\\(\\) are blocking, which is not supported in thread webflux-http-nio-\\d+").find(run.output)?.value
-    check(p["block"]?.startsWith("500 ") == true && blockMessage != null && "`block()/blockFirst()/blockLast() are blocking, which is not supported in thread webflux-http-nio-2`" in pitfalls, "Spring Boot $line: block() should answer 500 with the message of pitfalls.md: ${p["block"]}, $blockMessage")
+    val blockMessage = Regex("block\\(\\)/blockFirst\\(\\)/blockLast\\(\\) are blocking, which is not supported in thread webflux-http-$transport-\\d+").find(run.output)?.value
+    check(p["block"]?.startsWith("500 ") == true && blockMessage != null && "`block()/blockFirst()/blockLast() are blocking, which is not supported in thread webflux-http-nio-2`, or `webflux-http-epoll-2` on Linux x86-64" in pitfalls, "Spring Boot $line: block() should answer 500 with the message of pitfalls.md: ${p["block"]}, $blockMessage")
     testedOn("| `block()` in a handler |", token)
     check(p["forgotten"]?.endsWith(" ok") == true && p["calls.forgotten"]?.endsWith(" 0") == true && p["calls.returned"]?.endsWith(" 1") == true, "Spring Boot $line: a Mono that is not returned should never run: ${p["calls.forgotten"]}, ${p["calls.returned"]}")
     check("`return save(order).thenReturn(\"ok\");`" in pitfalls, "pitfalls.md should show the returned Mono as the probe has it")

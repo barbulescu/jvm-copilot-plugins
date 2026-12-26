@@ -34,7 +34,7 @@ code that runs too early, never runs, or runs on the wrong thread, and none of t
 | What | Where |
 |---|---|
 | Server | `Netty started on port` in the log; `Tomcat started` means Spring MVC runs, even with WebFlux on the classpath |
-| Event loop threads | Named `webflux-http-nio-*`; `reactor.netty.ioWorkerCount` sets how many, at least 4 by default |
+| Event loop threads | Named `webflux-http-epoll-*` on Linux x86-64, where Reactor Netty brings the native epoll transport, and `webflux-http-nio-*` elsewhere, such as macOS or Linux on ARM; `reactor.netty.ioWorkerCount` sets how many, at least 4 by default |
 | Blocking calls | JDBC, JPA, `RestTemplate`, `Thread.sleep`, file I/O, SDKs without a reactive API, `block()` |
 | Body limit | `spring.http.codecs.max-in-memory-size`, 256 KB by default |
 | Kotlin | `kotlinx-coroutines-reactor` for `suspend` and `Flow`; `jackson-module-kotlin` for data classes |

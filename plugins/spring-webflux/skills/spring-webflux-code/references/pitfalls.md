@@ -5,7 +5,7 @@ Each row was tested over HTTP on Java 25 with Spring Boot 3.5.16 (Boot 3.5) or 4
 | Trap | What happens | What to do | Tested on |
 |---|---|---|---|
 | A blocking call in a handler, such as JDBC, `RestTemplate` or `Thread.sleep` | No error, but it holds an event loop thread: with one worker thread, a fast request waits about 0.8 s while a call of 1 s blocks | `Mono.fromCallable(...).subscribeOn(Schedulers.boundedElastic())`: the fast request then answers in a few milliseconds | Boot 3.5, Boot 4.2 |
-| `block()` in a handler | 500, and the log says `block()/blockFirst()/blockLast() are blocking, which is not supported in thread webflux-http-nio-2` | Return the `Mono` and compose with `map` and `flatMap` | Boot 3.5, Boot 4.2 |
+| `block()` in a handler | 500, and the log says `block()/blockFirst()/blockLast() are blocking, which is not supported in thread webflux-http-nio-2`, or `webflux-http-epoll-2` on Linux x86-64 | Return the `Mono` and compose with `map` and `flatMap` | Boot 3.5, Boot 4.2 |
 | A `Mono` that the handler creates but does not return, such as `save(order); return Mono.just("ok");` | 200, and the save never runs | Return it: `return save(order).thenReturn("ok");` | Boot 3.5, Boot 4.2 |
 | `subscribe()` inside a handler | 200 before the work is done; an error only reaches the log as `ErrorCallbackNotImplemented` | Return the `Mono` | Boot 3.5, Boot 4.2 |
 | `Mono.just(load())` as the fallback of `switchIfEmpty` | `load()` runs on every request, also when the value is there | `Mono.fromCallable(() -> load())` or `Mono.defer` | Boot 3.5, Boot 4.2 |
