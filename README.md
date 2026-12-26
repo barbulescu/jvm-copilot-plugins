@@ -28,7 +28,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package, or migrates to them from JSR-305, Spring and others, and verifies them with NullAway |
 | [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
 | [`simplify`](plugins/simplify) | Finds unused Maven dependencies and unused code, and simplifies Java and Kotlin code with the patterns its version supports, without changing what the code does |
-| [`immutability`](plugins/immutability) | Writes and reviews immutable types in Java and Kotlin and uses them with Spring Boot, finds the pitfalls that let state change silently, and makes existing code immutable step by step: records, data classes, collections, configuration properties, caches, Jackson, Spring Data JDBC and JPA |
+| [`immutability`](plugins/immutability) | Writes and reviews immutable types in Java and Kotlin and uses them with Spring Boot, finds the pitfalls that let state change silently, and makes existing code immutable step by step: records, data classes, collections, configuration properties, caches, Jackson and Spring Data JDBC |
 | [`apache-camel`](plugins/apache-camel) | Writes and reviews Apache Camel routes on Spring Boot, finds the defaults that lose or duplicate messages silently, and replaces the routes with plain Spring Boot one by one: `@Scheduled`, `RestClient`, `@Retryable`, `@JmsListener`, `@KafkaListener` and tables, with a test that checks the route and then its replacement |
 | [`flowable`](plugins/flowable) | Writes and reviews Flowable BPMN processes on Spring Boot, finds the behavior that surprises in transactions, async jobs, variables and versions, and replaces the processes with plain Spring Boot one by one: the state in a table, `@Transactional` and `@Scheduled`, the instances that wait moved with SQL, and the engine's tables dropped |
 | [`openrewrite`](plugins/openrewrite) | Runs OpenRewrite recipes on Maven and Gradle projects once or in CI, knows which releases resolve since they left Maven Central and what the licenses allow, and writes and tests your own recipes: declarative, Refaster and Java with `RewriteTest` |
@@ -347,8 +347,8 @@ kotlin tests/immutability/VerifyImmutability.main.kts
 It reads the Spring Boot BOMs and the Kotlin standard library from Maven Central, and JEP 500 and the Jackson 3 migration guide,
 and compares them with the skills. It compiles a probe for each Java feature with `--release` of its version and of the one
 before. Then it builds Maven projects: plain Java with Lombok and plain Kotlin with the examples in `patterns.md` and a probe for
-each pitfall, and Spring Boot 3.5 and 4.2 projects on H2 with the Spring examples and probes, also without `-parameters`, without
-`jackson-module-kotlin`, and with JPA. It runs the search of `immutability-refactor` on samples and checks every link. It prints a
+each pitfall, and Spring Boot 3.5 and 4.2 projects on H2 with the Spring examples and probes, also without `-parameters` and without
+`jackson-module-kotlin`. It runs the search of `immutability-refactor` on samples and checks every link. It prints a
 NOTE when a newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-immutability`, with its own local
 Maven repository.
 

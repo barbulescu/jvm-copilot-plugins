@@ -6,8 +6,8 @@
  * It reads the Spring Boot BOMs, the Kotlin standard library, JEP 500 and the Jackson 3 migration guide, and compares them
  * with the skills, and it compiles a probe for each Java feature with --release of its version and of the one before. Then
  * it builds Maven projects: plain Java with Lombok and plain Kotlin with their examples and a probe for each pitfall, and
- * Spring Boot 3.5 and 4.2 projects on H2 with the Spring examples and probes, also without -parameters, without
- * jackson-module-kotlin, and with JPA. It runs the search of immutability-refactor on samples and checks every link.
+ * Spring Boot 3.5 and 4.2 projects on H2 with the Spring examples and probes, also without -parameters and without
+ * jackson-module-kotlin. It runs the search of immutability-refactor on samples and checks every link.
  * Everything is cached in $TMPDIR/verify-immutability, with its own local Maven repository, so ~/.m2 stays as it is. It
  * needs no Docker.
  */
@@ -54,8 +54,6 @@ val boot35 = "3.5.16"
 val boot42 = "4.2.1"
 val jackson35 = "2.21.4"
 val jackson42 = "3.1.9"
-val hibernate35 = "6.6.53.Final"
-val hibernate42 = "7.4.18.Final"
 val kotlinVersion = "2.4.21"
 val kotlinNext = "2.5.0"
 val lombokVersion = "1.18.48"
@@ -73,20 +71,16 @@ fun versions() {
     for (line in listOf("3.5", "4.0", "4.1", "4.2")) {
         val bom = read(download(bomPath(newest(boots, "$line."))))
         val jackson = property(bom, "jackson-bom.version").substringBefore('.')
-        val hibernate = property(bom, "hibernate.version").split('.').take(2).joinToString(".")
-        check("| $line | $jackson | $hibernate |" in skill, "immutability-code should list Spring Boot $line with Jackson $jackson and Hibernate $hibernate")
+        check("| $line | $jackson |" in skill, "immutability-code should list Spring Boot $line with Jackson $jackson")
     }
     val bom35 = read(download(bomPath(boot35)))
     val bom42 = read(download(bomPath(boot42)))
-    check(property(bom35, "jackson-bom.version") == jackson35 && property(bom35, "hibernate.version") == hibernate35, "Spring Boot $boot35 should manage Jackson $jackson35 and Hibernate $hibernate35")
-    check(property(bom42, "jackson-bom.version") == jackson42 && property(bom42, "hibernate.version") == hibernate42, "Spring Boot $boot42 should manage Jackson $jackson42 and Hibernate $hibernate42")
+    check(property(bom35, "jackson-bom.version") == jackson35, "Spring Boot $boot35 should manage Jackson $jackson35")
+    check(property(bom42, "jackson-bom.version") == jackson42, "Spring Boot $boot42 should manage Jackson $jackson42")
     check(property(read(download(bomPath("4.0.0"))), "jackson-bom.version").startsWith("3.0."), "Spring Boot 4.0.0 should bring Jackson 3.0")
-    val header = "Java is JDK 25, Kotlin is $kotlinVersion, Lombok is $lombokVersion. Boot 3.5 is Spring Boot $boot35 with Jackson $jackson35"
+    val header = "Java is JDK 25, Kotlin is $kotlinVersion, Lombok is $lombokVersion. Boot 3.5 is Spring Boot $boot35 with Jackson $jackson35, " +
+        "Boot 4.2 is Spring Boot $boot42 with Jackson $jackson42"
     check(header in flat(read(pitfallsFile)) && header in flat(read(conversionsFile)), "pitfalls.md and conversions.md should name the tested versions: $header")
-    check(
-        "and Hibernate ${hibernate35.removeSuffix(".Final")}, Boot 4.2 is Spring Boot $boot42 with Jackson $jackson42 and Hibernate ${hibernate42.removeSuffix(".Final")}" in flat(read(pitfallsFile)),
-        "pitfalls.md should name the Hibernate versions",
-    )
     if (newest(boots, "3.5.") != boot35) notes += "Spring Boot ${newest(boots, "3.5.")} is out, the skills name $boot35"
     if (newest(boots, "4.2.") != boot42) notes += "Spring Boot ${newest(boots, "4.2.")} is out, the skills name $boot42"
     val kotlins = versionsOf("org/jetbrains/kotlin/kotlin-stdlib").filter { it.matches(Regex("\\d+\\.\\d+\\.\\d+")) }
@@ -951,105 +945,6 @@ fun kotlinSpringProbe(boot: String): String {
     """.trimIndent() + "\n"
 }
 
-val jpaModel = """
-    package probe;
-
-    import jakarta.persistence.Embeddable;
-    import jakarta.persistence.Embedded;
-    import jakarta.persistence.Entity;
-    import jakarta.persistence.GeneratedValue;
-    import jakarta.persistence.Id;
-    import org.hibernate.annotations.Immutable;
-    import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-    @SpringBootApplication
-    public class ProbeApp {
-    }
-
-    @Entity
-    record Product(@Id Long id, String name) {}
-
-    @Embeddable
-    record Address(String street, String city) {}
-
-    @Entity
-    class Buyer {
-        @Id @GeneratedValue Long id;
-        @Embedded Address address;
-
-        protected Buyer() {}
-
-        Buyer(Address address) {
-            this.address = address;
-        }
-    }
-
-    @Entity
-    @Immutable
-    class Country {
-        @Id String code;
-        String name;
-
-        protected Country() {}
-
-        Country(String code, String name) {
-            this.code = code;
-            this.name = name;
-        }
-    }
-""".trimIndent() + "\n"
-
-val jpaProbe = """
-    package probe;
-
-    import jakarta.persistence.EntityManager;
-    import java.util.concurrent.Callable;
-    import org.junit.jupiter.api.Test;
-    import org.springframework.beans.factory.annotation.Autowired;
-    import org.springframework.boot.test.context.SpringBootTest;
-    import org.springframework.transaction.support.TransactionTemplate;
-
-    @SpringBootTest
-    class JpaProbeTest {
-        @Autowired EntityManager em;
-        @Autowired TransactionTemplate tx;
-
-        static String t(Callable<Object> body) {
-            try {
-                return String.valueOf(body.call());
-            } catch (Exception e) {
-                return e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()).replace('\n', ' ');
-            }
-        }
-
-        static void observe(String key, Object value) {
-            System.out.println("OBSERVE " + key + "=" + value);
-        }
-
-        @Test
-        void probes() {
-            observe("jpa-record-persist", t(() -> { tx.executeWithoutResult(s -> em.persist(new Product(1L, "a"))); return "ok"; }));
-            em.clear();
-            observe("jpa-record-find", t(() -> tx.execute(s -> em.find(Product.class, 1L))));
-            em.clear();
-            Long id = tx.execute(s -> { Buyer buyer = new Buyer(new Address("Main 1", "Zurich")); em.persist(buyer); return buyer.id; });
-            em.clear();
-            observe("jpa-embeddable", tx.execute(s -> em.find(Buyer.class, id).address));
-            tx.executeWithoutResult(s -> em.persist(new Country("CH", "Switzerland")));
-            em.clear();
-            observe("immutable-dirty", t(() -> { tx.executeWithoutResult(s -> em.find(Country.class, "CH").name = "Changed"); return "no error"; }));
-            em.clear();
-            observe("immutable-after-dirty", tx.execute(s -> em.find(Country.class, "CH").name));
-            observe("immutable-jpql", t(() -> tx.execute(s -> em.createQuery("update Country c set c.name = 'Jpql' where c.code = 'CH'").executeUpdate())));
-            em.clear();
-            observe("immutable-after-jpql", tx.execute(s -> em.find(Country.class, "CH").name));
-            observe("immutable-remove", t(() -> { tx.executeWithoutResult(s -> em.remove(em.find(Country.class, "CH"))); return "no error"; }));
-            em.clear();
-            observe("immutable-after-remove", tx.execute(s -> em.find(Country.class, "CH")));
-        }
-    }
-""".trimIndent() + "\n"
-
 val probeSchema = "create table customer (id bigint generated by default as identity primary key, name varchar(100));\n"
 
 fun spring(all: List<Example>) {
@@ -1159,36 +1054,16 @@ fun spring(all: List<Example>) {
             }
         }
         check("`com.fasterxml.jackson.module` for Spring Boot 3, `tools.jackson.module` for Spring Boot 4" in flatPitfalls, "pitfalls.md should name both groups of jackson-module-kotlin")
-
-        // JPA
-        val jpaDir = project("jpa-$boot", bootPom("jpa-$boot", boot, boot("spring-boot-starter-data-jpa") + h2() + testStarter(), false), mapOf(
-            "src/main/java/probe/ProbeApp.java" to jpaModel,
-            "src/test/java/probe/JpaProbeTest.java" to jpaProbe,
-        ))
-        val jpa = mvnTest(jpaDir)
-        val j = observations(jpa.output)
-        check(passed(report(jpaDir, "JpaProbeTest", "probe")), "The JPA probe should run on $label:\n${jpa.tail()}")
-        val noConstructor = quote(flatPitfalls, "Loading fails: ")
-        check(j["jpa-record-persist"] == "ok" && j["jpa-record-find"]?.contains(noConstructor) == true, "On $label, a record entity should persist and fail on load with '$noConstructor': $j")
-        check(j["jpa-embeddable"] == "Address[street=Main 1, city=Zurich]", "On $label, a record should work as @Embeddable: $j")
-        check(j["immutable-dirty"] == "no error" && j["immutable-after-dirty"] == "Switzerland", "On $label, a change to an @Immutable entity should be dropped: $j")
-        if (three) {
-            check(j["immutable-jpql"] == "1" && j["immutable-after-jpql"] == "Jpql" && quote(flatPitfalls, "runs with the warning ") in jpa.output, "On $label, a JPQL update of an @Immutable entity should run with a warning: $j")
-        } else {
-            val message = quote(flatPitfalls, "and fails on Hibernate 7.4: ")
-            check(j["immutable-jpql"]?.contains(message) == true && j["immutable-after-jpql"] == "Switzerland", "On $label, a JPQL update of an @Immutable entity should fail with '$message': $j")
-        }
-        check(j["immutable-remove"] == "no error" && j["immutable-after-remove"] == "null", "On $label, remove should delete an @Immutable entity: $j")
     }
 
     for (row in listOf(
         "A `List`, `Set` or `Map` in a `@ConfigurationProperties` record", "A nested record in `@ConfigurationProperties`", "A `@Cacheable` method",
         "`configure`, `enable` or `registerModule`", "compiled without `-parameters`", "a no-argument constructor, filled by Jackson",
-        "without `jackson-module-kotlin`", "as a Spring Data JDBC entity", "A record as a JPA `@Entity`", "A Hibernate `@Immutable` entity",
+        "without `jackson-module-kotlin`", "as a Spring Data JDBC entity",
     )) testedOn(pitfallsFile, row, "3.5", "4.2")
     for (row in listOf(
         "A JavaBean or a Lombok `@Data` class", "A `@ConfigurationProperties` class with setters", "A Spring Data JDBC entity with setters",
-        "A JPA entity with public setters", "that Jackson fills",
+        "that Jackson fills",
     )) testedOn(conversionsFile, row, "3.5", "4.2")
     for (row in listOf("A Lombok `@Value` class", "A Lombok `@Builder` with `@Singular`")) testedOn(conversionsFile, row, lombokVersion)
     testedOn(conversionsFile, "`Collections.unmodifiableList(list)` in a field", "25")

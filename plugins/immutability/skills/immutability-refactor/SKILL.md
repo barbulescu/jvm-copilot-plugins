@@ -1,6 +1,6 @@
 ---
 name: immutability-refactor
-description: Make existing Java and Kotlin code immutable step by step, without changing what it does - JavaBeans and Lombok @Data and @Value classes to records, setter-based @ConfigurationProperties to records and data classes, field injection to constructor injection, var to val, mutable collections in signatures to copied lists, Spring Data JDBC entities with setters to records, and JPA entities without setters. Lists for each conversion what to search for and what then behaves differently - the order of JSON properties on Jackson 3, defaults that move to @DefaultValue, the id that only the copy from save() has, lists that throw on add or on null, final fields that Jackson 3 no longer writes - each tested on Java 25, Kotlin 2.4 and Spring Boot 3.5 and 4.2. Use when asked to make classes immutable, remove setters, convert classes to records or data classes, or find shared mutable state. To write new immutable code, use immutability-code.
+description: Make existing Java and Kotlin code immutable step by step, without changing what it does - JavaBeans and Lombok @Data and @Value classes to records, setter-based @ConfigurationProperties to records and data classes, field injection to constructor injection, var to val, mutable collections in signatures to copied lists, and Spring Data JDBC entities with setters to records. Lists for each conversion what to search for and what then behaves differently - the order of JSON properties on Jackson 3, defaults that move to @DefaultValue, the id that only the copy from save() has, lists that throw on add or on null, final fields that Jackson 3 no longer writes - each tested on Java 25, Kotlin 2.4 and Spring Boot 3.5 and 4.2. Use when asked to make classes immutable, remove setters, convert classes to records or data classes, or find shared mutable state. To write new immutable code, use immutability-code.
 ---
 
 # Make existing code immutable
@@ -24,7 +24,7 @@ result in one line, for example "Java 21, Kotlin 2.2, Spring Boot 3.5 with Jacks
 grep -rnE "@Data( |$)|@Setter( |$|\()|@Autowired *$|@Autowired +(private|protected|lateinit)|lateinit var|void set[A-Z]|Collections\.unmodifiable|Arrays\.asList|java\.util\.Date|java\.util\.Calendar|MutableList<|(^|[ (,])var [a-z][A-Za-z0-9_]*:" --include='*.java' --include='*.kt' src
 ```
 
-The search finds candidates, not proof: a setter can be needed by JPA or by a framework that binds forms, and
+The search finds candidates, not proof: a setter can be needed by a framework, such as one that binds forms, and
 `@Autowired` on a line of its own also marks a constructor. Read the callers before you change a class.
 
 ## 3. Work in this order
@@ -33,7 +33,7 @@ The search finds candidates, not proof: a setter can be needed by JPA or by a fr
 2. **Configuration:** `@ConfigurationProperties` classes with setters to records or data classes.
 3. **Beans:** field injection to one constructor with final fields.
 4. **Collections in signatures:** `List` instead of `MutableList` or `ArrayList`, copied when stored.
-5. **Entities:** Spring Data JDBC entities to records or data classes; JPA entities without setters, but no records.
+5. **Entities:** Spring Data JDBC entities to records or data classes.
 
 For each step, read the rows of `references/conversions.md` that apply, and write the new code as the immutability-code
 skill shows.

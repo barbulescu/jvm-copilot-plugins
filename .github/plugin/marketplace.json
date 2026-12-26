@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.16.0"
+    "version": "1.17.0"
   },
   "plugins": [
     {
@@ -155,8 +155,8 @@
     {
       "name": "immutability",
       "source": "./plugins/immutability",
-      "description": "Write, review and refactor immutable types in Java and Kotlin and use them with Spring Boot: records, data classes and collections that cannot change behind the caller's back, configuration properties, caches, Jackson, Spring Data JDBC and JPA, avoid the pitfalls that let state change silently, and make existing code immutable step by step",
-      "version": "1.0.0",
+      "description": "Write, review and refactor immutable types in Java and Kotlin and use them with Spring Boot: records, data classes and collections that cannot change behind the caller's back, configuration properties, caches, Jackson and Spring Data JDBC, avoid the pitfalls that let state change silently, and make existing code immutable step by step",
+      "version": "1.1.0",
       "license": "Apache-2.0",
       "keywords": ["immutability", "records", "data-classes", "collections", "java", "kotlin", "spring-boot", "jackson", "lombok", "refactoring"]
     },

@@ -1,8 +1,7 @@
 # Immutability pitfalls
 
 Each pitfall was tested on the versions in the last column. Java is JDK 25, Kotlin is 2.4.21, Lombok is 1.18.48. Boot 3.5
-is Spring Boot 3.5.16 with Jackson 2.21.4 and Hibernate 6.6.53, Boot 4.2 is Spring Boot 4.2.1 with Jackson 3.1.9 and
-Hibernate 7.4.18, both on H2.
+is Spring Boot 3.5.16 with Jackson 2.21.4, Boot 4.2 is Spring Boot 4.2.1 with Jackson 3.1.9, both on H2.
 
 ## Java and Kotlin
 
@@ -20,7 +19,7 @@ Hibernate 7.4.18, both on H2.
 | `copy()` of a data class | The copy is shallow: it shares lists and other mutable objects with the original | Properties of types that cannot change: `List` copied with `toList()` | Kotlin 2.4 |
 | A data class with a private constructor and the validation in a factory | `copy()` is public and skips the factory: `Email.of("a@b").copy(value = "invalid")` works. The compiler warns: `Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.` Kotlin 2.4 says the call will become an error in language version 2.5, but Kotlin 2.5.0 still only warns | `@ConsistentCopyVisibility` (Kotlin 2.0.20+): `copy()` gets the visibility of the constructor. Or validate in `init` | Kotlin 2.4, Kotlin 2.5 |
 
-## Spring Boot, Jackson and JPA
+## Spring Boot, Jackson and Spring Data JDBC
 
 | Pitfall | What happens | Fix | Tested on |
 |---|---|---|---|
@@ -32,5 +31,3 @@ Hibernate 7.4.18, both on H2.
 | A class with final fields and a no-argument constructor, filled by Jackson | Jackson 2 (Spring Boot 3) writes the JSON values into the `final` fields by reflection. Jackson 3 (Spring Boot 4) keeps the values of the constructor, without an error | A record, or one constructor with all fields | Boot 3.5, Boot 4.2 |
 | A Kotlin data class with default values, without `jackson-module-kotlin` | Jackson ignores the defaults. Jackson 2 uses `0` for a missing `Int`, so `quantity` is `0`, not `1`, and fails for a missing `List`: `Parameter specified as non-null is null`. Jackson 3 fails for the `Int` and names `FAIL_ON_NULL_FOR_PRIMITIVES` | Add `jackson-module-kotlin`: `com.fasterxml.jackson.module` for Spring Boot 3, `tools.jackson.module` for Spring Boot 4 | Boot 3.5, Boot 4.2 |
 | A record or a Kotlin data class as a Spring Data JDBC entity, and the value of `save()` not used | The id is only in the copy that `save()` returns. The original keeps `null`, and saving it again inserts a second row | `customer = repository.save(customer)` | Boot 3.5, Boot 4.2 |
-| A record as a JPA `@Entity` | The application starts, and `persist` works. Loading fails: `No default constructor for entity` | A class with a protected no-argument constructor and no setters. Records for `@Embeddable` | Boot 3.5, Boot 4.2 |
-| A Hibernate `@Immutable` entity changed in a transaction | The change is dropped without an error. A JPQL `update` runs with the warning `HHH000487` on Hibernate 6.6, and fails on Hibernate 7.4: `The query attempts to update an immutable entity`. `remove` still deletes it | Do not change it. A test that reads it back after the change | Boot 3.5, Boot 4.2 |

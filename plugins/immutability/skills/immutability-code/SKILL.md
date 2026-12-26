@@ -1,6 +1,6 @@
 ---
 name: immutability-code
-description: Write and review immutable types in Java and Kotlin and use them in Spring Boot - records and data classes that copy their collections, lists that cannot change behind the caller's back, @ConfigurationProperties records, values in caches, Jackson with records and Kotlin data classes, Spring Data JDBC and JPA entities - for the project's versions. Knows the pitfalls that let state change silently, each tested on Java 25, Kotlin 2.4 and Spring Boot 3.5 and 4.2 - a record that keeps the caller's list, Collections.unmodifiableList as a view, a Kotlin List that is only read-only, copy() around a private constructor, configuration lists that any bean can change, @Cacheable values changed by a caller, the shared ObjectMapper, Jackson ignoring Kotlin defaults or writing final fields, records as JPA entities, @Immutable entities that drop changes. Use when writing or reviewing values, DTOs, configuration, entities or collections. To make existing code immutable step by step, use immutability-refactor.
+description: Write and review immutable types in Java and Kotlin and use them in Spring Boot - records and data classes that copy their collections, lists that cannot change behind the caller's back, @ConfigurationProperties records, values in caches, Jackson with records and Kotlin data classes, Spring Data JDBC entities - for the project's versions. Knows the pitfalls that let state change silently, each tested on Java 25, Kotlin 2.4 and Spring Boot 3.5 and 4.2 - a record that keeps the caller's list, Collections.unmodifiableList as a view, a Kotlin List that is only read-only, copy() around a private constructor, configuration lists that any bean can change, @Cacheable values changed by a caller, the shared ObjectMapper, Jackson ignoring Kotlin defaults or writing final fields, Spring Data JDBC entities whose id only the copy from save() has. Use when writing or reviewing values, DTOs, configuration, entities or collections. To make existing code immutable step by step, use immutability-refactor.
 ---
 
 # Immutable types in Java, Kotlin and Spring
@@ -12,7 +12,7 @@ copy first, with `references/pitfalls.md`.
 
 ## Rules
 
-- **Model values as records (Java 16+) or data classes with `val` (Kotlin).** Setters are for JPA entities only.
+- **Model values as records (Java 16+) or data classes with `val` (Kotlin).** No setters.
 - **Copy each collection that comes in:** `List.copyOf` in the compact constructor (Java 10+), `toList()` in Kotlin.
   Then return it without another copy.
 - **Validate in the constructor:** the compact constructor, or `init` in Kotlin. A copy goes through it too.
@@ -29,15 +29,15 @@ copy first, with `references/pitfalls.md`.
 |---|---|
 | Java version | `maven.compiler.release`, `<release>`, `java.version` with the Spring Boot parent; `options.release` or the toolchain in Gradle |
 | Kotlin version | `kotlin.version`, or the version of the Kotlin Gradle plugin |
-| Spring Boot version, and with it Jackson and Hibernate | The parent POM, the Spring Boot plugin, or the BOM |
+| Spring Boot version, and with it Jackson | The parent POM, the Spring Boot plugin, or the BOM |
 | Lombok | The `lombok` dependency; `@Value`, `@Data`, `@Builder` in the code |
 
-| Spring Boot | Jackson | Hibernate |
-|---|---|---|
-| 3.5 | 2 | 6.6 |
-| 4.0 | 3 | 7.2 |
-| 4.1 | 3 | 7.4 |
-| 4.2 | 3 | 7.4 |
+| Spring Boot | Jackson |
+|---|---|
+| 3.5 | 2 |
+| 4.0 | 3 |
+| 4.1 | 3 |
+| 4.2 | 3 |
 
 Features by version:
 
@@ -60,7 +60,6 @@ Features by version:
 | A value with rules | A record that validates in the compact constructor | A data class with a private constructor, `@ConsistentCopyVisibility`, `init` and a factory |
 | Configuration | A `@ConfigurationProperties` record with `@DefaultValue` | A `@ConfigurationProperties` data class with default values |
 | A Spring Data JDBC entity | A record. Use the value that `save()` returns | A data class with `val`. Use the value that `save()` returns |
-| A JPA entity | A class with a protected no-argument constructor, no setters, and methods that keep its rules. Records for `@Embeddable` | A class, not a data class |
 | A list that nobody may change, also after a cast | `List.copyOf`, `Stream.toList()` | `buildList { }` |
 | A Spring bean | Final fields, one constructor | `private val` in the primary constructor |
 
@@ -98,5 +97,4 @@ List the classes you changed, the pitfalls you found, and what you could not che
   [Spring Data: Object mapping](https://docs.spring.io/spring-data/relational/reference/object-mapping.html)
 - [Migrating to Jackson 3](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md),
   [jackson-module-kotlin](https://github.com/FasterXML/jackson-module-kotlin)
-- [Hibernate ORM user guide](https://docs.jboss.org/hibernate/orm/7.0/userguide/html_single/Hibernate_User_Guide.html)
 - [Lombok: @Value](https://projectlombok.org/features/Value), [@Singular](https://projectlombok.org/features/BuilderSingular)
