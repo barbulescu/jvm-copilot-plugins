@@ -63,8 +63,10 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          # The runner image also has JDK 8 and 11, in JAVA_HOME_8_X64 and JAVA_HOME_11_X64, for the pitest check
+          # JDK 8 for the pitest and crypto checks, in JAVA_HOME_8_X64: the runner image no longer has it. The image
+          # has JDK 11 and 17, in JAVA_HOME_11_X64 and JAVA_HOME_17_X64, for the same checks
           java-version: |
+            8
             21
             25
       - id: week
