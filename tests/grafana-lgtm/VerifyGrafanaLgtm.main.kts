@@ -636,7 +636,13 @@ fun report(dir: Path, test: String): String {
     return if (Files.exists(file)) read(file).replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&apos;", "'").replace("&#39;", "'").replace("&amp;", "&") else ""
 }
 
-fun failure(dir: Path, test: String, result: Result): String = report(dir, test).ifEmpty { result.tail() }.take(3000)
+/** The failure or error of the report and the end of the test's output, else of Maven's: the head of a report holds only properties. */
+fun failure(dir: Path, test: String, result: Result): String {
+    val report = report(dir, test)
+    val problem = Regex("<(failure|error)\\b[^>]*?(/>|>.*?</\\1>)", RegexOption.DOT_MATCHES_ALL).find(report)?.value ?: return report.ifEmpty { result.tail() }.take(3000)
+    val output = Regex("<system-out>(.*?)</system-out>", RegexOption.DOT_MATCHES_ALL).find(report)?.groupValues?.get(1)?.trim()?.takeLast(2000).orEmpty()
+    return problem.take(3000) + if (output.isEmpty()) "" else "\n... output:\n$output"
+}
 
 fun passed(report: String): Boolean = Regex("<testsuite [^>]*tests=\"[1-9]\\d*\"[^>]*>").containsMatchIn(report) &&
     Regex("<testsuite [^>]*errors=\"0\"[^>]*>").containsMatchIn(report) && Regex("<testsuite [^>]*failures=\"0\"[^>]*>").containsMatchIn(report)
