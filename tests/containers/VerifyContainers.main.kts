@@ -229,6 +229,7 @@ public class Main {
     val shell = "ENTRYPOINT java -cp /app Main"
     val exec = "ENTRYPOINT [\"java\", \"-cp\", \"/app\", \"Main\"]"
     check("`$shell`" in pitfalls && "`$exec`" in pitfalls, "pitfalls.md should show both forms as probed")
+    check("The shell is PID 1 and Java, a child of it, never gets SIGTERM" in pitfalls, "pitfalls.md should say that the shell, not Java, is PID 1 in the shell form")
     val forms = mapOf("shell" to shell, "script" to "ENTRYPOINT [\"/app/run.sh\"]", "exec-script" to "ENTRYPOINT [\"/app/run-exec.sh\"]", "exec" to exec)
     val results = forms.mapValues { (form, entrypoint) ->
         check(image("verify-containers-signals-$form", "FROM eclipse-temurin:25-jre\nCOPY Main.class run.sh run-exec.sh /app/\nRUN chmod +x /app/run.sh /app/run-exec.sh\n$entrypoint\n", files).exit == 0, "The $form image should build")
@@ -236,7 +237,9 @@ public class Main {
     }
     for (form in listOf("shell", "script")) {
         val r = results.getValue(form)
-        check(r.exit == 137 && r.seconds >= 4 && "started as pid 2" in r.output && "shutdown hook ran" !in r.output, "The $form form should be killed after the timeout without the hook: $r")
+        // Java's PID under the shell differs by engine: 2 on Podman, 7 on the Docker 29 of the ubuntu runner.
+        val pid = Regex("started as pid (\\d+)").find(r.output)?.groupValues?.get(1)?.toInt()
+        check(r.exit == 137 && r.seconds >= 4 && pid != null && pid != 1 && "shutdown hook ran" !in r.output, "The $form form should be killed after the timeout without the hook: $r")
     }
     for (form in listOf("exec-script", "exec")) {
         val r = results.getValue(form)
