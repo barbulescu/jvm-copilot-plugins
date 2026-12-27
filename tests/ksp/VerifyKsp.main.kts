@@ -831,7 +831,8 @@ tasks.test {
     check("probe-processor:compileKotlin FAILED" !in run.output, "The probe processor should compile:\n${run.tail()}")
 
     fun ksp(module: String) = taskOutput(run.output, ":$module:kspKotlin")
-    fun failed(module: String, task: String = "kspKotlin") = taskOutput(run.output, ":$module:$task").lines().firstOrNull()?.endsWith("FAILED") == true
+    // The outcome is on the header of the last part.
+    fun failed(module: String, task: String = "kspKotlin") = "> Task :$module:$task FAILED" in taskOutput(run.output, ":$module:$task").lines()
     fun row(file: Path, row: String, ok: Boolean, problem: String, vararg where: String = arrayOf("Gradle")) {
         check(ok, problem)
         if (ok) testedOn(file, row, *where)
@@ -1170,13 +1171,17 @@ fun compareTestedOn() {
     }
 }
 
-/** The lines that Gradle printed for one task, from its header to the next one. */
+/**
+ * The lines that Gradle printed for one task, with their headers. Tasks of different modules run at the same time, even
+ * without --parallel, and the plain console prints a task's output in parts, each under its own "> Task" header, when
+ * another task prints in between. On the slower CI runners a part can end after the first class that KSP reports.
+ */
 fun taskOutput(output: String, task: String): String {
-    val lines = output.lines()
-    val start = lines.indexOfFirst { it == "> Task $task" || it.startsWith("> Task $task ") }
-    if (start < 0) return ""
-    val end = (start + 1 until lines.size).firstOrNull { lines[it].startsWith("> Task ") } ?: lines.size
-    return lines.subList(start, end).joinToString("\n")
+    var inTask = false
+    return output.lines().filter { line ->
+        if (line.startsWith("> Task ")) inTask = line == "> Task $task" || line.startsWith("> Task $task ")
+        inTask
+    }.joinToString("\n")
 }
 
 /** Asks again after a 429, a 5xx or a dropped connection: hosts answer CI runners so now and then, and the next request passes. */
