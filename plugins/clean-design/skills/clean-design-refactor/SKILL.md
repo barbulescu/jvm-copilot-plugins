@@ -1,6 +1,6 @@
 ---
 name: clean-design-refactor
-description: Improve a rotten design in a legacy Java or Kotlin application without changing what it does - pin the behavior, guard the structure with tests, then one small move per commit, such as breaking a package cycle, replacing a static call, giving a copied rule one home, publishing a contract between features, or growing a Spring Modulith monolith. Use when asked to modernize, untangle or restructure an application, break cycles, split a large class, or stop knowledge leaking between features. To find what to improve first, use clean-design-assess.
+description: Improve a rotten design in a legacy Java or Kotlin application without changing what it does - pin the behavior, guard the structure with tests and PMD, then one small move per commit, such as breaking a package cycle, replacing a static call, giving a copied rule one home, publishing a contract between features, or growing a Spring Modulith monolith. Use when asked to modernize, untangle or restructure an application, break cycles, split a large class, or stop knowledge leaking between features. To find what to improve first, use clean-design-assess.
 ---
 
 # Improve a rotten design step by step
@@ -37,7 +37,9 @@ move. With Spring Boot, `ApplicationModules.of(Application.class).verify()` of S
 top-level packages and access to their internals, see step 4.
 
 Then guard each move: with the compiler where it can (`private`, package-private, an enum, a separate module), with a
-rule where it cannot. `references/knowledge.md` names the guard of each move against leaking knowledge.
+rule where it cannot. `references/knowledge.md` names the guard of each move against leaking knowledge. In Java, PMD's
+GodClass and CPD in the build fail on a new god class and on new copied code, with today's findings frozen: see
+`references/pmd-guard.md` for Maven and Gradle.
 
 ## 3. Choose the move
 
@@ -89,7 +91,7 @@ Report in this order, each with the file, the line and the consequence:
 
 1. A move without a test that covers the changed behavior
 2. A characterization test changed in the same commit as a move
-3. A new cycle, or a frozen violation added
+3. A new cycle, a frozen violation added, or a PMD or CPD freeze widened
 4. A move that changes production behavior without saying so
 5. Old methods removed while callers remain
 6. A copy of a rule or of a status value that a move left behind

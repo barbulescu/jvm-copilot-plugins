@@ -9,9 +9,13 @@
  * shop with two package cycles, and compares the output with measure.md. It builds the shop before the moves of
  * clean-design-refactor, after the first move and after all moves, with the same characterization test on each, and checks
  * that the NCCD limit fails when it is too low. It builds the sample of knowledge.md before and after its moves with its
- * characterization test, the metrics test, the guard rule and the search for status numbers. On Spring Boot 3.5 and 4.2 it runs the Spring Modulith test
+ * characterization test, the metrics test, the guard rule and the search for status numbers. It runs the PMD commands of
+ * clean-design-assess with the PMD distribution on a generated module, at each limit of GodClass and on the sample of
+ * knowledge.md, and the Maven and Gradle setups of clean-design-refactor with the known findings, a new god class and a
+ * new copy. On Spring Boot 3.5 and 4.2 it runs the Spring Modulith test
  * before and after the moves, and starts contexts with bean cycles for each Spring trap. It checks every link. Everything
- * is cached in $TMPDIR/verify-clean-design, with its own local Maven repository, so ~/.m2 stays as it is.
+ * is cached in $TMPDIR/verify-clean-design, with its own local Maven repository, so ~/.m2 stays as it is; PMD and Gradle
+ * in $TMPDIR/verify-clean-design-tools.
  */
 
 import java.io.IOException
@@ -38,10 +42,14 @@ val measureFile: Path = assess.resolve("references/measure.md")
 val refactorFile: Path = refactor.resolve("SKILL.md")
 val movesFile: Path = refactor.resolve("references/moves.md")
 val knowledgeFile: Path = refactor.resolve("references/knowledge.md")
+val pmdFile: Path = assess.resolve("references/pmd.md")
+val guardFile: Path = refactor.resolve("references/pmd-guard.md")
 val central = "https://repo1.maven.org/maven2/"
 val http: HttpClient = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build()
 val cache: Path = Path.of(System.getProperty("java.io.tmpdir"), "verify-clean-design")
 val repository: Path = cache.resolve("repository")
+// PMD, and Gradle with its home, about 0.5 GB, in a folder that CI does not cache: the repository's 10 GB of caches are full
+val tools: Path = cache.resolveSibling("verify-clean-design-tools")
 val problems = mutableListOf<String>()
 val notes = mutableListOf<String>()
 var checks = 0
@@ -54,6 +62,12 @@ val kotlinVersion = "2.5.0"
 val boots = mapOf("3.5" to "3.5.16", "4.2" to "4.2.1")
 val moduliths = mapOf("3.5" to "1.4.14", "4.2" to "2.2.0")
 val mavenVersion = "3.9.16"
+val pmdVersion = "7.30.0"
+// The GitHub release of PMD publishes signatures but no checksums: this is the SHA-256 that GitHub shows for the asset
+val pmdSha256 = "14fbf34dbcb51e895e27c33898cd6d7e9d028b1cc22ae23a5e8b100f7538446e"
+val pmdPluginVersion = "3.28.0"
+val cpdPluginVersion = "4.0"
+val gradleVersion = "9.9.4"
 
 fun javaLines(text: String): List<String> = text.lines().let { if (it.isNotEmpty() && it.last().isEmpty()) it.dropLast(1) else it }
 
@@ -79,6 +93,21 @@ fun versions() {
     }
     val newestLine = modulithVersions.maxWithOrNull { a, b -> compare(a, b) }!!.substringBeforeLast('.')
     if (compare(newestLine, "2.2") > 0) notes += "Spring Modulith $newestLine is out"
+
+    val newestPmd = newest(versionsOf("net/sourceforge/pmd/pmd-java"), "")
+    if (compare(newestPmd, pmdVersion) > 0) notes += "PMD $newestPmd is out; the skills name $pmdVersion"
+    val newestPmdPlugin = newest(versionsOf("org/apache/maven/plugins/maven-pmd-plugin"), "")
+    if (compare(newestPmdPlugin, pmdPluginVersion) > 0) notes += "maven-pmd-plugin $newestPmdPlugin is out; the skills name $pmdPluginVersion"
+    val currentGradle = Regex("\"version\"\\s*:\\s*\"([^\"]+)\"").find(send("https://services.gradle.org/versions/current").body())?.groupValues?.get(1)
+    if (currentGradle != gradleVersion) notes += "Gradle $currentGradle is out; the check uses $gradleVersion"
+    val cpdMetadata = send("https://plugins.gradle.org/m2/de/aaschmid/cpd/de.aaschmid.cpd.gradle.plugin/maven-metadata.xml").body()
+    val newestCpd = Regex("<release>([^<]+)</release>").find(cpdMetadata)?.groupValues?.get(1)
+    if (newestCpd != cpdPluginVersion) notes += "de.aaschmid.cpd $newestCpd is out; the skills name $cpdPluginVersion"
+    val pmdText = read(pmdFile)
+    check("pmd-dist-$pmdVersion-bin.zip" in pmdText && "pmd_releases%2F$pmdVersion" in pmdText && "pmd-bin-$pmdVersion/bin/pmd" in pmdText, "pmd.md should name PMD $pmdVersion")
+    val guard = read(guardFile)
+    check(guard.split("<version>$pmdVersion</version>").size == 3 && guard.split("toolVersion = \"$pmdVersion\"").size == 3, "pmd-guard.md should name PMD $pmdVersion in Maven and twice in Gradle")
+    check("<version>$pmdPluginVersion</version>" in guard && "id(\"de.aaschmid.cpd\") version \"$cpdPluginVersion\"" in guard, "pmd-guard.md should name maven-pmd-plugin $pmdPluginVersion and de.aaschmid.cpd $cpdPluginVersion")
 }
 
 // ---------------------------------------------------------------- hotspots
@@ -474,6 +503,275 @@ fun knowledge() {
     check("`NCCD` falls from $nccdBefore to $nccdAfter" in flat(md), "knowledge.md should say that NCCD falls from $nccdBefore to $nccdAfter")
 }
 
+// ---------------------------------------------------------------- PMD
+
+val legacy = "src/main/java/com/acme/legacy/"
+
+val legacyCustomer = """
+package com.acme.legacy;
+
+public class Customer {
+    private String email;
+    private int orders;
+    private boolean blocked;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public int getOrders() {
+        return orders;
+    }
+
+    public boolean isBlocked() {
+        return blocked;
+    }
+}
+""".trimStart()
+
+fun legacyClass(name: String, methods: List<String>): String = "package com.acme.legacy;\n\npublic class $name {\n" + methods.joinToString("\n") + "}\n"
+
+/** 16 methods that each read the getters of Customer in an if and a ? : */
+val orderManager = legacyClass("OrderManager", (1..16).map { i ->
+    """
+    |    public String step$i(Customer customer, int limit) {
+    |        if (customer.isBlocked() || customer.getOrders() > limit + $i) {
+    |            return customer.getEmail();
+    |        }
+    |        return customer.getOrders() > $i ? "gold" : "plain";
+    |    }
+    |""".trimMargin()
+})
+
+/** A new god class, with other names, so that CPD does not take it for a copy of OrderManager. */
+val stockManager = legacyClass("StockManager", (1..16).map { i ->
+    """
+    |    public int check$i(Customer item, int max) {
+    |        if (item.isBlocked() && item.getOrders() < max - $i) {
+    |            return item.getEmail().length();
+    |        }
+    |        return item.getOrders() < $i ? 1 : 2;
+    |    }
+    |""".trimMargin()
+})
+
+val checkout = """
+package com.acme.legacy;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class Checkout {
+    public BigDecimal total(BigDecimal amount, int previousOrders, boolean express) {
+        BigDecimal total = amount;
+        if (previousOrders >= 3) {
+            total = total.multiply(new BigDecimal("0.90"));
+        }
+        if (express) {
+            total = total.add(new BigDecimal("9.90"));
+        }
+        if (total.compareTo(new BigDecimal("1000")) > 0) {
+            throw new IllegalArgumentException("Total above 1000: " + total);
+        }
+        return total.setScale(2, RoundingMode.HALF_UP);
+    }
+}
+""".trimStart()
+
+val kotlinCheckout = """
+package com.acme.kt
+
+import java.math.BigDecimal
+import java.math.RoundingMode
+
+class Checkout {
+    fun total(amount: BigDecimal, previousOrders: Int, express: Boolean): BigDecimal {
+        var total = amount
+        if (previousOrders >= 3) {
+            total = total.multiply(BigDecimal("0.90"))
+        }
+        if (express) {
+            total = total.add(BigDecimal("9.90"))
+        }
+        require(total <= BigDecimal("1000")) { "Total above 1000: ${'$'}total" }
+        return total.setScale(2, RoundingMode.HALF_UP)
+    }
+}
+""".trimStart()
+
+/** The module of pmd.md: a god class, a copy, and a copy with renamed variables. */
+val legacySample = mapOf(
+    legacy + "Customer.java" to legacyCustomer,
+    legacy + "OrderManager.java" to orderManager,
+    legacy + "Checkout.java" to checkout,
+    legacy + "Invoicing.java" to checkout.replace("class Checkout", "class Invoicing").replace("public BigDecimal total(", "public BigDecimal invoiceTotal("),
+    legacy + "Quote.java" to checkout.replace("class Checkout", "class Quote").replace("total", "sum").replace("amount", "price"),
+)
+
+val pricing = legacy + "Pricing.java" to checkout.replace("class Checkout", "class Pricing")
+
+/** Classes at each limit of GodClass: one value just inside or outside, the other two well over. */
+fun bounds(): Map<String, String> {
+    fun type(name: String, body: String) = "src/main/java/com/acme/bounds/$name.java" to "package com.acme.bounds;\n\npublic class $name {\n$body}\n"
+    fun reads(i: Int) = "    public int m$i(Customer c) {\n        return c.getOrders() + $i;\n    }\n"
+    fun plain(i: Int) = "    public int m$i(int x) {\n        return x + $i;\n    }\n"
+    val branches = (1..11).joinToString("") { k -> "        if (x == $k) {\n            return $k;\n        }\n" }
+    fun shared(fields: List<String>) = "    private int a;\n    private int b;\n    private int c;\n    private int d;\n\n" +
+        fields.withIndex().joinToString("\n") { (i, field) ->
+            "    public int m${i + 1}(Customer customer, int x) {\n        $field = customer.getOrders() + customer.getEmail().length();\n$branches        return x;\n    }\n"
+        }
+    return mapOf(
+        "src/main/java/com/acme/bounds/Customer.java" to legacyCustomer.replace("package com.acme.legacy;", "package com.acme.bounds;"),
+        type("Wmc47", (1..47).joinToString("") { reads(it) }),
+        type("Wmc46", (1..46).joinToString("") { reads(it) }),
+        type("Atfd6", (1..47).joinToString("") { if (it <= 6) reads(it) else plain(it) }),
+        type("Atfd5", (1..47).joinToString("") { if (it <= 5) reads(it) else plain(it) }),
+        type("Tcc1of6", shared(listOf("a", "a", "b", "c"))),
+        type("Tcc2of6", shared(listOf("a", "a", "b", "b"))),
+    )
+}
+
+data class Copy(val lines: Int, val tokens: Int, val files: List<String>)
+
+/** The copies CPD prints, each with the names of its files. */
+fun copies(output: String): List<Copy> =
+    output.split("Found a ").drop(1).mapNotNull { part ->
+        val head = Regex("^(\\d+) line \\((\\d+) tokens\\) duplication").find(part) ?: return@mapNotNull null
+        Copy(head.groupValues[1].toInt(), head.groupValues[2].toInt(), Regex("Starting at line \\d+ of \\S+/(\\w+\\.\\w+)").findAll(part).map { it.groupValues[1] }.toList())
+    }
+
+fun pmdCli() {
+    val md = read(pmdFile)
+    val text = flat(md)
+    val skill = flat(read(assessFile))
+    val commands = javaLines(block(read(assessFile), "pmd check", "bash")).map { it.split(" ") }
+    if (commands.size != 3 || commands.any { it[0] != "pmd" }) {
+        check(false, "Step 6 should have three pmd commands: $commands")
+        return
+    }
+    val dir = project("pmd-sample", legacySample + mapOf("src/main/kotlin/com/acme/kt/Checkout.kt" to kotlinCheckout, "src/main/kotlin/com/acme/kt/Invoicing.kt" to kotlinCheckout.replace("class Checkout", "class Invoicing").replace("fun total(", "fun invoiceTotal(")))
+    fun run(command: List<String>, where: Path = dir) = exec(where, pmd(command.drop(1)))
+    val (godClasses, copied, renamed) = commands.map { run(it) }
+
+    // GodClass finds OrderManager only
+    val expected = javaLines(block(md, "src/main/java/com/acme/legacy/OrderManager.java", "text")).single()
+    check(godClasses.exit == 4 && javaLines(godClasses.output).filter { "\tGodClass:\t" in it } == listOf(expected), "GodClass should report only `$expected` and exit with 4: ${godClasses.tail()}")
+
+    // CPD finds Checkout and Invoicing, and Quote with --ignore-identifiers
+    val copy = copies(copied.output)
+    check(copied.exit == 4 && copy.map { it.files.sorted() } == listOf(listOf("Checkout.java", "Invoicing.java")), "CPD should find the copy in Checkout and Invoicing and exit with 4: ${copied.tail()}")
+    copy.firstOrNull()?.let { check("CPD with 50 tokens prints `Found a ${it.lines} line (${it.tokens} tokens) duplication in the following files:`, then `Starting at line 7 of`" in text && "Starting at line 7 of" in copied.output, "pmd.md should quote CPD: ${copied.tail()}") }
+    val rename = copies(renamed.output)
+    check(renamed.exit == 4 && rename.map { it.files.sorted() } == listOf(listOf("Checkout.java", "Invoicing.java", "Quote.java")), "CPD --ignore-identifiers should also find Quote: ${renamed.tail()}")
+    rename.firstOrNull()?.let { check("With `--ignore-identifiers` it prints `Found a ${it.lines} line (${it.tokens} tokens) duplication` and lists `Quote` as well" in text, "pmd.md should quote CPD with --ignore-identifiers: ${it.lines} lines, ${it.tokens} tokens") }
+    val hundred = run(commands[1].map { if (it == "50") "100" else it })
+    check(hundred.exit == 0 && copies(hundred.output).isEmpty() && "With 100 tokens, the default of maven-pmd-plugin, it finds nothing" in text, "CPD with 100 tokens should find nothing and exit with 0: ${hundred.tail()}")
+    check("Both commands exit with 4 when they find something and with 0 when not" in text, "pmd.md should name the exit codes")
+
+    // Kotlin
+    val kotlinCommand = Regex("`(pmd cpd [^`]*--language kotlin[^`]*)`").find(md)?.groupValues?.get(1)?.split(" ")
+    if (kotlinCommand == null) {
+        check(false, "pmd.md should have the CPD command for Kotlin")
+    } else {
+        val kotlin = run(kotlinCommand)
+        val found = copies(kotlin.output)
+        check(kotlin.exit == 4 && found.map { it.files.sorted() } == listOf(listOf("Checkout.kt", "Invoicing.kt")), "CPD should find the Kotlin copy: ${kotlin.tail()}")
+        found.firstOrNull()?.let { check("prints `Found a ${it.lines} line (${it.tokens} tokens) duplication`" in text, "pmd.md should quote CPD on Kotlin: ${it.lines} lines, ${it.tokens} tokens") }
+        val noLanguage = run(kotlinCommand.joinToString(" ").replace(" --language kotlin", "").split(" "))
+        check(noLanguage.exit == 0 && "No files to analyze" in noLanguage.output, "CPD without --language kotlin should find no files: ${noLanguage.tail()}")
+        check("`--language kotlin -d src/main/kotlin`" in skill, "Step 6 should name the CPD options for Kotlin")
+    }
+
+    // Each limit of GodClass
+    val limits = run(commands[0], project("pmd-bounds", bounds()))
+    val flagged = Regex("(\\w+)\\.java:\\d+:\\tGodClass:\\tPossible God Class \\(([^)]*)\\)").findAll(limits.output).associate { it.groupValues[1] to it.groupValues[2] }
+    check(flagged == mapOf("Atfd6" to "WMC=47, ATFD=6, TCC=0.000%", "Tcc1of6" to "WMC=48, ATFD=8, TCC=16.667%", "Wmc47" to "WMC=47, ATFD=47, TCC=0.000%"), "GodClass should report the classes over each limit only: $flagged")
+    for (phrase in listOf("(WMC) of 47 or more", "more than 5 times (ATFD)", "(TCC below one third)")) check(phrase in skill, "Step 6 should say $phrase")
+    check("A class with `WMC=48, ATFD=8` whose 4 methods share fields in 2 of their 6 pairs, a TCC of one third, is no god class; with 1 pair (`TCC=16.667%`) it is." in text, "pmd.md should name the TCC limit")
+
+    // The rule of knowledge.md, decided in two features, is no copy
+    val knowledge = work.resolve("knowledge-before")
+    val decided = listOf("order/OrderService.java", "billing/Refunds.java").all { "order.previousOrders() >= 3" in read(knowledge.resolve("src/main/java/com/acme/store/$it")) }
+    val plain = run(commands[1], knowledge)
+    val ignored = run(commands[2], knowledge)
+    check(decided && plain.exit == 0 && ignored.exit == 0 && copies(plain.output + ignored.output).isEmpty(), "CPD should find nothing in the sample of knowledge.md: ${plain.tail()}\n${ignored.tail()}")
+}
+
+fun pmdMaven() {
+    val md = read(guardFile)
+    val text = flat(md)
+    val plugin = code(md, "<!-- pmd-guard: maven -->", "xml")
+    fun pom(plugin: String) = """
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.acme</groupId>
+  <artifactId>legacy</artifactId>
+  <version>1.0</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <build>
+    <plugins>
+$plugin    </plugins>
+  </build>
+</project>
+""".trimStart()
+    val files = legacySample + mapOf(
+        "pom.xml" to pom(plugin),
+        "pmd-ruleset.xml" to block(md, "<!-- pmd-ruleset.xml -->", "xml"),
+        "pmd-known.properties" to block(md, "# pmd-known.properties", "properties"),
+        "cpd-known.properties" to block(md, "# cpd-known.properties", "properties"),
+    )
+
+    // The known findings pass, on the PMD of the dependencies
+    val known = exec(project("pmd-maven", files), mvn("verify"))
+    check(known.exit == 0 && "PMD version: $pmdVersion" in known.output, "Maven should pass with the known findings, on PMD $pmdVersion: ${known.tail()}")
+
+    // A new god class fails
+    val god = exec(project("pmd-maven-god-class", files + (legacy + "StockManager.java" to stockManager)), mvn("verify"))
+    val failures = Regex("PMD Failure: [^\\n]*").findAll(god.output).map { it.value.trim() }.toList()
+    check(god.exit != 0 && failures.size == 1 && "StockManager" in failures[0], "Maven should fail on the new god class only: ${god.tail()}")
+    failures.firstOrNull()?.let { check("A new god class fails with `$it`" in text, "pmd-guard.md should quote: $it") }
+
+    // A third copy of a known one fails
+    val third = exec(project("pmd-maven-copy", files + pricing), mvn("verify"))
+    val found = Regex("CPD [\\d.]+ has found \\d+ duplications?").find(third.output)?.value
+    check(third.exit != 0 && found != null && "A third copy of `Checkout` fails with `$found`" in text, "Maven should fail on a third copy, as pmd-guard.md says: ${third.tail()}")
+
+    // A category as the ruleset runs all its rules
+    val category = exec(project("pmd-maven-category", files + ("pom.xml" to pom(plugin.replace("<ruleset>\${project.basedir}/pmd-ruleset.xml</ruleset>", "<ruleset>category/java/design.xml/GodClass</ruleset>")))), mvn("verify"))
+    val ruleset = Files.list(work.resolve("pmd-maven-category/target/pmd/rulesets")).use { it.toList() }.singleOrNull()
+    val rules = ruleset?.let { Regex("<rule ").findAll(read(it)).count() }
+    check(category.exit != 0 && "Rule:TooManyMethods" in category.output && "then runs all $rules rules of the design category, such as `TooManyMethods`" in text, "The design category should run $rules rules, as pmd-guard.md says: ${category.tail()}")
+
+    // The defaults of maven-pmd-plugin
+    val pluginDir = repository.resolve("org/apache/maven/plugins/maven-pmd-plugin/$pmdPluginVersion")
+    val defaultPmd = Regex("<pmdVersion>([^<]+)</pmdVersion>").find(read(pluginDir.resolve("maven-pmd-plugin-$pmdPluginVersion.pom")))?.groupValues?.get(1)
+    check("maven-pmd-plugin $pmdPluginVersion comes with PMD $defaultPmd" in text, "pmd-guard.md should say that maven-pmd-plugin $pmdPluginVersion comes with PMD $defaultPmd")
+    val descriptor = ZipFile(pluginDir.resolve("maven-pmd-plugin-$pmdPluginVersion.jar").toFile()).use { zip -> zip.getInputStream(zip.getEntry("META-INF/maven/plugin.xml")).readAllBytes().decodeToString() }
+    val defaultTokens = Regex("<minimumTokens implementation=\"int\" default-value=\"(\\d+)\"").find(descriptor)?.groupValues?.get(1)
+    check("`minimumTokens` is $defaultTokens by default" in text, "pmd-guard.md should say that minimumTokens is $defaultTokens by default")
+}
+
+fun pmdGradle() {
+    val md = read(guardFile)
+    val text = flat(md)
+    val build = code(md, "// pmd-guard: gradle", "kotlin") + "\nrepositories {\n    mavenCentral()\n}\n\ntasks.withType<JavaCompile> {\n    options.release = 21\n}\n"
+    val files = legacySample + mapOf("settings.gradle.kts" to "rootProject.name = \"legacy\"\n", "build.gradle.kts" to build)
+    val godClass = "OrderManager.java:3:\tGodClass:\tPossible God Class (WMC=64, ATFD=64, TCC=0.000%)"
+
+    // The known findings pass, and only GodClass runs
+    val known = exec(project("pmd-gradle", files), gradle("check"))
+    check(known.exit == 0 && godClass in known.output && "TooManyMethods" !in known.output, "Gradle should pass with the known findings: ${known.tail()}")
+
+    // A new god class and a third copy of a known one both fail
+    val both = exec(project("pmd-gradle-new", files + (legacy + "StockManager.java" to stockManager) + pricing), gradle("--continue", "check"))
+    val violations = Regex("\\d+ PMD rule violations were found").find(both.output)?.value
+    check(both.exit != 0 && violations == "2 PMD rule violations were found" && "CPD found duplicate code" in both.output, "Gradle should fail on a new god class and on a new copy: ${both.tail()}")
+    check("A new god class fails with `$violations`, a new copy with `CPD found duplicate code`" in text, "pmd-guard.md should quote the Gradle failures: $violations")
+}
+
 // ---------------------------------------------------------------- Spring Boot
 
 val shopApplication = """
@@ -759,13 +1057,20 @@ data class Result(val exit: Int, val output: String) {
     fun tail(): String = javaLines(output).filter { it.isNotBlank() }.takeLast(25).joinToString("\n").take(4000)
 }
 
+fun pmd(arguments: List<String>): List<String> = listOf("sh", pmdHome().resolve("bin/pmd").toString()) + arguments
+
+fun gradle(vararg arguments: String): List<String> =
+    listOf("sh", gradleHome().resolve("bin/gradle").toString(), "--no-daemon", "--console=plain") + arguments
+
 fun mvn(vararg goals: String): List<String> =
     listOf("sh", maven().resolve("bin/mvn").toString(), "-B", "-ntp", "-Dmaven.repo.local=$repository") + goals
 
 fun exec(dir: Path, command: List<String>): Result {
     val builder = ProcessBuilder(command).directory(dir.toFile()).redirectErrorStream(true)
     builder.environment()["JAVA_HOME"] = System.getProperty("java.home")
-    for (name in listOf("MAVEN_OPTS", "MAVEN_ARGS", "JAVA_OPTS", "JAVA_TOOL_OPTIONS", "GIT_DIR", "GIT_WORK_TREE")) builder.environment().remove(name)
+    builder.environment()["GRADLE_USER_HOME"] = tools.resolve("gradle-home").toString()
+    // A script run by kotlin exports KOTLIN_RUNNER, which changes the Kotlin tools of the children
+    for (name in listOf("MAVEN_OPTS", "MAVEN_ARGS", "JAVA_OPTS", "GRADLE_OPTS", "JAVA_TOOL_OPTIONS", "GIT_DIR", "GIT_WORK_TREE", "KOTLIN_RUNNER")) builder.environment().remove(name)
     val log = Files.createTempFile(work, "log", ".txt")
     builder.redirectOutput(log.toFile())
     val process = builder.start()
@@ -839,6 +1144,49 @@ fun maven(): Path {
     return unzip(file, cache, "apache-maven-$mavenVersion")
 }
 
+/** Downloads [url] to [target] once. */
+fun fetch(url: String, target: Path): Path {
+    if (Files.exists(target)) return target
+    Files.createDirectories(target.parent)
+    val part = Files.createTempFile(target.parent, "download", ".part")
+    try {
+        val response = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.ofFile(part))
+        if (response.statusCode() != 200) throw IOException("HTTP ${response.statusCode()} for $url")
+        return Files.move(part, target, StandardCopyOption.ATOMIC_MOVE)
+    } finally {
+        Files.deleteIfExists(part)
+    }
+}
+
+/** Downloads and unpacks the PMD distribution, after checking its SHA-256. */
+fun pmdHome(): Path {
+    val home = tools.resolve("pmd-bin-$pmdVersion")
+    if (Files.exists(home.resolve("bin/pmd"))) return home
+    val file = fetch("https://github.com/pmd/pmd/releases/download/pmd_releases%2F$pmdVersion/pmd-dist-$pmdVersion-bin.zip", tools.resolve("pmd-dist-$pmdVersion-bin.zip"))
+    if (!sha("SHA-256", file).equals(pmdSha256, ignoreCase = true)) {
+        Files.delete(file)
+        throw IOException("Wrong SHA-256 for $file")
+    }
+    unzip(file, tools, "pmd-bin-$pmdVersion")
+    Files.delete(file)
+    return home
+}
+
+/** Downloads and unpacks Gradle, after checking its SHA-256. */
+fun gradleHome(): Path {
+    val home = tools.resolve("gradle-$gradleVersion")
+    if (Files.exists(home.resolve("bin/gradle"))) return home
+    val url = "https://services.gradle.org/distributions/gradle-$gradleVersion-bin.zip"
+    val file = fetch(url, tools.resolve("gradle-$gradleVersion-bin.zip"))
+    if (!sha("SHA-256", file).equals(send("$url.sha256").body().trim(), ignoreCase = true)) {
+        Files.delete(file)
+        throw IOException("Wrong SHA-256 for $file")
+    }
+    unzip(file, tools, "gradle-$gradleVersion")
+    Files.delete(file)
+    return home
+}
+
 /** Metadata is loaded again once a day. */
 fun download(path: String): Path {
     val name = path.substringAfterLast('/')
@@ -869,6 +1217,9 @@ hotspots()
 cochange()
 shop()
 knowledge()
+pmdCli()
+pmdMaven()
+pmdGradle()
 for (line in boots.keys) springBoot(line)
 links()
 notes.forEach { println("NOTE: $it") }

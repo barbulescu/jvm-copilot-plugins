@@ -573,10 +573,15 @@ each Spring Modulith line builds on. It runs the hotspot command and the command
 sample shop with two package cycles, and compares the output with `measure.md`. It builds the shop before the moves of
 `clean-design-refactor`, after the first move and after all moves, with the same characterization test on each, and checks
 that the `NCCD` limit fails when it is set too low. It builds the sample of `knowledge.md` before and after its moves with
-its characterization test, the metrics test, the guard rule and the search for status numbers. On Spring Boot 3.5 and 4.2
-it runs the Spring Modulith test before and after the moves, and starts contexts with bean cycles for each Spring trap.
-It checks every link and prints a NOTE when a newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-clean-design`, with its own local Maven
-repository.
+its characterization test, the metrics test, the guard rule and the search for status numbers. It runs the PMD commands
+of `clean-design-assess` with the PMD distribution on a generated module, at each limit of GodClass and on the sample of
+`knowledge.md`, and the Maven and Gradle setups of `pmd-guard.md` with the known findings, a new god class and a new
+copy. On Spring Boot 3.5 and 4.2 it runs the Spring Modulith test before and after the moves, and starts contexts with
+bean cycles for each Spring trap. It checks every link and prints a NOTE when a newer version is out. It needs no Docker.
+It downloads Maven into `$TMPDIR/verify-clean-design`, with its own local Maven repository, and PMD and Gradle into
+`$TMPDIR/verify-clean-design-tools`, which CI does not cache. The GitHub release of PMD has no checksums: for a new PMD
+version, set `pmdSha256` in the check to the digest that `gh api repos/pmd/pmd/releases/tags/pmd_releases/<version>`
+shows for `pmd-dist-<version>-bin.zip`.
 
 ## Update `approval-testing`
 

@@ -1,9 +1,9 @@
 {
   "name": "clean-design",
-  "description": "Assess and improve the design of legacy Java and Kotlin applications: find where it hurts with git hotspots, files that change together, package cycles, coupling metrics and unrelated parts, then modernize and simplify step by step without changing behavior - break cycles, pull rules into pure functions, replace static state, split god classes, give copied rules one home, publish contracts between features, and grow a modular monolith that Spring Modulith verifies",
-  "version": "1.1.0",
+  "description": "Assess and improve the design of legacy Java and Kotlin applications: find where it hurts with git hotspots, files that change together, package cycles, coupling metrics, unrelated parts, and PMD's god classes and copied code, then modernize and simplify step by step without changing behavior - break cycles, pull rules into pure functions, replace static state, split god classes, give copied rules one home, publish contracts between features, freeze god classes and copies in the build, and grow a modular monolith that Spring Modulith verifies",
+  "version": "1.2.0",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",
-  "keywords": ["design", "architecture", "clean-code", "refactoring", "legacy-code", "modernization", "archunit", "spring-modulith", "java", "kotlin"]
+  "keywords": ["design", "architecture", "clean-code", "refactoring", "legacy-code", "modernization", "archunit", "pmd", "spring-modulith", "java", "kotlin"]
 }

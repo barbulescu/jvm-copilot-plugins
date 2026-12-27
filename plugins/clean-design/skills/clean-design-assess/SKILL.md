@@ -1,6 +1,6 @@
 ---
 name: clean-design-assess
-description: Assess the design of a legacy Java or Kotlin application with numbers instead of opinions - git hotspots, files that change together, package cycles from jdeps, ArchUnit's architecture metrics, classes and packages of unrelated parts, Spring bean cycles - and rank what to improve first. Use when asked to review the design or architecture of an existing application, find coupling, low cohesion or technical debt, explain why changes are slow or risky, or plan a modernization. To carry out the moves, use clean-design-refactor.
+description: Assess the design of a legacy Java or Kotlin application with numbers instead of opinions - git hotspots, files that change together, package cycles from jdeps, ArchUnit's architecture metrics, unrelated parts, PMD's god classes and copied code, Spring bean cycles - and rank what to improve first. Use when asked to review the design or architecture of an existing application, find coupling, low cohesion or technical debt, explain why changes are slow or risky, or plan a modernization. To carry out the moves, use clean-design-refactor.
 ---
 
 # Assess a legacy design
@@ -87,7 +87,23 @@ dependencies, and the classes and packages that consist of unrelated parts. It f
 | A class with many dependencies in a hotspot | A god class with many reasons to change |
 | A class or package of 2 or more parts | Concerns that share nothing: each part is a candidate class or package. A facade is the exception |
 
-## 6. Look for the smells in the hotspots
+## 6. Find god classes and copied code
+
+In Java, PMD finds both without a build change. Get its command line from `references/pmd.md`, then run in the module:
+
+```bash
+pmd check --no-cache --no-progress -d src/main/java -R category/java/design.xml/GodClass -f text
+pmd cpd --minimum-tokens 50 -d src/main/java
+pmd cpd --minimum-tokens 50 --ignore-identifiers -d src/main/java
+```
+
+GodClass reports a class whose methods add up to a complexity (WMC) of 47 or more, that reads the data of other classes
+more than 5 times (ATFD), and whose methods share few fields (TCC below one third). CPD reports copied code of at least
+50 tokens; with `--ignore-identifiers` also copies with renamed variables. For Kotlin, run CPD with `--language kotlin
+-d src/main/kotlin`: without the language it finds no files and passes. GodClass is Java only; for Kotlin, use the parts
+of step 5.
+
+## 7. Look for the smells in the hotspots
 
 | Smell | How to find it | Move |
 |---|---|---|
@@ -95,19 +111,20 @@ dependencies, and the classes and packages that consist of unrelated parts. It f
 | Bean cycles in Spring | `grep -rn 'allow-circular-references\|@Lazy' src/main` and setter injection | Break the cycle, then constructor injection |
 | Static mutable state and static calls to I/O | `grep -rnE 'static (final )?(List|Map|Set)<' src/main`, static `send`, `save`, `call` methods | Inject a collaborator |
 | Business rules inside services that do I/O | Conditions and arithmetic next to repository and client calls | A pure function |
-| A god class | The class list of step 5, its parts, and a hotspot with many public methods | Split by use case behind a facade |
+| A god class | GodClass of step 6, the class list of step 5, its parts, and a hotspot with many public methods | Split by use case behind a facade |
 | Framework types in rules | `HttpServletRequest`, `ResponseEntity`, JPA entities passed into rule code | Map at the edge |
 | One shared `util` or `common` package | `D` near 1, a large `Ca`, and its parts | Move each part to its only user, or make it a small library |
-| The same rule in several features | A pair of step 3; then search for its condition or number, such as `>= 3` | One home for the rule |
+| The same rule in several features | CPD of step 6 for copied blocks, a pair of step 3; then search for its condition or number, such as `>= 3` | One home for the rule |
 | A value whose meaning several places know | `grep -rnE 'status(\(\))? *[!=]= *[0-9]+' src/main`, the same for `state` or `type`, and the pairs of step 3 | A type instead of the value |
 | A feature that reads another feature's model | Imports of another feature's classes outside its API, and the pairs of step 3 | Publish a contract |
 
 `references/measure.md` lists the Spring traps around bean cycles, each tested.
 
-## 6. Report
+## 8. Report
 
 1. The hotspots, with the changes and lines of each.
-2. The pairs that change together, the package cycles, the metrics and the parts, before any change.
+2. The pairs that change together, the package cycles, the metrics, the parts, the god classes and the copies, before
+   any change.
 3. The ranked findings: each with the evidence, the cost it causes, the move, and the safety net it needs first.
 4. The first three moves, small enough for one commit each.
 
@@ -115,4 +132,6 @@ dependencies, and the classes and packages that consist of unrelated parts. It f
 
 - [ArchUnit user guide: metrics](https://www.archunit.org/userguide/html/000_Index.html#_software_architecture_metrics)
 - [jdeps](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdeps.html)
+- [PMD 7.30.0: GodClass](https://docs.pmd-code.org/pmd-doc-7.30.0/pmd_rules_java_design.html#godclass)
+- [PMD: finding duplicated code](https://docs.pmd-code.org/pmd-doc-7.30.0/pmd_userdocs_cpd.html)
 - [Spring Boot 2.6 release notes: circular references prohibited by default](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.6-Release-Notes#circular-references-prohibited-by-default)
