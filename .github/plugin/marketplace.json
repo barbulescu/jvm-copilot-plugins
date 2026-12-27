@@ -60,7 +60,7 @@
       "name": "jfr",
       "source": "./plugins/jfr",
       "description": "Java Flight Recorder on JDK 8 to 25 in Java and Kotlin: recordings that survive a restart, a SIGKILL and a container, with the settings that catch short locks and exceptions and without the secrets of the environment; custom events with the field types, units and names that JFR keeps, Spring startup events and tests that assert events; and the analysis with jfr view, jfr print, scrub and RecordingFile, by question: CPU, allocation, GC, locks, I/O, exceptions, pinned virtual threads, method timing and CPU-time sampling of JDK 25",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["jfr", "java-flight-recorder", "flight-recorder", "profiling", "performance", "jcmd", "jdk-mission-control", "custom-events", "virtual-threads", "spring-boot", "java", "kotlin"]
     },

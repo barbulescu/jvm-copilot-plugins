@@ -912,6 +912,10 @@ fun recordingPitfalls() {
         check("env-s3cret" in printed && "prop-s3cret" in printed && "app-arg-s3cret" in printed && env.isNotEmpty(), "The recording of JDK $feature should hold the environment, the properties and the arguments")
         val exceptions = jfr(feature, "print", "--events", "JavaExceptionThrow", secretDir.resolve("sec.jfr").toString()).output
         check(("app-arg-s3cret" in exceptions) == (feature == 25), "Only JDK 25 should record the message of a caught exception by default, JDK $feature")
+        if (System.getProperty("os.name") == "Linux") {
+            val processes = jfr(feature, "print", "--events", "SystemProcess", secretDir.resolve("sec.jfr").toString()).output
+            check("prop-s3cret" in processes && "app-arg-s3cret" in processes, "On Linux, jdk.SystemProcess of JDK $feature should hold the command line with the secrets")
+        }
         if (feature >= 21) {
             val scrub = blocks(read(recordFile), "bash", "#").getValue("scrub")
             Files.copy(secretDir.resolve("sec.jfr"), secretDir.resolve("incident.jfr"), StandardCopyOption.REPLACE_EXISTING)
@@ -925,8 +929,8 @@ fun recordingPitfalls() {
             val run = runLines(noSecrets, feature, noDir, app = listOf("-Dspring.datasource.password=prop-s3cret", "-cp", classes(feature).toString(), "com.acme.Probe", "50", "0"),
                 environment = mapOf("DB_PASSWORD" to "env-s3cret")).single()
             val file = jfrFiles(noDir.resolve("recordings")).firstOrNull()
-            val text = if (file == null) "" else jfr(feature, "print", "--events", "InitialEnvironmentVariable,InitialSystemProperty", file.toString()).output
-            check(accepted(run) && file != null && "s3cret" !in text, "Switching the events off should keep the environment and properties out on JDK $feature: ${run.tail()}")
+            val text = if (file == null) "" else jfr(feature, "print", "--events", "InitialEnvironmentVariable,InitialSystemProperty,SystemProcess", file.toString()).output
+            check(accepted(run) && file != null && "s3cret" !in text, "Switching the events off should keep the environment, the properties and the process command lines out on JDK $feature: ${run.tail()}")
         }
     }
     testedOn(recordPitfalls, "| `-XX:StartFlightRecording` without `filename` |", *jdkFeatures.map(::label).toTypedArray())

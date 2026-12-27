@@ -144,19 +144,20 @@ how to change it, is in `references/settings.md`. The values that most often hid
 ## 6. Share a recording
 
 A recording holds `jdk.InitialEnvironmentVariable`, `jdk.InitialSystemProperty` and `jdk.JVMInformation` with the JVM
-and program arguments, and on JDK 25 the messages of exceptions. Remove them before it leaves the team, JDK 21 and later
+and program arguments, on Linux `jdk.SystemProcess` with the command line of every process on the host, and on JDK 25
+the messages of exceptions. Remove them before it leaves the team, JDK 21 and later
 (the `jfr` of a newer JDK reads the files of older ones):
 
 ```bash
 # jfr: scrub
-jfr scrub --exclude-events InitialEnvironmentVariable,InitialSystemProperty,JVMInformation,JavaExceptionThrow,JavaErrorThrow incident.jfr incident-shared.jfr
+jfr scrub --exclude-events InitialEnvironmentVariable,InitialSystemProperty,JVMInformation,SystemProcess,JavaExceptionThrow,JavaErrorThrow incident.jfr incident-shared.jfr
 ```
 
 Or do not record them, JDK 17 and later:
 
 ```bash
 # jfr: no secrets
-java '-XX:StartFlightRecording=filename=/recordings/,jdk.InitialEnvironmentVariable#enabled=false,jdk.InitialSystemProperty#enabled=false' -jar app.jar
+java '-XX:StartFlightRecording=filename=/recordings/,jdk.InitialEnvironmentVariable#enabled=false,jdk.InitialSystemProperty#enabled=false,jdk.SystemProcess#enabled=false' -jar app.jar
 ```
 
 ## Verify
