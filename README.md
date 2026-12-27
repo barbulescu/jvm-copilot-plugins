@@ -10,6 +10,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 |---|---|
 | [`java`](plugins/java) | Writes and reviews Java with the features its version supports, and upgrades Java step by step from 8 to 25 |
 | [`kotlin`](plugins/kotlin) | Writes and reviews Kotlin with the features its version supports, and upgrades Kotlin step by step from 1.4 to 2.5 |
+| [`ksp`](plugins/ksp) | Writes and reviews KSP2 symbol processors and their Gradle or Maven setup, tests them with kctfork, the KSP2 entry point and Gradle TestKit, finds the traps that generate nothing or lose output in incremental builds, and upgrades from kapt and KSP1 to KSP 2.3 |
 | [`maven`](plugins/maven) | Writes and reviews Maven builds and the Maven Wrapper with the practices the project's Maven version supports, finds the pitfalls that pass silently, and upgrades Maven step by step from 3.6 to 3.10 and 4.0 |
 | [`gradle`](plugins/gradle) | Writes and reviews Gradle builds in the Kotlin and Groovy DSL and the Gradle Wrapper with the practices the project's Gradle version supports, finds the pitfalls that pass silently, and upgrades Gradle step by step from 6 to 9 |
 | [`spring-boot`](plugins/spring-boot) | Writes and reviews Spring Boot code with the features its version supports, and upgrades Spring Boot step by step from 2.0 to 4.2 |
@@ -779,6 +780,23 @@ with planning tests that mock the model, and against a local server that answers
 examples of `patterns.md` with their tests and an MCP client over HTTP, and the same with the defaults that the pitfalls
 name. It checks every link, and the GitHub numbers of the comparison when the GitHub API answers. It needs no Docker and
 no API key. It downloads Maven into `$TMPDIR/verify-embabel`, with its own local Maven repository.
+
+## Update `ksp`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25:
+
+```bash
+kotlin tests/ksp/VerifyKsp.main.kts
+```
+
+It builds the builder and registry processors of `ksp-processor` with Gradle, runs the tests of `ksp-test` (kctfork,
+`ServiceLoader`, KSP2's entry point and Gradle TestKit) and the application, and runs the processor from Maven with the
+Maven block. Copies of the processor with one mistake each show which test catches it. A probe processor runs one trap
+per Gradle module, and separate builds probe KSP 2.3.12 to 2.3.16, the Kotlin Gradle plugin 2.2.0 to 2.5.0, kapt and
+KSP with Moshi, Dagger and Spring Boot's configuration processor, and Kotlin Multiplatform. It reads from the JARs what
+the skills say about the KSP API, kctfork and the old Maven plugin, checks every link, and prints a NOTE when a newer
+KSP, kctfork, KotlinPoet, Kotlin or Gradle is out. It needs no Docker. It downloads Gradle and Maven into
+`$TMPDIR/verify-ksp`, with their own Gradle home and local Maven repository.
 
 ## Update `maven`
 

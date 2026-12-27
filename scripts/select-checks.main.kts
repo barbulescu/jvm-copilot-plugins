@@ -28,9 +28,10 @@ val jdk21 = setOf(
     "spring-test/VerifyLegacy",
 )
 
-// The checks whose downloads CI does not cache: 1.2 and 0.9 GB, so that the others fit in the 10 GB of the repository's caches.
+// The checks whose downloads CI does not cache: 1.2, 1.9 and 0.9 GB, so that the others fit in the 10 GB of the repository's caches.
 val uncached = setOf(
     "gradle/VerifyGradle",
+    "ksp/VerifyKsp",
     "openrewrite/VerifyOpenRewrite",
 )
 
