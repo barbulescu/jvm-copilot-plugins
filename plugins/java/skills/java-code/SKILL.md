@@ -46,7 +46,8 @@ Read [references/design.md](references/design.md) before you add a class, split 
 - **Single responsibility:** one reason to change per class. Name the reasons; two names means two classes.
 - **High cohesion:** methods of a class use the same fields. Code that changes together lives together, packaged by
   feature.
-- **Low coupling:** depend on few, stable types. Pass what is needed, not the object that contains it.
+- **Low coupling:** depend on few, stable types. Pass what is needed, not the object that contains it. Each rule and
+  status value has one home; another feature gets a contract type, not your model.
 - **No speculative abstraction:** an interface needs a second implementation or a boundary to protect.
 
 ## 4. Verify

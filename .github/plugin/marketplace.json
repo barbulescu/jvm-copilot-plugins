@@ -12,7 +12,7 @@
       "name": "java",
       "source": "./plugins/java",
       "description": "Write and review Java with the features its version supports, and upgrade Java step by step from 8 to 25",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "license": "Apache-2.0",
       "keywords": ["java", "jdk", "upgrade", "migration", "clean-code"]
     },
@@ -20,7 +20,7 @@
       "name": "kotlin",
       "source": "./plugins/kotlin",
       "description": "Write and review Kotlin with the features its version supports, and upgrade Kotlin step by step from 1.4 to 2.5",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "license": "Apache-2.0",
       "keywords": ["kotlin", "k2", "coroutines", "upgrade", "migration", "clean-code"]
     },
@@ -36,7 +36,7 @@
       "name": "spring-boot",
       "source": "./plugins/spring-boot",
       "description": "Write and review Spring Boot code with the features its version supports, and upgrade Spring Boot step by step from 2.0 to 4.2",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "license": "Apache-2.0",
       "keywords": ["spring-boot", "spring", "spring-security", "upgrade", "migration", "clean-code"]
     },
@@ -227,8 +227,8 @@
     {
       "name": "clean-design",
       "source": "./plugins/clean-design",
-      "description": "Assess and improve the design of legacy Java and Kotlin applications: find where it hurts with git hotspots, package cycles and coupling metrics, then modernize and simplify step by step without changing behavior - break cycles, pull rules into pure functions, replace static state, split god classes, and grow a modular monolith that Spring Modulith verifies",
-      "version": "1.0.1",
+      "description": "Assess and improve the design of legacy Java and Kotlin applications: find where it hurts with git hotspots, files that change together, package cycles, coupling metrics and unrelated parts, then modernize and simplify step by step without changing behavior - break cycles, pull rules into pure functions, replace static state, split god classes, give copied rules one home, publish contracts between features, and grow a modular monolith that Spring Modulith verifies",
+      "version": "1.1.0",
       "license": "Apache-2.0",
       "keywords": ["design", "architecture", "clean-code", "refactoring", "legacy-code", "modernization", "archunit", "spring-modulith", "java", "kotlin"]
     },

@@ -140,6 +140,12 @@ passes calls on adds nothing. Add it with the first rule.
 - **Do not break a cycle with `@Lazy` or a setter.** Two beans that need each other are one responsibility, or miss a
   third bean.
 - **Never use another feature's repository or tables.** Call its service, or listen to its events.
+- **One home for each piece of knowledge.** A rule such as `previousOrders >= 3`, what a status value means, a format:
+  one method or type owns it, and every other place calls it. Two copies are coupled without an import: no tool sees
+  it, and the next change updates one of them.
+- **Strong coupling inside a feature, a contract between features.** The classes of one feature may share their model.
+  Another feature gets a small type with only what it needs, so that the model can change. The `clean-design` plugin
+  has the moves for code that already leaks.
 - **Do not return or accept JPA entities in controllers.** The API would change with every column, and clients could set
   fields such as `role`. Use records for requests and responses.
 - **Events** remove a dependency when the sender does not care about the result. They are lost when the application

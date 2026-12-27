@@ -568,12 +568,14 @@ kotlin tests/clean-design/VerifyCleanDesign.main.kts
 ```
 
 It reads the newest ArchUnit, Spring Modulith and Spring Boot releases from Maven Central and the Spring Boot version that
-each Spring Modulith line builds on. It runs the hotspot command of `clean-design-assess` on a git repository with a known
-history, and `jdeps` and the metrics test in Java and Kotlin on a sample shop with two package cycles, and compares the
-output with `measure.md`. It builds the shop before the moves of `clean-design-refactor`, after the first move and after all
-moves, with the same characterization test on each. On Spring Boot 3.5 and 4.2 it runs the Spring Modulith test before and
-after the moves, and starts contexts with bean cycles for each Spring trap. It checks every link and prints a NOTE when a
-newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-clean-design`, with its own local Maven
+each Spring Modulith line builds on. It runs the hotspot command and the command for files that change together of
+`clean-design-assess` on git repositories with a known history, and `jdeps` and the metrics test in Java and Kotlin on a
+sample shop with two package cycles, and compares the output with `measure.md`. It builds the shop before the moves of
+`clean-design-refactor`, after the first move and after all moves, with the same characterization test on each, and checks
+that the `NCCD` limit fails when it is set too low. It builds the sample of `knowledge.md` before and after its moves with
+its characterization test, the metrics test, the guard rule and the search for status numbers. On Spring Boot 3.5 and 4.2
+it runs the Spring Modulith test before and after the moves, and starts contexts with bean cycles for each Spring trap.
+It checks every link and prints a NOTE when a newer version is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-clean-design`, with its own local Maven
 repository.
 
 ## Update `approval-testing`

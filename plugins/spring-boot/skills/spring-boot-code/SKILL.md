@@ -62,7 +62,7 @@ Read [references/design.md](references/design.md) before you add a class, split 
   Business rules live in plain classes without Spring.
 - **High cohesion:** package by feature, and keep classes package-private. One small configuration class for each topic.
 - **Low coupling:** constructor injection, few dependencies, no access to another feature's repository, no entities in
-  the API.
+  the API. Each rule and status value has one home; another feature gets a contract type, not your model.
 - **Transactions** belong to the use case, are short, and contain no remote calls.
 
 ## 4. Verify

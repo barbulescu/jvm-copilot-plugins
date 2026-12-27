@@ -81,6 +81,12 @@ separately.
   such as in a library, keep `toList()` or `asStateFlow()`, see the `StateFlow` row in [coroutines.md](coroutines.md).
 - **Use context parameters only for what a whole block shares,** such as a unit of work, and with a type of your own. No
   call shows them, and every function on the way must declare them. See [context-parameters.md](context-parameters.md).
+- **One home for each piece of knowledge.** A rule such as `previousOrders >= 3`, what a status value means, a format:
+  one method or type owns it, and every other place calls it. Two copies are coupled without an import: no tool sees
+  it, and the next change updates one of them.
+- **Strong coupling inside a feature, a contract between features.** The classes of one feature may share their model.
+  Another feature gets a small type with only what it needs, so that the model can change. The `clean-design` plugin
+  has the moves for code that already leaks.
 - **No cycles between packages.** The `architecture-tests` plugin can enforce this.
 
 ```kotlin

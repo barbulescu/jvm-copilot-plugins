@@ -49,7 +49,8 @@ Read [references/design.md](references/design.md) before you add a class, split 
 - **Single responsibility:** one reason to change per class or file. Name the reasons; two names means two classes.
 - **High cohesion:** behavior lives with its data. Files are named after a concept, not `Utils` or `Extensions`.
 - **Low coupling:** constructor injection, small parameters, `internal` or `private` by default across modules. No logic in
-  `object` singletons that do I/O.
+  `object` singletons that do I/O. Each rule and status value has one home; another feature gets a contract type, not
+  your model.
 - **Make wrong states impossible:** sealed types, value classes and non-null types before checks at runtime.
 - **Expression bodies** (`fun isAdult(age: Int) = age >= 18`) for functions that are one expression; a block body when the
   code would have to bend into one. Declare the return type of API functions, Java calls and mutable collections. Read

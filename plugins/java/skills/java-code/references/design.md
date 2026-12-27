@@ -77,6 +77,12 @@ method only to lower a complexity score. If you must read both halves to underst
 - **Point dependencies at the domain.** Domain code does not import Spring, JPA or HTTP types.
 - **Do not reach through objects.** `order.customer().address().country()` ties the caller to three classes.
 - **Do not expose mutable state.** Copy collections when they come in and when they go out.
+- **One home for each piece of knowledge.** A rule such as `previousOrders >= 3`, what a status value means, a format:
+  one method or type owns it, and every other place calls it. Two copies are coupled without an import: no tool sees
+  it, and the next change updates one of them.
+- **Strong coupling inside a feature, a contract between features.** The classes of one feature may share their model.
+  Another feature gets a small type with only what it needs, so that the model can change. The `clean-design` plugin
+  has the moves for code that already leaks.
 - **No cycles between packages.** Break a cycle by moving the shared type or inverting one dependency. The
   `architecture-tests` plugin can enforce this.
 

@@ -4,10 +4,12 @@
  * kotlin tests/clean-design/VerifyCleanDesign.main.kts
  *
  * It reads the newest ArchUnit, Spring Modulith and Spring Boot releases from Maven Central and the Spring Boot version
- * that each Spring Modulith line builds on. It runs the hotspot command of clean-design-assess on a git repository with a
- * known history, jdeps and the metrics test in Java and Kotlin on a sample shop with two package cycles, and compares the
- * output with measure.md. It builds the shop before the moves of clean-design-refactor, after the first move and after
- * all moves, with the same characterization test on each. On Spring Boot 3.5 and 4.2 it runs the Spring Modulith test
+ * that each Spring Modulith line builds on. It runs the hotspot command and the command for files that change together of
+ * clean-design-assess on git repositories with a known history, jdeps and the metrics test in Java and Kotlin on a sample
+ * shop with two package cycles, and compares the output with measure.md. It builds the shop before the moves of
+ * clean-design-refactor, after the first move and after all moves, with the same characterization test on each, and checks
+ * that the NCCD limit fails when it is too low. It builds the sample of knowledge.md before and after its moves with its
+ * characterization test, the metrics test, the guard rule and the search for status numbers. On Spring Boot 3.5 and 4.2 it runs the Spring Modulith test
  * before and after the moves, and starts contexts with bean cycles for each Spring trap. It checks every link. Everything
  * is cached in $TMPDIR/verify-clean-design, with its own local Maven repository, so ~/.m2 stays as it is.
  */
@@ -35,6 +37,7 @@ val assessFile: Path = assess.resolve("SKILL.md")
 val measureFile: Path = assess.resolve("references/measure.md")
 val refactorFile: Path = refactor.resolve("SKILL.md")
 val movesFile: Path = refactor.resolve("references/moves.md")
+val knowledgeFile: Path = refactor.resolve("references/knowledge.md")
 val central = "https://repo1.maven.org/maven2/"
 val http: HttpClient = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build()
 val cache: Path = Path.of(System.getProperty("java.io.tmpdir"), "verify-clean-design")
@@ -105,6 +108,38 @@ fun hotspots() {
     val result = exec(dir, listOf("sh", "-c", command))
     val lines = javaLines(result.output).map { it.trim().replace(Regex("\\s+"), " ") }
     check(lines == listOf("5 34 src/Order.java", "3 10 src/Customer.kt", "1 7 src/Invoice.java"), "The hotspot command should list changes, lines and path, without deleted files and Markdown: $lines")
+}
+
+fun cochange() {
+    val command = block(read(assessFile), "git log --since=1.year --format=@%h", "bash")
+    val dir = work.resolve("cochange")
+    Files.createDirectories(dir)
+    git(dir, "init", "-q")
+    fun commit(message: String, vararg files: String) {
+        for (file in files) {
+            val path = dir.resolve(file)
+            Files.createDirectories(path.parent)
+            Files.writeString(path, "// $message\n", java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND)
+        }
+        git(dir, "add", "-A")
+        git(dir, "-c", "user.name=check", "-c", "user.email=check@example.invalid", "commit", "-q", "-m", message)
+    }
+    val orderDir = "src/main/java/com/acme/order/"
+    repeat(4) { commit("gold $it", orderDir + "OrderService.java", "src/main/java/com/acme/billing/Refunds.java", "src/test/java/com/acme/order/OrderServiceTest.java") }
+    repeat(3) { commit("status $it", orderDir + "Order.java", "src/main/kotlin/com/acme/billing/Invoice.kt") }
+    repeat(2) { commit("rare $it", orderDir + "Order.java", "src/main/java/com/acme/customer/Customer.java") }
+    repeat(3) { commit("same package $it", orderDir + "Order.java", orderDir + "OrderService.java") }
+    repeat(3) { commit("gone $it", orderDir + "Old.java", "src/main/java/com/acme/billing/Refunds.java") }
+    Files.delete(dir.resolve(orderDir + "Old.java"))
+    git(dir, "add", "-A")
+    git(dir, "-c", "user.name=check", "-c", "user.email=check@example.invalid", "commit", "-q", "-m", "remove")
+    val reformat = (1..21).map { "src/main/java/com/acme/p$it/F.java" } + (orderDir + "Order.java")
+    repeat(3) { commit("reformat $it", *reformat.toTypedArray()) }
+    val lines = javaLines(exec(dir, listOf("sh", "-c", command)).output)
+    check(
+        lines == listOf("4 src/main/java/com/acme/billing/Refunds.java src/main/java/com/acme/order/OrderService.java", "3 src/main/java/com/acme/order/Order.java src/main/kotlin/com/acme/billing/Invoice.kt"),
+        "The command for files that change together should list the pairs in different packages, without tests, rare pairs, deleted files and large commits: $lines",
+    )
 }
 
 // ---------------------------------------------------------------- the shop
@@ -332,7 +367,7 @@ fun shop() {
     // The metrics test before: the values of the page, both cycles, and the characterization test passes
     for (row in expected) check(row in result.output, "The metrics test should print: $row")
     check(cycles(result.output) == setOf("Slice billing -> Slice order -> Slice billing", "Slice customer -> Slice order -> Slice customer"), "Before the moves, both cycles: ${cycles(result.output)}")
-    check(Regex("Tests run: 3, Failures: 1, Errors: 0, Skipped: 0.*DesignMetricsTest").containsMatchIn(result.output), "Only the cycle rule should fail before the moves")
+    check(Regex("Tests run: 5, Failures: 1, Errors: 0, Skipped: 0.*DesignMetricsTest").containsMatchIn(result.output), "Only the cycle rule should fail before the moves: ${result.tail()}")
     check(Regex("Tests run: 2, Failures: 0, Errors: 0, Skipped: 0.*ShopTest").containsMatchIn(result.output), "ShopTest should pass before the moves: ${result.tail()}")
     check("`Cycle detected: Slice billing -> Slice order -> Slice billing`" in flat(measure), "measure.md should name the billing cycle")
 
@@ -342,11 +377,13 @@ fun shop() {
     for (row in expected) check(row in kotlinRun.output, "The Kotlin metrics test should print: $row ${if (row == expected.first()) kotlinRun.tail() else ""}")
     check(cycles(kotlinRun.output).size == 2, "The Kotlin cycle rule should report both cycles")
 
-    // After move 1: only the billing cycle
-    val one = project("move-1", afterMoveOne(md) + mapOf(test + "DesignMetricsTest.java" to metricsJava, test + "ShopTest.java" to characterization, "pom.xml" to shopPom(false)))
+    // After move 1: only the billing cycle, and the NCCD limit fails when it is set below the value
+    check("MAX_NCCD = 1.63;" in metricsJava, "The metrics test should set MAX_NCCD to the value of the sample")
+    val one = project("move-1", afterMoveOne(md) + mapOf(test + "DesignMetricsTest.java" to metricsJava.replace("MAX_NCCD = 1.63;", "MAX_NCCD = 0.88;"), test + "ShopTest.java" to characterization, "pom.xml" to shopPom(false)))
     val oneRun = exec(one, mvn("test"))
     check(cycles(oneRun.output) == setOf("Slice billing -> Slice order -> Slice billing"), "After move 1, only the billing cycle: ${cycles(oneRun.output)}")
     check(Regex("Tests run: 2, Failures: 0, Errors: 0, Skipped: 0.*ShopTest").containsMatchIn(oneRun.output), "ShopTest should pass after move 1: ${oneRun.tail()}")
+    check(Regex("NCCD \\d\\.\\d\\d is above 0\\.88: a new dependency between packages").containsMatchIn(oneRun.output), "The NCCD limit should fail above its value: ${oneRun.tail()}")
     check("The cycle rule\nnow reports only `Slice billing -> Slice order -> Slice billing`.".replace("\n", " ") in flat(md), "moves.md should say which cycle remains after move 1")
 
     // After all moves: no cycle, the metrics of the page, the characterization test passes
@@ -357,6 +394,84 @@ fun shop() {
     check(lakos == "CCD 7, ACD 1.75, RACD 0.44, NCCD 0.88", "After the moves, the Lakos metrics should be the ones of the pages: $lakos")
     check("`$lakos`" in measure && "`$lakos`" in md, "measure.md and moves.md should name $lakos")
     check("from 1.63 to 0.88" in read(refactorFile), "clean-design-refactor should name the NCCD before and after")
+}
+
+val storeBefore = """
+package com.acme.store;
+
+import com.acme.store.billing.Refunds;
+import com.acme.store.order.Order;
+import com.acme.store.order.OrderService;
+import java.math.BigDecimal;
+
+public final class Store {
+    private final OrderService orders = new OrderService();
+    private final Refunds refunds = new Refunds();
+
+    public BigDecimal price(int previousOrders, BigDecimal amount) {
+        return orders.price(new Order(0, previousOrders, amount, 1));
+    }
+
+    public String cancel(long id, int previousOrders, BigDecimal paid, boolean shipped) {
+        return refunds.refund(orders.cancel(new Order(id, previousOrders, paid, shipped ? 2 : 1)));
+    }
+}
+""".trimStart()
+
+val storeAfter = storeBefore
+    .replace("import com.acme.store.order.OrderService;\n", "import com.acme.store.order.OrderService;\nimport com.acme.store.order.OrderStatus;\n")
+    .replace("orders.price(new Order(0, previousOrders, amount, 1))", "new Order(0, previousOrders, amount, OrderStatus.PLACED).price()")
+    .replace("shipped ? 2 : 1", "shipped ? OrderStatus.SHIPPED : OrderStatus.PLACED")
+
+fun knowledge() {
+    val md = read(knowledgeFile)
+    val store = "src/main/java/com/acme/store/"
+    val storeTest = "src/test/java/com/acme/store/"
+    val metrics = code(read(measureFile), "// measure: java").replace("package com.acme.shop;", "package com.acme.store;").replace("BASE = \"com.acme.shop\"", "BASE = \"com.acme.store\"")
+    val tests = mapOf(
+        storeTest + "StoreTest.java" to code(md, "// knowledge: characterization test"),
+        storeTest + "DesignMetricsTest.java" to metrics,
+        storeTest + "FeaturesTest.java" to code(md, "// knowledge: guard"),
+        "pom.xml" to shopPom(false),
+    )
+    fun parts(output: String) = javaLines(output).filter { Regex("^(class|package) \\S+: \\d+ parts: ").containsMatchIn(it) }
+
+    // Before: the characterization test passes, the guard fails with each leak, the metrics test prints the parts
+    val before = project("knowledge-before", tests + mapOf(
+        store + "order/Order.java" to code(md, "// knowledge: before order"),
+        store + "order/OrderService.java" to code(md, "// knowledge: before order service"),
+        store + "billing/Refunds.java" to code(md, "// knowledge: before refunds"),
+        store + "util/StoreUtils.java" to code(md, "// knowledge: before store utils"),
+        store + "Store.java" to storeBefore,
+    ))
+    val beforeRun = exec(before, mvn("test"))
+    check(Regex("Tests run: 3, Failures: 0, Errors: 0, Skipped: 0.*StoreTest").containsMatchIn(beforeRun.output), "StoreTest should pass before the moves: ${beforeRun.tail()}")
+    check(Regex("Tests run: 1, Failures: 1, Errors: 0, Skipped: 0.*FeaturesTest").containsMatchIn(beforeRun.output) && "was violated (6 times)" in beforeRun.output, "The guard should fail 6 times before the moves: ${beforeRun.tail()}")
+    for (line in javaLines(block(md, "Method <com.acme.store.billing.Refunds", "text"))) check(line in beforeRun.output, "The guard should report: $line")
+    val partsBefore = javaLines(block(md, "class com.acme.store.order.OrderService", "text"))
+    check(parts(beforeRun.output) == partsBefore, "Before the moves, the parts of knowledge.md: ${parts(beforeRun.output)}")
+    val nccdBefore = Regex("NCCD ([\\d.]+)").find(beforeRun.output)?.groupValues?.get(1)
+    val grep = Regex("`(grep -rnE 'status[^`]+ src/main)`").find(read(assessFile))?.groupValues?.get(1)
+    check(grep != null, "clean-design-assess should have the search for status numbers")
+    if (grep != null) {
+        val found = javaLines(exec(before, listOf("sh", "-c", grep)).output).map { it.substringBefore(':') }
+        check(found.sorted() == listOf("src/main/java/com/acme/store/billing/Refunds.java", "src/main/java/com/acme/store/order/OrderService.java"), "The search for status numbers should find Refunds and OrderService: $found")
+    }
+
+    // After: all tests pass, only the facade has parts, NCCD goes down
+    val after = project("knowledge-after", tests + mapOf(
+        store + "order/OrderStatus.java" to code(md, "// knowledge: order status"),
+        store + "order/Order.java" to code(md, "// knowledge: order"),
+        store + "order/api/CancelledOrder.java" to code(md, "// knowledge: cancelled order"),
+        store + "order/OrderService.java" to code(md, "// knowledge: order service"),
+        store + "billing/Refunds.java" to code(md, "// knowledge: refunds"),
+        store + "Store.java" to storeAfter,
+    ))
+    val afterRun = exec(after, mvn("test"))
+    check(afterRun.exit == 0 && Regex("Tests run: 9, Failures: 0, Errors: 0, Skipped: 0\\s*$", RegexOption.MULTILINE).containsMatchIn(afterRun.output), "After the moves, StoreTest, the metrics test and the guard should pass: ${afterRun.tail()}")
+    check(parts(afterRun.output) == listOf("class com.acme.store.Store: 2 parts: [cancel] [price]") && "prints only `class com.acme.store.Store: 2 parts: [cancel] [price]`" in flat(md), "After the moves, only the facade has parts: ${parts(afterRun.output)}")
+    val nccdAfter = Regex("NCCD ([\\d.]+)").find(afterRun.output)?.groupValues?.get(1)
+    check("`NCCD` falls from $nccdBefore to $nccdAfter" in flat(md), "knowledge.md should say that NCCD falls from $nccdBefore to $nccdAfter")
 }
 
 // ---------------------------------------------------------------- Spring Boot
@@ -751,7 +866,9 @@ Files.createDirectories(repository)
 work = Files.createTempDirectory("verify-clean-design")
 versions()
 hotspots()
+cochange()
 shop()
+knowledge()
 for (line in boots.keys) springBoot(line)
 links()
 notes.forEach { println("NOTE: $it") }
