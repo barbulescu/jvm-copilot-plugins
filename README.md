@@ -141,6 +141,15 @@ kotlin tests/kotlin/VerifyContextParameters.main.kts
 It compiles and runs a probe for each trap with Kotlin 2.4.21 and 2.5.0, compiles the rules that end in a compiler error,
 and compiles context receivers and context parameters with 2.2.21, 2.3.21, 2.4.21 and 2.5.0 for the migration table.
 
+After a change to `expression-bodies.md`, run its check with JDK 17 or newer:
+
+```bash
+kotlin tests/kotlin/VerifyExpressionBodies.main.kts
+```
+
+It compiles and runs a probe for each trap with Kotlin 2.2.21 and 2.5.0, compiles the callers that each fix stops, and
+compiles the inferred and the declared return types with `-Xexplicit-api=strict`.
+
 ## Update `spring-boot`
 
 After a change to the version table, the feature table or an example, run the check with JDK 21 or newer:

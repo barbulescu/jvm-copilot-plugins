@@ -51,6 +51,9 @@ Read [references/design.md](references/design.md) before you add a class, split 
 - **Low coupling:** constructor injection, small parameters, `internal` or `private` by default across modules. No logic in
   `object` singletons that do I/O.
 - **Make wrong states impossible:** sealed types, value classes and non-null types before checks at runtime.
+- **Expression bodies** (`fun isAdult(age: Int) = age >= 18`) for functions that are one expression; a block body when the
+  code would have to bend into one. Declare the return type of API functions, Java calls and mutable collections. Read
+  [references/expression-bodies.md](references/expression-bodies.md) before you review them.
 
 Coroutines: read [references/coroutines.md](references/coroutines.md) before you launch, add a timeout, switch a dispatcher
 or put a value into the MDC. Context parameters: read [references/context-parameters.md](references/context-parameters.md)
@@ -69,8 +72,9 @@ Report problems in this order, each with the file, the line and the consequence:
 
 1. Wrong behavior, including the traps at the end of `features.md`, each `runCatching` in
    [references/run-catching.md](references/run-catching.md), the coroutine traps in
-   [references/coroutines.md](references/coroutines.md), and the context parameter traps in
-   [references/context-parameters.md](references/context-parameters.md)
+   [references/coroutines.md](references/coroutines.md), the context parameter traps in
+   [references/context-parameters.md](references/context-parameters.md), and the expression body traps in
+   [references/expression-bodies.md](references/expression-bodies.md)
 2. Code that does not work with the project's Kotlin version or JVM target
 3. Responsibility, cohesion and coupling
 4. Code that is Java written in Kotlin, where a supported feature would be clearly better

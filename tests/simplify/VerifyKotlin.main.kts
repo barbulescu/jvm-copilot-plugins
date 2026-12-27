@@ -139,6 +139,7 @@ val declaredProbes = listOf(
     pattern("1.4", "`\"\$a-\$b\"`", "fun f(a: Int, b: Int) = \"\$a-\$b\""),
     pattern("2.2", "`\$\$\"\$price\"`", "val x = \$\$\"\$price\""),
     // kotlin.md: control flow and declarations
+    pattern("1.4", "`fun total(): Long = lines.sumOf { it.price }`", "class Line(val price: Long)\nclass Order(val lines: List<Line>) { fun total(): Long = lines.sumOf { it.price } }"),
     pattern("1.4", "`r.use { it.read() }`", "fun f(r: java.io.Reader) = r.use { it.read() }"),
     pattern("1.9", "`data object Done : State()`", "sealed class State\ndata object Done : State()"),
     pattern("2.2", "`is Order if order.paid -> ship()`", "fun f(o: Any) = when (o) { is String if o.isEmpty() -> 1\n is String -> 2\n else -> 3 }"),

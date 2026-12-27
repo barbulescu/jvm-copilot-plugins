@@ -55,6 +55,7 @@ them. `capitalize()` is still only deprecated in 2.5.
 
 | Find | Write | Since | Behaves differently |
 |---|---|---|---|
+| `fun total(): Long { return lines.sumOf { it.price } }`, a block body that only returns | `fun total(): Long = lines.sumOf { it.price }` | 1.4 | Nothing while the return type stays declared. Without it, the inferred type becomes the signature: `MutableList` for `mutableListOf()`, a platform type for a Java call |
 | `try { r.read() } finally { r.close() }` | `r.use { it.read() }` | 1.4 | When the body and `close()` both throw, the exception of the body comes out, with the other one as suppressed. Before, the exception of `close()` replaced it |
 | `object Done : State()` with its own `toString` | `data object Done : State()` | 1.9 | Without its own `toString`, the old object printed `Done@1b6d3586`. Now it prints `Done` |
 | `is Order -> if (order.paid) ship() else remind()` | `is Order if order.paid -> ship()` | 2.2 | When the guard is false, the next branches are checked. Add `is Order -> remind()` after it to keep the behavior |
