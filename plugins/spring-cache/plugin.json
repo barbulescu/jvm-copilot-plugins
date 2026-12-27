@@ -1,0 +1,9 @@
+{
+  "name": "spring-cache",
+  "description": "Spring's cache abstraction with Caffeine in Spring Boot 3.5 and 4.x, in Java and Kotlin: @Cacheable, @CachePut and @CacheEvict with explicit keys, a size and a time to live for each cache, sync against stampedes, nulls and Optional, CompletableFuture, Mono and suspend functions, evictions that wait for the commit, metrics and tests that count the calls, the traps that make a cache do nothing or return another method's value, and the upgrade from Spring Boot 3.5 and from hand-made, Guava and Ehcache 2 caches",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["cache", "caching", "caffeine", "cacheable", "spring-cache", "spring-boot", "upgrade", "migration", "java", "kotlin"]
+}

@@ -4,8 +4,8 @@
     "name": "Marius Barbulescu"
   },
   "metadata": {
-    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, cryptography with the JCA and Spring Security Crypto, TLS with Spring SSL bundles, Java Flight Recorder, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI and Embabel agents, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.24.0"
+    "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Maven and Gradle, Spring Boot, Spring Security, cryptography with the JCA and Spring Security Crypto, TLS with Spring SSL bundles, Java Flight Recorder, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI and Embabel agents, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, caching with Spring and Caffeine, assessing and improving legacy designs, and simplifying code and Maven dependencies",
+    "version": "1.25.0"
   },
   "plugins": [
     {
@@ -255,6 +255,14 @@
       "version": "1.1.0",
       "license": "Apache-2.0",
       "keywords": ["resilience", "retry", "circuit-breaker", "resilience4j", "spring-retry", "bulkhead", "spring-boot", "upgrade", "migration", "java", "kotlin"]
+    },
+    {
+      "name": "spring-cache",
+      "source": "./plugins/spring-cache",
+      "description": "Spring's cache abstraction with Caffeine in Spring Boot 3.5 and 4.x, in Java and Kotlin: @Cacheable, @CachePut and @CacheEvict with explicit keys, a size and a time to live for each cache, sync against stampedes, nulls and Optional, CompletableFuture, Mono and suspend functions, evictions that wait for the commit, metrics and tests that count the calls, the traps that make a cache do nothing or return another method's value, and the upgrade from Spring Boot 3.5 and from hand-made, Guava and Ehcache 2 caches",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "keywords": ["cache", "caching", "caffeine", "cacheable", "spring-cache", "spring-boot", "upgrade", "migration", "java", "kotlin"]
     },
     {
       "name": "spring-web",

@@ -41,6 +41,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`flyway`](plugins/flyway) | Sets up Flyway in Spring Boot, Maven and Gradle and writes migrations that deploy without downtime, finds the PostgreSQL traps such as `create index concurrently` waiting forever on Flyway's lock, brings an existing database under Flyway with a baseline, and upgrades from Flyway 8 to 13 and Spring Boot 2.7 to 4.x |
 | [`coverage`](plugins/coverage) | Sets up JaCoCo and Kover in Maven and Gradle so that unit and integration tests in all modules count and the threshold really fails the build, finds the traps that drop the agent or match nothing silently, and uses coverage on legacy code to rank the risky untested classes and raise the threshold step by step |
 | [`resilience`](plugins/resilience) | Writes and reviews retries, circuit breakers, concurrency limits and fallbacks in Spring Boot with Spring Framework 7, Resilience4j and Spring Retry, with tests that count the calls, finds the traps that switch them off silently, and upgrades from Spring Retry and from Spring Boot 3.5 to 4.x |
+| [`spring-cache`](plugins/spring-cache) | Writes and reviews caching with Spring and Caffeine: explicit keys, a size and a time to live for each cache, `sync` against stampedes, async results and `suspend` functions, evictions after the commit, metrics and tests that count the calls, finds the traps that cache nothing or return another method's value, and upgrades from Spring Boot 3.5 and from hand-made, Guava and Ehcache 2 caches |
 | [`spring-web`](plugins/spring-web) | Writes and reviews REST controllers with Spring MVC: records, status codes, validation with the field errors in problem details, API versioning and CORS, finds the defaults that answer 200, 400 or 500 where nobody expects it, and upgrades the web layer from Spring Boot 2.7 and 3.5 to 4.x |
 | [`spring-webflux`](plugins/spring-webflux) | Writes and reviews reactive APIs with Spring WebFlux and Kotlin coroutines, finds the code that blocks the event loop, never runs or loses its errors, upgrades from Spring Boot 3.5 to 4.x, and moves applications back to Spring MVC with virtual threads one step at a time |
 | [`containers`](plugins/containers) | Builds images for JVM applications with a layered Dockerfile and an AOT cache or with Jib, and runs the JVM well in containers: heap and GC under limits, signals and PID 1, graceful shutdown and health probes |
@@ -626,6 +627,21 @@ maps. It builds Spring Boot projects with Maven: the examples of `patterns.md` i
 Resilience4j on 3.5 and 4.2 and Spring Retry on 3.5, with a probe for each pitfall that counts the calls. It reads the
 README of Spring Retry and checks every link, and prints a NOTE when a newer Resilience4j is out. It needs no Docker. It
 downloads Maven into `$TMPDIR/verify-resilience`, with its own local Maven repository.
+
+## Update `spring-cache`
+
+After a change to a version, an example or a pitfall, run the check with JDK 25:
+
+```bash
+kotlin tests/spring-cache/VerifySpringCache.main.kts
+```
+
+It builds Spring Boot projects with Maven for Spring Boot 3.5 and 4.2 whose tests count how often each cached method
+really runs, with a probe for each pitfall: Caffeine, the simple cache manager, transactions on H2 and Micrometer. The
+blocks of `patterns.md` are built into them and run as they are; the Kotlin block runs on Spring Boot 4.2 only. It reads
+from the JARs and with `javap` what `spring-cache-upgrade` says moved or went, checks every link, and prints a NOTE when a
+newer Spring Boot is out. It needs no Docker. It downloads Maven into `$TMPDIR/verify-spring-cache`, with its own local
+Maven repository.
 
 ## Update `spring-web`
 
