@@ -1,6 +1,6 @@
 ---
 name: flyway-code
-description: Set up Flyway and write database migrations for Java and Kotlin applications - in Spring Boot 3.5 and 4.x, with the Maven or the Gradle plugin, on PostgreSQL - that deploy without downtime, run once, and are tested on the real database. Knows the traps, each tested on PostgreSQL 17 with Flyway 11, 12 and 13 - the database module that Flyway 10 split out, the Flyway starter that Spring Boot 4 needs, CREATE INDEX CONCURRENTLY that waits forever on Flyway's own lock, transactional and non-transactional statements in one file, an edited migration that fails validation, a migration added below the current version, clean that is switched off, and undo that the open-source edition does not have. Use when adding Flyway, writing or reviewing a migration, or when Flyway fails at startup. To bring an existing database under Flyway or to upgrade Flyway or Spring Boot, use flyway-legacy.
+description: Set up Flyway and write database migrations for Java and Kotlin applications on PostgreSQL, in Spring Boot 3.5 and 4.x and with the Maven or the Gradle plugin, that deploy without downtime and are tested on the real database. Use when adding Flyway, writing or reviewing a migration, or when Flyway fails at startup. To bring an existing database under Flyway, or to upgrade Flyway or Spring Boot, use flyway-legacy.
 ---
 
 # Write Flyway migrations

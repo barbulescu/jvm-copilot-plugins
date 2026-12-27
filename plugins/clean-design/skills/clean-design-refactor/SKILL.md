@@ -1,6 +1,6 @@
 ---
 name: clean-design-refactor
-description: Improve a rotten design in a legacy Java or Kotlin application step by step, without changing what it does - pin the behavior at an entry point that does not move, guard the structure with a rule so it cannot get worse, then make one small move per commit - invert a dependency to break a package cycle, let the other side listen instead of being called, inject a collaborator instead of a static call, pull business rules into a pure function, split a god class by use case behind a facade, and grow a modular monolith that Spring Modulith verifies. Each move is checked on a sample whose package cycles go from two to none with the same tests passing before and after, and the Spring Modulith rules on Spring Boot 3.5 and 4.2. Use when asked to modernize, simplify, untangle or restructure an existing application, break cycles, split a large class or service, or prepare a monolith for modules. To find what to improve first, use clean-design-assess.
+description: Improve a rotten design in a legacy Java or Kotlin application step by step without changing what it does - pin the behavior, guard the structure with a rule, then one small move per commit, such as breaking a package cycle, replacing a static call, extracting a pure function, splitting a god class, or growing a modular monolith with Spring Modulith. Use when asked to modernize, untangle or restructure an application, break cycles or split a large class. To find what to improve first, use clean-design-assess.
 ---
 
 # Improve a rotten design step by step

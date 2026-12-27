@@ -1,6 +1,6 @@
 ---
 name: crypto-legacy
-description: Find and fix the cryptography misuses in existing Java and Kotlin applications without losing the data they already wrote - find them with SpotBugs and find-sec-bugs in Maven and with grep for what find-sec-bugs misses, rank them by what they protect, then move password hashes from MD5 or SHA to Argon2id at the next login or all at once by wrapping, ciphertexts from ECB, CBC or a fixed IV to AES-GCM with a version prefix and a background job, Spring's Encryptors.text to AES-GCM, hard-coded keys to a keystore, and java.util.Random tokens to SecureRandom. Knows the traps, each tested - find-sec-bugs does not see a key from a literal with getBytes(UTF_8) or in a static final field, Cipher.getInstance("RSA") or Arrays.equals on a MAC, DelegatingPasswordEncoder rejects hashes without an {id}, AesGcmBytesEncryptor.withPassword cannot read what Encryptors.stronger wrote. Use when reviewing or modernizing legacy code that encrypts, hashes passwords, signs or makes tokens. For new code, use crypto-code.
+description: Find and fix the cryptography misuses in existing Java and Kotlin applications without losing the data they already wrote - find them with SpotBugs, find-sec-bugs and grep, then move password hashes to Argon2id, ECB, CBC and fixed IVs to AES-GCM, hard-coded keys to a keystore, and java.util.Random tokens to SecureRandom. Use when reviewing or modernizing legacy code that encrypts, hashes passwords, signs or makes tokens. For new code, use crypto-code.
 ---
 
 # Fix cryptography in legacy code

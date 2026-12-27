@@ -1,6 +1,6 @@
 ---
 name: simplify-dependencies
-description: Find and remove unused, undeclared and misplaced dependencies in Maven projects with maven-dependency-plugin, and simplify the POM (versions that a parent or BOM already manages, duplicate declarations, unused properties, exclusions that exclude nothing). Knows which plugin version reads which Java class files, and which reported dependencies the application still needs when it runs (Spring Boot starters, JDBC drivers, logging backends, classes named in configuration files). Use when asked to clean up or slim down a pom.xml, to find unused or undeclared Maven dependencies, to explain the output of dependency:analyze, or to make the build fail on new unused dependencies. For unused code and simpler code, use simplify-code.
+description: Find and remove unused, undeclared and misplaced dependencies in Maven projects with maven-dependency-plugin, and simplify the POM - versions a parent or BOM already manages, duplicates, unused properties, exclusions that exclude nothing - while keeping what the application needs at run time. Use when asked to clean up a pom.xml, to find unused or undeclared dependencies, to explain dependency:analyze, or to fail the build on new unused dependencies. For unused code, use simplify-code.
 ---
 
 # Simplify Maven dependencies

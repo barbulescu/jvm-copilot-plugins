@@ -1,6 +1,6 @@
 ---
 name: jfr-events
-description: Write custom Java Flight Recorder events in Java and Kotlin on JDK 8 to 25 - a stable @Name, labels, categories, units with @Timespan, @DataAmount and @Timestamp, begin, end, shouldCommit and commit, thresholds, stack traces, periodic events, @Throttle and @Contextual of JDK 25, Spring's FlightRecorderApplicationStartup for startup steps, and tests that assert events with RecordingStream or Recording and that every field is recorded. Knows the traps, each tested - fields of type Long, Integer, Instant, UUID, enum or List left out without an error, Kotlin Long? and kotlin.time.Duration, a field named duration that stops the event from being recorded at all, commit without begin, @Timespan without a unit that shows 5 ms as 5 ns, no @Name, RecordingStream.close() that drops the last events before JDK 20. Use when adding, reviewing or testing custom JFR events or Spring startup recording. For starting recordings, use jfr-record; for reading them, use jfr-analyze.
+description: Write custom Java Flight Recorder events in Java and Kotlin on JDK 8 to 25 - @Name, labels, units, thresholds, stack traces, periodic and throttled events, Spring's FlightRecorderApplicationStartup, and tests with RecordingStream - and the field types that are left out without an error. Use when adding, reviewing or testing custom JFR events or Spring startup recording. To start recordings, use jfr-record; to read them, jfr-analyze.
 ---
 
 # Write custom JFR events

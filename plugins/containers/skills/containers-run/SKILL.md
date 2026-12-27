@@ -1,6 +1,6 @@
 ---
 name: containers-run
-description: Run the JVM well in containers and on Kubernetes, for Java and Kotlin applications and Spring Boot - heap and GC under memory and CPU limits, signals and PID 1, graceful shutdown, and liveness and readiness probes. Knows what the defaults do, each tested with Docker or Podman on Java 25 with Spring Boot 3.5 and 4.2 - a heap of a quarter of the limit, Serial GC under 2 CPUs or about 1.8 GB, -Xmx above the limit that gets the JVM killed with exit 137 and no error, a shell-form ENTRYPOINT or a script without exec that never passes SIGTERM to Java, immediate shutdown that cuts requests in flight, and probe endpoints that answer 404 on Spring Boot 3.5 outside Kubernetes. Use when setting JVM flags for containers, when pods are OOMKilled, restart slowly or drop requests on deploy, or when reviewing a Kubernetes deployment of a JVM application. To build the image, use containers-build.
+description: Run the JVM well in containers and on Kubernetes, for Java, Kotlin and Spring Boot - heap and GC under memory and CPU limits, signals and PID 1, graceful shutdown, liveness and readiness probes. Use when setting JVM flags for containers, when pods are OOMKilled, restart slowly or drop requests on deploy, or when reviewing a Kubernetes deployment of a JVM application. To build the image, use containers-build.
 ---
 
 # Run the JVM in containers

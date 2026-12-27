@@ -1,6 +1,6 @@
 ---
 name: spring-test-upgrade
-description: Upgrade Spring tests in Java and Kotlin with Spring Boot - from @MockBean and @SpyBean to @MockitoBean and @MockitoSpyBean (Spring Boot 3.4+), and from Spring Boot 3.5 to 4.x, where the test slices moved to new packages and modules, test starters replace spring-boot-starter-test, TestRestTemplate and RestTestClient need an annotation, @Mock fields are no longer set in Spring tests and unused contexts pause. Covers the changes that compile but behave differently, each tested on Spring Boot 3.5 and 4.2 - @MockitoBean in a @TestConfiguration is ignored, @MockitoSpyBean does not create a missing bean, @Mock fields are null, a @WebMvcTest without the security test starter does not start. Use when upgrading Spring Boot in a project with tests, when replacing @MockBean, or when tests break after a Spring Boot upgrade. For the application code use spring-boot-upgrade, for JUnit junit-upgrade, to write tests spring-test-code.
+description: Upgrade Spring tests in Java and Kotlin - @MockBean and @SpyBean to @MockitoBean and @MockitoSpyBean (Spring Boot 3.4+), and Spring Boot 3.5 to 4.x with its new test modules, starters and annotations - with the changes that compile but behave differently. Use when upgrading Spring Boot in a project with tests, when replacing @MockBean, or when tests break after a Spring Boot upgrade. To write tests, use spring-test-code.
 ---
 
 # Upgrade Spring tests

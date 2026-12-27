@@ -1,7 +1,7 @@
 {
   "name": "kafka",
   "description": "Write and review Apache Kafka code in Spring applications in Java and Kotlin with KafkaTemplate, @KafkaListener, dead-letter topics and retry topics, avoid the pitfalls that lose records or stop a consumer silently, and upgrade from Spring Boot 3.5 to 4.x with Spring for Apache Kafka 4 and kafka-clients 4",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

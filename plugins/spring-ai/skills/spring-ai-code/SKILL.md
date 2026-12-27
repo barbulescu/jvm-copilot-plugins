@@ -1,6 +1,6 @@
 ---
 name: spring-ai-code
-description: Write and review Spring AI 2.1 code in Kotlin, and in Java where it differs - ChatClient beans, structured output into data classes with entity<T>(), tools with @Tool and FunctionToolCallback, MCP server tools with @McpTool, streaming into a Flow from Spring MVC, session memory, and tests without a model. Knows the Kotlin traps, each tested on Spring AI 2.1.1 with Spring Boot 4.2.1, Kotlin 2.4.21 and Java 25 - a default value on a tool parameter that is never applied, @ToolParam(description) that makes a nullable parameter required, suspend tools that fail on every call, internal functions and value classes that change the tool name, a trailing lambda in FunctionToolCallback that returns null, the Jackson 3 Kotlin module, kotlin-reflect and -java-parameters that the schema needs, entity(List::class.java), and ThreadLocal and MDC that tools lose while streaming. Use when writing or reviewing Spring AI code, or when a tool or a structured answer misbehaves. To upgrade from Spring AI 1.x, use spring-ai-upgrade.
+description: Write and review Spring AI 2.1 code in Kotlin, and in Java where it differs - ChatClient beans, structured output with entity<T>(), tools with @Tool and FunctionToolCallback, MCP tools with @McpTool, streaming into a Flow, chat memory, and tests without a model. Use when writing or reviewing Spring AI code, or when a tool or a structured answer misbehaves. To upgrade from Spring AI 1.x, use spring-ai-upgrade.
 ---
 
 # Write Spring AI code in Kotlin

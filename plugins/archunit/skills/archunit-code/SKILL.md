@@ -1,6 +1,6 @@
 ---
 name: archunit-code
-description: Write, review or refactor ArchUnit rules for Java and Kotlin projects using only what the project's ArchUnit version supports. Covers layers, dependencies between packages, cycles, modules and features, custom conditions, frozen rules with a violation store, JUnit 4, 5 and 6, and rules that always pass because they check nothing. Use when writing or reviewing ArchUnit tests, when a rule passes but should not, when a frozen rule or its store causes trouble, or when asking whether an ArchUnit feature is available. To change the ArchUnit version, use archunit-upgrade.
+description: Write, review or refactor ArchUnit rules for Java and Kotlin projects with the features of the project's ArchUnit version - layers, package dependencies, cycles, custom conditions, frozen rules, JUnit 4, 5 and 6. Use when writing or reviewing ArchUnit tests, when a rule passes but should not, or when a frozen rule or its store causes trouble. To change the ArchUnit version, use archunit-upgrade.
 ---
 
 # ArchUnit code

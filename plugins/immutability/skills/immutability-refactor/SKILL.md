@@ -1,6 +1,6 @@
 ---
 name: immutability-refactor
-description: Make existing Java and Kotlin code immutable step by step, without changing what it does - JavaBeans and Lombok @Data and @Value classes to records, setter-based @ConfigurationProperties to records and data classes, field injection to constructor injection, var to val, mutable collections in signatures to copied lists, and Spring Data JDBC entities with setters to records. Lists for each conversion what to search for and what then behaves differently - the order of JSON properties on Jackson 3, defaults that move to @DefaultValue, the id that only the copy from save() has, lists that throw on add or on null, final fields that Jackson 3 no longer writes - each tested on Java 25, Kotlin 2.4 and Spring Boot 3.5 and 4.2. Use when asked to make classes immutable, remove setters, convert classes to records or data classes, or find shared mutable state. To write new immutable code, use immutability-code.
+description: Make existing Java and Kotlin code immutable step by step without changing what it does - JavaBeans, Lombok classes and setter-based @ConfigurationProperties to records and data classes, field to constructor injection, var to val, mutable collections to copies - with what behaves differently after each change. Use when asked to make classes immutable, remove setters, convert classes to records or data classes, or find shared mutable state. For new immutable code, use immutability-code.
 ---
 
 # Make existing code immutable

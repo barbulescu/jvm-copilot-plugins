@@ -1,6 +1,6 @@
 ---
 name: spring-jdbc-code
-description: Write, review and fix data access with Spring JDBC and Spring Data JDBC in Java and Kotlin - JdbcClient, JdbcTemplate, repositories and JdbcAggregateTemplate - with the features of the project's Spring Boot version (3.2 to 4.2). Chooses JdbcClient or an aggregate, models aggregates with references by id, tests against the real database. Knows the pitfalls that lose data silently or fail only in production, tested on PostgreSQL with Spring Boot 3.5 and 4.2 - save() with an id set by the application writes nothing, the id that only the returned copy has, child rows deleted and inserted on each save, quoted upper-case table names, single() on a SQL NULL, lists on positional parameters, over 65,535 parameters, batch counts of -2, a caught failure that still rolls the transaction back, @Transactional on a suspend function without a transaction, a second DataSource that replaces the first. Use for JDBC code, repositories or SQL in Spring. For database tests use testcontainers-code, to upgrade spring-jdbc-upgrade.
+description: Write, review and fix data access with Spring JDBC and Spring Data JDBC in Java and Kotlin (Spring Boot 3.2 to 4.2) - JdbcClient, JdbcTemplate, repositories and JdbcAggregateTemplate, aggregates with references by id, tests against the real database. Use for JDBC code, repositories or SQL in Spring, or when a save writes nothing or data goes missing. For database tests use testcontainers-code, to upgrade spring-jdbc-upgrade.
 ---
 
 # Spring JDBC and Spring Data JDBC

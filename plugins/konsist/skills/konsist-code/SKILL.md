@@ -1,6 +1,6 @@
 ---
 name: konsist-code
-description: Write, review or refactor Konsist tests for Kotlin projects using only what the project's Konsist version supports. Covers layers with assertArchitecture, rules about Kotlin source such as val and var, visibility, data classes and use cases, suppressions, failure messages, several modules, Gradle builds that skip the test, and rules that always pass because they check nothing. Use when writing or reviewing Konsist tests, when a Konsist test passes but should not, or when asking whether a Konsist feature is available. To change the Konsist version, use konsist-upgrade.
+description: Write, review or refactor Konsist tests for Kotlin projects with the features of the project's Konsist version - layers with assertArchitecture, rules about Kotlin declarations, suppressions, several modules. Use when writing or reviewing Konsist tests, when a Konsist test passes but should not, or when asking whether a Konsist feature is available. To change the Konsist version, use konsist-upgrade.
 ---
 
 # Konsist code

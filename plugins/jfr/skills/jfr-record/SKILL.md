@@ -1,6 +1,6 @@
 ---
 name: jfr-record
-description: Record Java Flight Recorder data from JVMs on JDK 8 to 25 - continuous recordings in production with maxage and a repository on a volume, one-off profiling with jcmd, startup recordings, recordings in containers and Kubernetes, the default and profile settings and the options that change them per JDK, custom .jfc files, and the programmatic Recording API. Knows the traps, each tested on JDK 8, 11, 17, 21 and 25 - no file at exit without filename, an empty file after SIGKILL or ExitOnOutOfMemoryError, a typo in an option that JDK 17+ only warns about, short lock waits and reads under the 20 ms threshold, stacks cut at 64 frames, environment variables, system properties and arguments with passwords in every recording, a jlink image without jdk.jfr, JRE images without jcmd, %p in filename only from JDK 21. Use when starting, configuring or retrieving a recording, or when a recording is missing, empty or misses events. For custom events, use jfr-events; for reading a recording, use jfr-analyze.
+description: Record Java Flight Recorder data from JVMs on JDK 8 to 25 - continuous recordings in production, one-off profiling with jcmd, startup recordings, containers and Kubernetes, settings and .jfc files, the Recording API - and keep passwords out of the recordings. Use when starting, configuring or retrieving a recording, or when a recording is missing, empty or misses events. For custom events, use jfr-events; to read a recording, jfr-analyze.
 ---
 
 # Record with Java Flight Recorder

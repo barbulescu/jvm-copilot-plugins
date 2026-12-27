@@ -1,6 +1,6 @@
 ---
 name: pitest-improve-tests
-description: Write the tests that kill the mutants PIT reports as surviving or without coverage, in Java and Kotlin, and decide which survivors are equivalent and need no test. Knows, for each default mutator, the change PIT made and the test that notices it - a case at the boundary, both sides of a condition, an assertion on the value or the side effect - and the cases where a survivor means a redundant line or dead code to remove instead of a test to add. Covers legacy code without tests, where characterization tests pin today's behavior first. Tested with PIT 1.31 on JDK 25. Use when asked to improve tests after a PIT run, to kill surviving mutants, to raise a mutation score, or to make legacy tests check what they run. To set up and run PIT, use pitest-run.
+description: Write the tests that kill the mutants PIT reports as surviving or without coverage, in Java and Kotlin, and decide which survivors are equivalent or point at dead code to remove. Use when asked to improve tests after a PIT run, to kill surviving mutants, to raise a mutation score, or to make legacy tests check what they run. To set up and run PIT, use pitest-run.
 ---
 
 # Kill surviving mutants

@@ -1,6 +1,6 @@
 ---
 name: ssl-code
-description: Write, review and fix TLS in Spring Boot applications in Java and Kotlin with SSL bundles (Spring Boot 3.1 to 4.2) - keystores and truststores in PKCS12, JKS and PEM under spring.ssl.bundle, HTTPS servers with server.ssl.bundle, mutual TLS, clients with RestClientSsl, WebClientSsl, spring.http.clients.ssl.bundle and HTTP service groups, Kafka, Redis, RabbitMQ, MongoDB and the other connections, certificates that rotate without a restart, expiry in health and metrics, and test certificates made with keytool. Knows the traps, each tested on Spring Boot 3.5 and 4.2 - client-auth want that lets clients in without a certificate, key.alias that clients ignore, reload-on-update that never reaches a RestClient, a bundle truststore that replaces cacerts, a Kafka bundle that stays PLAINTEXT, an expired certificate in any bundle that turns /actuator/health 503. Use when configuring HTTPS, mTLS, keystores or truststores, or when a handshake fails or a certificate rotates. For legacy code and upgrades, use ssl-upgrade.
+description: Write, review and fix TLS in Spring Boot applications in Java and Kotlin with SSL bundles (Spring Boot 3.1 to 4.2) - PKCS12, JKS and PEM stores, HTTPS servers and mutual TLS, clients and other connections, certificates that rotate without a restart, expiry in health and metrics, and test certificates. Use when configuring HTTPS, mTLS, keystores or truststores, or when a handshake fails or a certificate rotates. For legacy code and upgrades, use ssl-upgrade.
 ---
 
 # TLS with Spring SSL bundles

@@ -1,6 +1,6 @@
 ---
 name: containers-build
-description: Build container images for Java and Kotlin applications, Spring Boot or not - a layered Dockerfile that extracts the Spring Boot jar with -Djarmode=tools, trains a Java 25 AOT cache during the build and runs as a non-root user, or Jib without a Dockerfile and without a Docker daemon, with platforms for ARM and x86. Knows the traps, each tested with Docker or Podman on Java 25 with Spring Boot 3.5 and 4.2 and Jib 3.5.4 - -Djarmode=layertools that Spring Boot 4 rejects, base images and Jib images that run as root, Jib images that are linux/amd64 only and run emulated on ARM, two platforms that buildTar refuses, and an AOT cache that the JVM drops when the runtime flags differ. Use when writing or reviewing a Dockerfile or Jib configuration for a JVM application, or when an image is slow to start, large or rebuilt on every change. For memory, CPU, signals and health probes at run time, use containers-run; for tests with containers, the testcontainers skills.
+description: Build container images for Java and Kotlin applications - a layered Dockerfile with Spring Boot's -Djarmode=tools, a Java 25 AOT cache and a non-root user, or Jib without a Dockerfile, for ARM and x86. Use when writing or reviewing a Dockerfile or Jib configuration for a JVM application, or when an image is slow to start, large or rebuilt on every change. For memory, CPU, signals and probes at run time, use containers-run.
 ---
 
 # Build images for JVM applications

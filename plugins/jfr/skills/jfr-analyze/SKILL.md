@@ -1,6 +1,6 @@
 ---
 name: jfr-analyze
-description: Analyse Java Flight Recorder recordings from JDK 8 to 25 - from the question to the answer with jfr summary, jfr view and jcmd JFR.view of JDK 21 and later, jfr print with filters and stack depth, jfr scrub, JMC and RecordingFile. Recipes for CPU hot spots, CPU-time sampling of JDK 25 on Linux, allocation, GC pauses, lock contention, file and socket latency, exceptions, pinned virtual threads, memory leaks, method timing of JDK 25, Spring startup and containers. Knows the traps, each tested - jfr print shows 5 frames, a recording of a killed JVM that the jfr of JDK 21 and 25 refuses and that of JDK 17 reads, exception-by-type that misses every exception before JDK 25 and counts about 40 of 1000 on JDK 25, pinned-threads empty from JDK 24 for synchronized, views empty because the settings did not record the event. Use when reading a .jfr file or explaining a slowdown, memory or contention from one. For making recordings, use jfr-record; for custom events, use jfr-events.
+description: Analyse Java Flight Recorder recordings from JDK 8 to 25 with jfr summary, view, print and scrub, jcmd JFR.view, JMC and RecordingFile - recipes for CPU, allocation, GC pauses, lock contention, file and socket latency, exceptions, pinned virtual threads, memory leaks and Spring startup. Use when reading a .jfr file or explaining a slowdown, memory or contention from one. To make recordings, use jfr-record; for custom events, jfr-events.
 ---
 
 # Analyse JFR recordings

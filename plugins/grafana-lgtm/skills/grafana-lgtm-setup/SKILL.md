@@ -1,6 +1,6 @@
 ---
 name: grafana-lgtm-setup
-description: Run Grafana's LGTM stack, the grafana/otel-lgtm image with Grafana, Prometheus, Tempo, Loki and an OpenTelemetry Collector, for Spring Boot 3.5 and 4.2 applications, locally and in integration tests with Testcontainers and @ServiceConnection. Sends metrics, traces and logs there, loads dashboards and alert rules as code, and checks them in a test through the APIs of Prometheus, Tempo, Loki and Grafana. Knows the traps that leave a panel empty without an error, each tested against otel-lgtm 0.44.0 - metrics sent once a minute, a test that exports no metrics and no traces while logs arrive, no logs without the OpenTelemetry Logback appender, two instances that share one series, the image's dashboards that only show the agent's metrics, an exported dashboard whose data source does not exist, and an alert rule that fires on missing data. Use to set up LGTM for development or tests, or when its panels stay empty. For PromQL, LogQL and TraceQL, use grafana-lgtm-query.
+description: Run Grafana's LGTM stack (the grafana/otel-lgtm image) for Spring Boot 3.5 and 4.2 applications, locally and in tests with Testcontainers - send metrics, traces and logs, load dashboards and alert rules as code, and check them through the APIs. Use to set up LGTM for development or tests, or when its panels stay empty. For PromQL, LogQL and TraceQL, use grafana-lgtm-query.
 ---
 
 # Run Grafana LGTM for Spring Boot

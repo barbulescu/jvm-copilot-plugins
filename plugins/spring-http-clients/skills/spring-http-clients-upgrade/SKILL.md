@@ -1,6 +1,6 @@
 ---
 name: spring-http-clients-upgrade
-description: Upgrade the HTTP clients of a Spring application in Java and Kotlin - from RestTemplate to RestClient, from Spring Cloud OpenFeign to HTTP interfaces with @HttpExchange and @ImportHttpServices, and from Spring Boot 3.5 to 4.x, with the new starters, the spring.http.clients properties, the new packages and Jackson 3. Knows what changes without a compile error, each tested on Spring Boot 3.5 and 4.2 - the old spring.http.client timeouts that Spring Boot 4 ignores, the RestClient.Builder bean that spring-boot-starter-web no longer brings, an ObjectMapper bean that the clients no longer use, a plus sign that RestClient encodes and RestTemplate does not. Use when moving off RestTemplate or Feign, when RestTemplate shows as deprecated, or when upgrading Spring Boot in a project with HTTP clients. For new client code use spring-http-clients-code, for the tests of the whole upgrade use spring-test-upgrade.
+description: Upgrade the HTTP clients of a Spring application in Java and Kotlin - RestTemplate to RestClient, Spring Cloud OpenFeign to HTTP interfaces, and Spring Boot 3.5 to 4.x with its starters, spring.http.clients properties, packages and Jackson 3 - with the changes that give no compile error. Use when moving off RestTemplate or Feign, when RestTemplate shows as deprecated, or when upgrading Spring Boot in a project with HTTP clients. For new client code, use spring-http-clients-code.
 ---
 
 # Upgrade HTTP clients

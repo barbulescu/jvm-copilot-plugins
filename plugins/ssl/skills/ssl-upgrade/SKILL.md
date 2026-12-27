@@ -1,6 +1,6 @@
 ---
 name: ssl-upgrade
-description: Move the TLS setup of a Spring Boot application in Java and Kotlin to SSL bundles, and upgrade it from Spring Boot 3.5 to 4.x - trust-all TrustManagers, NoopHostnameVerifier and hand-built SSLContexts, javax.net.ssl system properties, server.ssl.key-store and server.ssl.certificate, and the key store properties of Kafka and the other libraries, each to a spring.ssl.bundle with a test that runs real TLS. Knows what changes without an error, each tested on Spring Boot 3.5 and 4.2 - spring.http.client.ssl.bundle that Spring Boot 4 ignores so the clients fall back to the CAs of the JDK, a bundle truststore that ignores javax.net.ssl.trustStore, a Kafka bundle without security.protocol that stays PLAINTEXT, expiring certificates that move from validChains to expiringChains in the health, a client certificate in the server bundle that stops the start on 4.2. Use when modernizing legacy SSL code, removing trust-all code, or upgrading Spring Boot in an application with TLS. For new configuration use ssl-code.
+description: Move the TLS setup of a Spring Boot application in Java and Kotlin to SSL bundles - trust-all TrustManagers, hand-built SSLContexts, javax.net.ssl properties and the key store settings of each library - each with a test over real TLS, and upgrade it from Spring Boot 3.5 to 4.x. Use when modernizing legacy SSL code, removing trust-all code, or upgrading Spring Boot in an application with TLS. For new configuration, use ssl-code.
 ---
 
 # Move TLS to SSL bundles

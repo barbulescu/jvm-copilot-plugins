@@ -1,6 +1,6 @@
 ---
 name: kafka-code
-description: Write, review and fix Apache Kafka code in Spring applications in Java and Kotlin - KafkaTemplate, @KafkaListener, error handlers, dead-letter topics, @RetryableTopic, JSON serialization and tests with @EmbeddedKafka - with the features of the project's Spring Boot and Spring for Apache Kafka version (Spring Boot 3.5 to 4.2). Knows the pitfalls that lose records or stop a consumer without failing, each tested with a broker on Spring Boot 3.5 and 4.2 - a poison pill that blocks the partition and floods the log, untrusted JSON types, the default error handler that drops a record after 10 attempts, sends whose failure only the future knows, new consumer groups that skip existing records, more consumers than partitions, slow listeners that get each record twice. Use when writing or reviewing producers, consumers or Kafka configuration, or when records go missing or arrive twice. To upgrade use kafka-upgrade, for Kafka in containers use testcontainers-code.
+description: Write, review and fix Apache Kafka code in Spring applications in Java and Kotlin (Spring Boot 3.5 to 4.2) - KafkaTemplate, @KafkaListener, error handlers, dead-letter topics, @RetryableTopic, JSON serialization and tests with @EmbeddedKafka. Use when writing or reviewing producers, consumers or Kafka configuration, or when records go missing, arrive twice or block a partition. To upgrade, use kafka-upgrade; for Kafka in containers, testcontainers-code.
 ---
 
 # Kafka in Spring

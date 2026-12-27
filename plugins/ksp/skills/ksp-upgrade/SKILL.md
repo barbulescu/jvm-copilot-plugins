@@ -1,6 +1,6 @@
 ---
 name: ksp-upgrade
-description: Upgrade code generation in Kotlin JVM builds to KSP 2.3 - from kapt to KSP one processor at a time, from KSP1 and the old Kotlin-bound versions such as 1.9.24-1.0.20 or 2.1.21-2.0.1 to KSP2, and processors from the KSP1 API to the KSP2 results and the ApiFeatures of KSP 2.3.14. Knows what breaks, each step probed on KSP 2.3.16 with Kotlin 2.4 and 2.5 - ksp.useKSP2=false that stops the build, a Kotlin Gradle plugin below 2.2.10, kapt processors such as Moshi and Dagger that fail on Kotlin 2.5 metadata, a processor in both kapt and ksp, Java annotation processors that have no KSP version, the ksp configuration in Kotlin Multiplatform, and the KSP2 results that differ for enums, type aliases, data classes and type parameters. Use when a build still has kapt or KSP1, when Kotlin moves to 2.5, or when a processor must run on KSP2. For writing processors, use ksp-processor; for tests, ksp-test.
+description: Upgrade code generation in Kotlin JVM builds to KSP 2.3 - from kapt to KSP one processor at a time, from KSP1 and the Kotlin-bound versions to KSP2, and processors from the KSP1 API to KSP2. Use when a build still has kapt or KSP1, when Kotlin moves to 2.5, or when a processor must run on KSP2. For writing processors, use ksp-processor; for tests, ksp-test.
 ---
 
 # Upgrade to KSP 2.3

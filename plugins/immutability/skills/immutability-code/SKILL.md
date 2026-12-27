@@ -1,6 +1,6 @@
 ---
 name: immutability-code
-description: Write and review immutable types in Java and Kotlin and use them in Spring Boot - records and data classes that copy their collections, lists that cannot change behind the caller's back, @ConfigurationProperties records, values in caches, Jackson with records and Kotlin data classes, Spring Data JDBC entities - for the project's versions. Knows the pitfalls that let state change silently, each tested on Java 25, Kotlin 2.4 and Spring Boot 3.5 and 4.2 - a record that keeps the caller's list, Collections.unmodifiableList as a view, a Kotlin List that is only read-only, copy() around a private constructor, configuration lists that any bean can change, @Cacheable values changed by a caller, the shared ObjectMapper, Jackson ignoring Kotlin defaults or writing final fields, Spring Data JDBC entities whose id only the copy from save() has. Use when writing or reviewing values, DTOs, configuration, entities or collections. To make existing code immutable step by step, use immutability-refactor.
+description: Write and review immutable types in Java and Kotlin and use them in Spring Boot - records and data classes that copy their collections, @ConfigurationProperties records, values in caches, Jackson with records and data classes, Spring Data JDBC entities - and the pitfalls that let state change silently. Use when writing or reviewing values, DTOs, configuration, entities or collections. To make existing code immutable step by step, use immutability-refactor.
 ---
 
 # Immutable types in Java, Kotlin and Spring

@@ -1,6 +1,6 @@
 ---
 name: camel-to-spring-boot
-description: Migrate Apache Camel routes to plain Spring Boot route by route, without changing what the application does - timer routes to @Scheduled, direct and seda to method calls and @Async, rest to @RestController, http calls to RestClient, redelivery to @Retryable from Spring Framework 7 or Spring Retry, jms to @JmsListener, kafka to @KafkaListener, file polling to a scheduled method, idempotent consumers and aggregators to tables. Writes a test against each route first that then checks its replacement, and lists for each replacement what behaves differently, tested on Camel 4.18 with Spring Boot 3.5 and Camel 4.24 with Spring Boot 4.2 - a whole method retried instead of one step, JMS messages now delivered again, Kafka records now retried ten times, an unbounded task queue, one scheduler thread, a loop that stops at the first error, and an application that exits on virtual threads. Use when asked to remove Camel, replace routes, or plan such a migration. To write or review Camel routes, use camel-code.
+description: Migrate Apache Camel routes to plain Spring Boot route by route without changing what the application does - @Scheduled, method calls, @Async, @RestController, RestClient, @Retryable, @JmsListener, @KafkaListener and tables - with a test per route first and what behaves differently after each replacement. Use when asked to remove Camel, replace routes, or plan such a migration. To write or review Camel routes, use camel-code.
 ---
 
 # Replace Camel routes with plain Spring Boot

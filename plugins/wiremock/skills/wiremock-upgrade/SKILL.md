@@ -1,6 +1,6 @@
 ---
 name: wiremock-upgrade
-description: Upgrade WireMock in Maven and Gradle projects - from 2.x (com.github.tomakehurst) to 3.x (org.wiremock), from Spring Cloud Contract WireMock (@AutoConfigureWireMock), which Spring no longer maintains, to wiremock-spring-boot (@EnableWireMock), and toward WireMock 4.0, which is still in beta. Lists what stops building and what silently behaves differently in each step, each tested on real WireMock and Spring Boot versions - the Jetty that Spring Boot manages, templates returned as text, two WireMock versions on one class path, JUnit classes in their own artifact, immutable stub mappings, several Content-Type headers. Use when asked to upgrade WireMock, to leave Spring Cloud Contract, when WireMock does not start after a Spring Boot upgrade, or when WireMock tests fail after a dependency change. To write or review the tests themselves, use wiremock-code.
+description: Upgrade WireMock in Maven and Gradle projects - from 2.x to 3.x, from Spring Cloud Contract WireMock (@AutoConfigureWireMock) to wiremock-spring-boot (@EnableWireMock), and toward the 4.0 beta - with what stops building and what silently behaves differently. Use when asked to upgrade WireMock, to leave Spring Cloud Contract, or when WireMock does not start or its tests fail after a dependency change. To write the tests, use wiremock-code.
 ---
 
 # WireMock upgrade

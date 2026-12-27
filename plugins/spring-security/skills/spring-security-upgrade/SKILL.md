@@ -1,6 +1,6 @@
 ---
 name: spring-security-upgrade
-description: Upgrade Spring Security from 5.x to 6.x and from 6.x to 7.x in Maven and Gradle projects, Java and Kotlin, with OpenRewrite for the routine work and tests that prove each rule still refuses. Covers the steps through 5.8 and 6.5, the behavior that changes without a compile error (deny by default, error pages, the saved security context, CSRF tokens, OAuth2 authorities, path matching, token checks, password hashes), the move from Spring Security OAuth 2.x and the Keycloak adapters, and Spring Authorization Server. Use when asked to upgrade, migrate or raise Spring Security, to remove WebSecurityConfigurerAdapter, antMatchers, authorizeRequests, @EnableResourceServer or the Keycloak adapter, or when requests get 401 or 403 after an upgrade. To write security code without changing the version, use spring-security-code.
+description: Upgrade Spring Security from 5.x to 6.x and from 6.x to 7.x in Java and Kotlin, with OpenRewrite and tests that prove each rule still refuses - the behavior that changes without a compile error, Spring Security OAuth 2.x and the Keycloak adapters, and Spring Authorization Server. Use when asked to upgrade Spring Security, to remove WebSecurityConfigurerAdapter, antMatchers or the Keycloak adapter, or when requests get 401 or 403 after an upgrade. To write security code, use spring-security-code.
 ---
 
 # Spring Security upgrade

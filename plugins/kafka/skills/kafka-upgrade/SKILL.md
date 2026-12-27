@@ -1,6 +1,6 @@
 ---
 name: kafka-upgrade
-description: Upgrade Apache Kafka in Spring applications in Java and Kotlin from Spring Boot 3.5 to 4.x - from Spring for Apache Kafka 3.3 to 4.x and from kafka-clients 3.9 to 4.x - with the new starters, the new packages, the Jackson 3 serializers, @BackOff instead of the @Backoff of Spring Retry, and the embedded broker without ZooKeeper. Knows what changes without a compile error, each tested with a broker on Spring Boot 3.5 and 4.2 - spring-kafka without its starter, which gives no KafkaTemplate and listeners that never receive, Spring Retry that no longer comes with spring-kafka, the linger.ms of kafka-clients 4. Use when upgrading Spring Boot or Spring for Apache Kafka in a project with Kafka, or when JsonSerializer or @Backoff show as deprecated or missing. For new Kafka code use kafka-code.
+description: Upgrade Apache Kafka in Spring applications in Java and Kotlin from Spring Boot 3.5 to 4.x (Spring for Apache Kafka 3.3 to 4.x, kafka-clients 3.9 to 4.x) - the starters, packages, Jackson 3 serializers, @BackOff, the embedded broker without ZooKeeper, and what changes without a compile error. Use when upgrading Spring Boot or Spring for Apache Kafka in a project with Kafka, or when JsonSerializer or @Backoff show as deprecated or missing. For new Kafka code, use kafka-code.
 ---
 
 # Upgrade Kafka

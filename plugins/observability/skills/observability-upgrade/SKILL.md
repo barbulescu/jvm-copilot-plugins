@@ -1,6 +1,6 @@
 ---
 name: observability-upgrade
-description: Upgrade metrics and tracing in Spring Boot applications in Java and Kotlin from Spring Boot 3.5 to 4.x - from Micrometer 1.15, Micrometer Tracing 1.5 and OpenTelemetry 1.49 to the versions of Spring Boot 4 - with the new starters, the renamed OTLP, Zipkin and tracing properties, the new packages of the customizers and the health indicators, and the new test annotations. Knows what changes without a compile error, each tested on Spring Boot 3.5 and 4.2 - the tracing dependencies of 3.5 that give no tracer on Spring Boot 4, and the old property names that Spring Boot 4 ignores, so that spans go nowhere. Use when upgrading Spring Boot in a project with Micrometer, tracing or OpenTelemetry, or when traces stop after an upgrade. For new instrumentation use observability-code.
+description: Upgrade metrics and tracing in Spring Boot applications in Java and Kotlin from Spring Boot 3.5 to 4.x - Micrometer, Micrometer Tracing and OpenTelemetry - with the new starters, the renamed OTLP, Zipkin and tracing properties, the new packages and the new test annotations. Use when upgrading Spring Boot in a project with Micrometer, tracing or OpenTelemetry, or when traces stop after an upgrade. For new instrumentation, use observability-code.
 ---
 
 # Upgrade observability

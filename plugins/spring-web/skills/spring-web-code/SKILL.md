@@ -1,6 +1,6 @@
 ---
 name: spring-web-code
-description: Write and review REST APIs with Spring MVC in Spring Boot 3.5 and 4.x, Java and Kotlin - controllers with records, explicit status codes and Location headers, validation, RFC 9457 problem details with the field errors, API versioning of Spring Framework 7, CORS, uploads and Kotlin suspend handlers. Knows the defaults that surprise, tested over HTTP on Spring Boot 3.5 and 4.2 - a controller that returns null and answers 200, a body without @Valid that accepts anything, validation errors without the field names, unknown JSON fields that are dropped, a trailing slash that gives 404, a build without -parameters that answers 500, a version without a strategy that stops the start, uploads over 1 MB, Kotlin data classes that lose their defaults without jackson-module-kotlin, and suspend handlers that lose the MDC and the request after the first suspension. Use when writing or reviewing a controller, an error handler or an API version. To upgrade from Spring Boot 2.7 or 3.5, use spring-web-upgrade.
+description: Write and review REST APIs with Spring MVC in Spring Boot 3.5 and 4.x, Java and Kotlin - controllers with records, status codes and Location headers, validation, RFC 9457 problem details, API versioning, CORS, uploads and Kotlin suspend handlers. Use when writing or reviewing a controller, an error handler or an API version, or when an endpoint answers with an unexpected status or body. To upgrade from Spring Boot 2.7 or 3.5, use spring-web-upgrade.
 ---
 
 # Write REST APIs with Spring MVC

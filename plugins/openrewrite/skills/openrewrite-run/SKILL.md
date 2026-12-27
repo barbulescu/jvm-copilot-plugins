@@ -1,6 +1,6 @@
 ---
 name: openrewrite-run
-description: Run OpenRewrite recipes on Maven and Gradle projects, once without changing the build or permanently with a check in CI, and review what they change. Knows where releases come from - the last public ones on Maven Central from August 2026, newer ones only from the Code Genome Project repository with an account, and a Moderne subscription for the source-available recipe modules - which licenses apply, and which recipe BOM and Gradle plugin versions no longer resolve from Maven Central. Knows the behavior that surprises, each tested with the Maven plugin 6.46.1 and the Gradle plugin 7.39.0 - dryRun writes a patch, the CI property without its prefix, recipes that need code that compiles, and Java recipes that change nothing in Kotlin files on Maven, so a renamed method breaks the Kotlin callers. Use when asked to run a recipe, migrate or clean up code with OpenRewrite, check recipes in CI, or choose a recipe version. To write your own recipes, use openrewrite-recipes.
+description: Run OpenRewrite recipes on Maven and Gradle projects, once without changing the build or permanently with a check in CI, and review what they change - with where releases come from since August 2026, their licenses, and which recipe versions still resolve from Maven Central. Use when asked to run a recipe, migrate or clean up code with OpenRewrite, check recipes in CI, or choose a recipe version. To write your own recipes, use openrewrite-recipes.
 ---
 
 # Run OpenRewrite recipes

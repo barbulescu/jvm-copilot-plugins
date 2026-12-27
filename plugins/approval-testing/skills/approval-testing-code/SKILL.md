@@ -1,6 +1,6 @@
 ---
 name: approval-testing-code
-description: Write approval and snapshot tests in Java and Kotlin with ApprovalTests 32 and Selfie 3, in Maven and Gradle - verify text, JSON and combinations of inputs against an approved file, scrub dates and ids, name the file of each parameter, approve inline, and keep CI read-only. Knows the traps, each tested on JUnit 6 and Java 25 - a second verify in one test that fails with ApprovalsDuplicateVerifyException, JSON approvals that need Gson or Jackson on the test classpath, output that depends on the default locale, diff tools that open on a developer machine, the reporter that prints for an AI coding agent, Selfie snapshots that a CI server without CI=true rewrites instead of failing, and where each library puts its files for Kotlin tests. Use when asked to add approval, snapshot or golden master tests, to approve a changed output, or to choose between ApprovalTests and Selfie. To put legacy code under a golden master before refactoring it, use approval-testing-legacy.
+description: Write approval and snapshot tests in Java and Kotlin with ApprovalTests and Selfie, in Maven and Gradle - text, JSON and combinations of inputs, scrubbed dates and ids, a file per parameter, inline approval, and a read-only CI. Use when asked to add approval, snapshot or golden master tests, to approve a changed output, or to choose between ApprovalTests and Selfie. To put legacy code under a golden master, use approval-testing-legacy.
 ---
 
 # Write approval and snapshot tests

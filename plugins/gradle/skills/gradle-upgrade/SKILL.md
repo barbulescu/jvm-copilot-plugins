@@ -1,6 +1,6 @@
 ---
 name: gradle-upgrade
-description: Upgrade the Gradle version of a project step by step, from 6.x to 7, 8 and 9, and prepare it for Gradle 10, with a passing build after each step. Moves to the newest minor version of the current major first and removes every deprecation warning, then lists per major version what stops building and what silently behaves differently, each tested with real Gradle builds - tests that stop running, test tasks that fail without discovered tests, removed APIs, the Java needed to run Gradle. Updates the wrapper with a checksum. Use when asked to upgrade or migrate Gradle, when a build fails after a Gradle change, or to remove Gradle deprecation warnings. For build practices that do not depend on the upgrade, use gradle-build.
+description: Upgrade the Gradle version of a project step by step from 6.x to 7, 8 and 9 and prepare it for Gradle 10, with a passing build and no deprecation warnings after each step, and the wrapper updated with a checksum. Use when asked to upgrade or migrate Gradle, when a build fails after a Gradle change, or to remove Gradle deprecation warnings. For build practices, use gradle-build.
 ---
 
 # Gradle upgrade

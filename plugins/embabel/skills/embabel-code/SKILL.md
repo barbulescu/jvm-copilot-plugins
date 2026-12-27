@@ -1,6 +1,6 @@
 ---
 name: embabel-code
-description: Write and review Embabel Agent 1.5 code in Kotlin - @Action functions that the GOAP planner chains by their types toward an @AchievesGoal, model calls through OperationContext.ai() with createObject<T>() and Bean Validation, tools with @LlmTool, @State classes, goals exported over MCP, and tests without a model. Knows the Kotlin traps, each tested on Embabel 1.5.6 with Spring Boot 4.1.1, Kotlin 2.3.21 and Java 25 - suspend actions, default values on action parameters and null returns that leave a plan stuck or failing, inner @State classes, suspend and value class tools, @LlmTool.Param that makes a parameter required, createObject with a KClass, validation without @field:, goals that MCP does not publish, a base-url without /v1, ten retries of every failed call, and models that a patch release removes. Use when writing or reviewing Embabel agents, or when a plan gets stuck. To choose between Embabel and Spring AI, use embabel-or-spring-ai.
+description: Write and review Embabel Agent 1.5 code in Kotlin - @Action functions that the GOAP planner chains toward an @AchievesGoal, model calls with createObject<T>() and Bean Validation, @LlmTool tools, @State classes, goals exported over MCP, and tests without a model. Use when writing or reviewing Embabel agents, or when a plan gets stuck or fails. To choose between Embabel and Spring AI, use embabel-or-spring-ai.
 ---
 
 # Write Embabel agents in Kotlin

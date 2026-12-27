@@ -1,6 +1,6 @@
 ---
 name: gradle-build
-description: Write, review and fix Gradle builds in the Kotlin or Groovy DSL (settings, build scripts, version catalog, convention plugins in build-logic, gradle.properties, the Gradle Wrapper) with the practices the project's Gradle version supports, from 7.6 to 9.9. Uses the lazy task API, toolchains, the configuration cache and the build cache, and knows the pitfalls that pass silently, each tested with real Gradle builds - JUnit tests that never run, custom Test tasks that stop running tests, highest-version conflict resolution, BOMs that downgrade, JVM arguments that drop the defaults. Sets up and upgrades the wrapper with a checksum. Use when writing or reviewing build.gradle(.kts) or settings.gradle(.kts), structuring a multi-project build, setting up Gradle for CI, or when a Gradle build passes or fails unexpectedly. To change the Gradle version itself, use gradle-upgrade.
+description: Write, review and fix Gradle builds in the Kotlin or Groovy DSL for Gradle 7.6 to 9.9 - settings, version catalogs, convention plugins, the lazy task API, toolchains, the configuration and build cache, and the wrapper with a checksum. Use when writing or reviewing build.gradle(.kts) or settings.gradle(.kts), structuring a multi-project build, setting up Gradle for CI, or when a build passes or fails unexpectedly. To change the Gradle version, use gradle-upgrade.
 ---
 
 # Gradle build

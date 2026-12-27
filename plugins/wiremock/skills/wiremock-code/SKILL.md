@@ -1,6 +1,6 @@
 ---
 name: wiremock-code
-description: Write, review and fix WireMock tests in Java and Kotlin, with JUnit 5 or 6 and Spring Boot, for the WireMock version of the project (2.35, 3.x, 4.0 beta). Chooses the artifact that works with the project's Jetty and Spring Boot, one server per remote service on a dynamic port, stubs that match what the client must send, exact verification, and tests for errors, timeouts, faults and retries. Knows the pitfalls that pass silently, each tested on real WireMock versions - unmatched requests that do not fail the test, verify that accepts any count, the last stub winning, urlEqualTo and query parameters, templates returned as text, the static DSL talking to port 8080. Use when writing or reviewing tests that call HTTP services, when a WireMock test passes or fails unexpectedly, or when WireMock does not start. To change the WireMock version or leave Spring Cloud Contract, use wiremock-upgrade.
+description: Write, review and fix WireMock tests in Java and Kotlin, with JUnit 5 or 6 and Spring Boot, for WireMock 2.35, 3.x and 4.0 beta - the artifact that fits the project's Jetty, one server per remote service on a dynamic port, stubs that match what the client must send, exact verification, and errors, timeouts and faults. Use when writing or reviewing tests that call HTTP services, or when a WireMock test passes or fails unexpectedly or does not start. To upgrade or leave Spring Cloud Contract, use wiremock-upgrade.
 ---
 
 # WireMock tests

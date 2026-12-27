@@ -1,6 +1,6 @@
 ---
 name: maven-upgrade
-description: Upgrade the Maven version of a project step by step, from 3.6.3 or 3.8 to 3.9, 3.10 and 4.0, with a passing build after each step. Pins the plugin versions first, so that the Maven upgrade changes only Maven, then lists per step what stops building and what silently behaves differently, each tested with real Maven builds - tests that suddenly run, duplicate dependencies that fail, a build time of 1980 in Spring Boot. Updates the Maven Wrapper with a checksum. Use when asked to upgrade or migrate Maven, to try Maven 4, or when a build fails or changes after a Maven change. For POM practices and pitfalls that do not depend on the upgrade, use maven-build.
+description: Upgrade the Maven version of a project step by step from 3.6.3 or 3.8 to 3.9, 3.10 and 4.0, with a passing build after each step - plugin versions pinned first, then what stops building and what silently changes, and the wrapper with a checksum. Use when asked to upgrade or migrate Maven, to try Maven 4, or when a build fails or changes after a Maven change. For POM practices, use maven-build.
 ---
 
 # Maven upgrade

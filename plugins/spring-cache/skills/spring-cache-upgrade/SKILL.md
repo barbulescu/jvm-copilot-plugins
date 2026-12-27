@@ -1,6 +1,6 @@
 ---
 name: spring-cache-upgrade
-description: Upgrade caching in Spring applications, in Java and Kotlin - from Spring Boot 3.5 to 4.x, where CacheManagerCustomizer, CacheMetricsRegistrar and @AutoConfigureCache moved to new packages and modules and Spring Boot 4.2 added spring.cache.caffeine.cache-mode; and from hand-made caches in Map fields, Guava's CacheBuilder and Ehcache 2, whose Spring support was removed in Spring Framework 5.0 and 6.0, to Spring's cache abstraction with Caffeine. Maps each class and setting, and each step was tested on Spring Boot 3.5 and 4.2. Use when an application with caches moves to Spring Boot 4, or when a legacy cache should go. For writing and reviewing caches, use spring-cache-code.
+description: Upgrade caching in Spring applications in Java and Kotlin - from Spring Boot 3.5 to 4.x, where cache classes moved to new packages and modules, and from Map fields, Guava's CacheBuilder and Ehcache 2 to Spring's cache abstraction with Caffeine. Use when an application with caches moves to Spring Boot 4, or when a legacy cache should go. For writing and reviewing caches, use spring-cache-code.
 ---
 
 # Upgrade caches

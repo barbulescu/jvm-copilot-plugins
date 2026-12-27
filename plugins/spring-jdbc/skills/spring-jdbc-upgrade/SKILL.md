@@ -1,6 +1,6 @@
 ---
 name: spring-jdbc-upgrade
-description: Upgrade data access with Spring JDBC and Spring Data JDBC in Java and Kotlin - from JdbcTemplate and NamedParameterJdbcTemplate to JdbcClient (Spring Boot 3.2+), and Spring Data JDBC from 3.5 to 4.x with Spring Boot 4, where the JDBC auto-configuration moved to new packages, Flyway and Liquibase need their own starters, and exceptions are no longer wrapped. Covers the changes that compile but behave differently, each tested on PostgreSQL with Spring Boot 3.5 and 4.2 - migrations that no longer run with flyway-core alone, a catch of DbActionExecutionException that never runs, single() that fails on a SQL NULL where queryForObject returned null. Use when upgrading Spring Boot in a project with JDBC or Spring Data JDBC, when moving to JdbcClient, or when data access breaks after an upgrade. For the application code use spring-boot-upgrade, for the tests spring-test-upgrade, to write data access spring-jdbc-code.
+description: Upgrade data access with Spring JDBC and Spring Data JDBC in Java and Kotlin - JdbcTemplate to JdbcClient (Spring Boot 3.2+), and Spring Data JDBC 3.5 to 4.x with Spring Boot 4's new packages, the Flyway and Liquibase starters and exceptions that are no longer wrapped. Use when upgrading Spring Boot in a project with JDBC or Spring Data JDBC, when moving to JdbcClient, or when data access breaks after an upgrade. To write data access, use spring-jdbc-code.
 ---
 
 # Upgrade Spring JDBC and Spring Data JDBC

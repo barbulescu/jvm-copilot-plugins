@@ -1,6 +1,6 @@
 ---
 name: simplify-code
-description: Find and remove unused code, and simplify Java and Kotlin code with the patterns that the project's Java or Kotlin version supports, without changing what the code does. Lists for each pattern what to search for, what to write instead, the first version that supports it, and what then behaves differently (unmodifiable lists, exceptions, locale, order, null handling). Covers the tools that find candidates (OpenRewrite, PMD, Error Prone, detekt, the Kotlin compiler), code that looks unused but is called by frameworks or reflection, and replacing Guava, Apache Commons and Lombok with the JDK or the Kotlin standard library. Use when asked to simplify, clean up, modernize or shorten code, to remove dead or unused code, or to review code for needless complexity. For unused Maven dependencies, use simplify-dependencies.
+description: Find and remove unused code, and simplify Java and Kotlin code with the patterns that the project's version supports, without changing what the code does - what each change does differently, code that only frameworks call, and replacing Guava, Apache Commons and Lombok with the JDK or the Kotlin standard library. Use when asked to simplify, clean up, modernize or shorten code, to remove dead code, or to review for needless complexity. For unused Maven dependencies, use simplify-dependencies.
 ---
 
 # Simplify code

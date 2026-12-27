@@ -1,6 +1,6 @@
 ---
 name: spring-web-upgrade
-description: Upgrade the web layer of Spring MVC applications in Java and Kotlin from Spring Boot 2.7 to 3.5 and from 3.5 to 4.x - the changes that do not fail the build but change what clients get - trailing slashes that answer 404, parameter constraints that start to answer 400, unnamed parameters that answer 500 without -parameters, Jackson 3 that rejects null for primitives and trailing JSON, problem details without type and instance, CORS preflights that answer 200, the Kotlin module under a new group, and HttpHeaders that is no longer a MultiValueMap. Each change was tested over HTTP on Spring Boot 2.7, 3.5 and 4.2, with the fix or the setting that keeps the old behavior. Use when upgrading a Spring MVC application, or when clients report other answers after an upgrade. For writing controllers, use spring-web-code; for the rest of an upgrade, the spring-boot skills.
+description: Upgrade the web layer of Spring MVC applications in Java and Kotlin from Spring Boot 2.7 to 3.5 and from 3.5 to 4.x - the changes that pass the build but change what clients get, such as trailing slashes, validation, Jackson 3 and problem details, each with the setting that keeps the old behavior. Use when upgrading a Spring MVC application, or when clients report other answers after an upgrade. To write controllers, use spring-web-code.
 ---
 
 # Upgrade the web layer

@@ -1,6 +1,6 @@
 ---
 name: junit-code
-description: Write, review or refactor JUnit 5 and 6 tests in Java or Kotlin using only what the project's JUnit version supports, with strong design rules (one reason to fail, independent tests, low coupling to the implementation). Covers parameterized tests and classes, dynamic tests with test factories, constructor injection with and without Spring, temporary directories, extensions, nested tests, time limits, tests in Kotlin with coroutines, and tests that silently never run. Use when writing or reviewing tests, when a test passes but should not, or when asking whether a JUnit feature is available. To change the JUnit version or migrate from JUnit 4, use junit-upgrade.
+description: Write, review or refactor JUnit 5 and 6 tests in Java or Kotlin with the features of the project's JUnit version and strong design rules - parameterized and dynamic tests, constructor injection, extensions, nested tests, coroutines, and tests that silently never run. Use when writing or reviewing tests, when a test passes but should not, or when asking whether a JUnit feature is available. To change the JUnit version or leave JUnit 4, use junit-upgrade.
 ---
 
 # JUnit code

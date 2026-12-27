@@ -1,6 +1,6 @@
 ---
 name: testcontainers-upgrade
-description: Upgrade Testcontainers for Java in Maven and Gradle projects - from older 1.x to 1.21.4, which works with Docker Engine 29, and from 1.21 to 2.0, before or together with Spring Boot 4. Lists what stops building and what behaves differently, each tested on real Testcontainers and Spring Boot versions - the artifacts with the testcontainers- prefix, the module classes in their own packages without a type parameter, no constructors without an image, no JUnit 4 rules and no junit:junit, the new Ryuk image for registry mirrors. Use when asked to upgrade Testcontainers, when tests stop finding Docker after a Docker Engine update, or when Testcontainers fails to resolve or compile after a Spring Boot 4 upgrade. To write or review the tests themselves, use testcontainers-code.
+description: Upgrade Testcontainers for Java in Maven and Gradle projects - from older 1.x to 1.21.4, which works with Docker Engine 29, and from 1.21 to 2.0, before or together with Spring Boot 4 - with what stops building and what behaves differently. Use when asked to upgrade Testcontainers, when tests stop finding Docker after a Docker Engine update, or when Testcontainers fails after a Spring Boot 4 upgrade. To write the tests, use testcontainers-code.
 ---
 
 # Testcontainers upgrade

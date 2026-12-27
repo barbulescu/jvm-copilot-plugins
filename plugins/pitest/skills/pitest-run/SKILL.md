@@ -1,6 +1,6 @@
 ---
 name: pitest-run
-description: Set up and run PIT mutation testing in Maven and Gradle projects for the project's JUnit version, on legacy code one package at a time, and keep a mutation threshold in CI. Knows the setup that works - pitest-maven 1.31 or the Gradle plugin 1.19 with pitest-junit5-plugin 1.2.3, which also runs JUnit 6 - and the behavior that surprises, each tested on Java 25 - line coverage that looks good while mutants survive, a suite that must be green, -DskipFailingTests that is ignored, incremental analysis that fails the build without a history plugin since PIT 1.23, the removed SCM goal, and which generated code of records, Lombok and Kotlin data classes PIT leaves alone. Use when asked to set up or run mutation testing or PIT, to measure how good tests are, or to add a mutation threshold. To write the tests that kill surviving mutants, use pitest-improve-tests.
+description: Set up and run PIT mutation testing in Maven and Gradle projects for the project's JUnit version, on legacy code one package at a time, and keep a mutation threshold in CI. Use when asked to set up or run mutation testing or PIT, to measure how good tests are, or to add a mutation threshold. To write the tests that kill surviving mutants, use pitest-improve-tests.
 ---
 
 # Run PIT mutation testing

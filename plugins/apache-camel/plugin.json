@@ -1,7 +1,7 @@
 {
   "name": "apache-camel",
   "description": "Work with Apache Camel routes on Spring Boot and migrate them to plain Spring Boot: the Camel and Spring Boot versions, the defaults that lose or duplicate messages silently, tests that keep working when a route is replaced, and route by route replacement with @Scheduled, RestClient, @Retryable, @JmsListener, @KafkaListener and the database",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

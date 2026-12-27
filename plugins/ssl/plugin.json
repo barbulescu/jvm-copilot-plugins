@@ -1,7 +1,7 @@
 {
   "name": "ssl",
   "description": "TLS in Spring Boot with SSL bundles in Java and Kotlin: keystores and truststores in PKCS12 and PEM, HTTPS servers and mutual TLS, RestClient, WebClient and HTTP interfaces, Kafka, Redis and the other connections with spring.ssl.bundle, certificates that rotate without a restart and expire visibly; finds the settings that let clients in without a certificate or keep an old one without an error, and moves trust-all code, javax.net.ssl properties and server.ssl key stores to bundles and from Spring Boot 3.5 to 4.x",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

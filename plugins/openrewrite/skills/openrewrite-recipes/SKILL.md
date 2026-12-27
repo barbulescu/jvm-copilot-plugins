@@ -1,6 +1,6 @@
 ---
 name: openrewrite-recipes
-description: Write and test your own OpenRewrite recipes for a migration or clean-up that no existing recipe does - declarative recipes in YAML that combine existing ones, Refaster templates for one expression or statement, and Java recipes with a visitor and JavaTemplate - with tests in RewriteTest, a recipe module on the last public releases, and a run on the project from its coordinates. Knows the mistakes that surprise, each tested with rewrite 8.89 and RewriteTest on Java 25 - a JavaIsoVisitor that returns another type, a recipe that changes code again in the next cycle, types missing in the test sources, a parser module that does not fit the JDK of the tests, and the javax.annotation dependency that Refaster recipes need. Use when asked to write, test or fix an OpenRewrite recipe, or to automate a change across many files or projects. To run existing recipes, use openrewrite-run.
+description: Write and test your own OpenRewrite recipes - declarative recipes in YAML, Refaster templates, and Java recipes with a visitor and JavaTemplate - with RewriteTest, a recipe module on the last public releases, and a run on the project from its coordinates. Use when asked to write, test or fix an OpenRewrite recipe, or to automate a change across many files or projects. To run existing recipes, use openrewrite-run.
 ---
 
 # Write OpenRewrite recipes

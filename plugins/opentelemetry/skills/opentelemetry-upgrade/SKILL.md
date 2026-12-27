@@ -1,6 +1,6 @@
 ---
 name: opentelemetry-upgrade
-description: Upgrade OpenTelemetry in JVM applications - the Java agent from 1.x to 2.x and the Collector configuration to current releases - with what changes without an error, each tested against a real Collector on Java 21 and 25 with Spring Boot 3.5 and 4.2 - agent 1.x that does not start its instrumentation on Java 25, the default protocol that moves from grpc on 4317 to http/protobuf on 4318, controller spans that disappear, the HTTP and JVM attributes and metrics renamed to the stable semantic conventions, so that dashboards and alerts find nothing, logs that the agent starts to export, and the batch processor and otlphttp exporter that the Collector reports as deprecated. Use when upgrading the agent, the Java version of an application with the agent, or the Collector, or when dashboards go empty after such an upgrade. For new instrumentation, use opentelemetry-code.
+description: Upgrade OpenTelemetry in JVM applications - the Java agent from 1.x to 2.x and the Collector configuration - with the changes that give no error, such as the default protocol and port, the stable semantic conventions and logs that the agent starts to export. Use when upgrading the agent, the Java version of an application with the agent, or the Collector, or when dashboards go empty after such an upgrade. For new instrumentation, use opentelemetry-code.
 ---
 
 # Upgrade OpenTelemetry

@@ -1,6 +1,6 @@
 ---
 name: detekt-code
-description: Set up, configure, run or review detekt 2.x in Kotlin projects with Gradle, Maven or the command line, and write or review custom detekt rules with the Kotlin Analysis API. Covers rules that are skipped silently without type information, the coroutine rules (all but GlobalCoroutineUsage need types, and the useful ones are off by default), light and full analysis, detekt.yml, rules for forbidden imports and calls, several instances of one rule, baselines, suppressions, severities and reports. Use when adding detekt, changing its configuration, fixing or suppressing findings, writing a custom rule, or when detekt reports nothing although it should. To move from detekt 1.x to 2.x, use detekt-upgrade.
+description: Set up, configure, run or review detekt 2.x in Kotlin projects with Gradle, Maven or the command line, and write custom rules with the Kotlin Analysis API - type information, the coroutine rules, detekt.yml, baselines, suppressions and reports. Use when adding detekt, changing its configuration, fixing or suppressing findings, writing a custom rule, or when detekt reports nothing although it should. To move from detekt 1.x to 2.x, use detekt-upgrade.
 ---
 
 # detekt 2 code

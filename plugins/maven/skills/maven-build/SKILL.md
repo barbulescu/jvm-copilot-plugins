@@ -1,6 +1,6 @@
 ---
 name: maven-build
-description: Write, review and fix Maven builds (pom.xml, .mvn, the Maven Wrapper) with the practices the project's Maven version supports, from 3.6.3 to 4.0. Pins every plugin version, sets the Java version with release, manages versions in one place, and knows the pitfalls that pass silently, each tested with real Maven builds - tests that never run, failsafe without verify, profiles that switch off, nearest-wins versions, BOM order, ${revision} without flatten. Sets up the Maven Wrapper with a checksum, or replaces an old wrapper that has a JAR. Use when writing or reviewing a pom.xml, setting up Maven for CI, adding or fixing mvnw, or when a Maven build passes or fails unexpectedly. To change the Maven version itself, use maven-upgrade.
+description: Write, review and fix Maven builds (pom.xml, .mvn, the Maven Wrapper) for Maven 3.6.3 to 4.0 - pinned plugin versions, the Java version with release, versions managed in one place, and the wrapper with a checksum. Use when writing or reviewing a pom.xml, setting up Maven for CI, adding or fixing mvnw, or when a build passes or fails unexpectedly, such as tests that never run. To change the Maven version, use maven-upgrade.
 ---
 
 # Maven build

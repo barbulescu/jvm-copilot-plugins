@@ -1,6 +1,6 @@
 ---
 name: spring-cache-code
-description: Write and review caching with Spring's cache abstraction and Caffeine in Spring Boot 3.5 and 4.x, in Java and Kotlin - @Cacheable, @CachePut and @CacheEvict with explicit keys, a size and a time to live for each cache, sync against stampedes, nulls, Optional, Mono and suspend functions, evictions after the commit, metrics, and tests that count the calls. Knows the traps, each tested on Spring Boot 3.5 and 4.2 - no @EnableCaching, calls from the same class, final methods and Kotlin classes without kotlin-spring, which cache nothing; a default key that lets two methods return each other's values; @CacheEvict with more parameters, which evicts nothing; key = "#id" without -parameters; weakKeys and refreshAfterWrite in the spec; Mono without the async mode; an eviction inside a transaction that leaves the old value; one cache per instance; caches without metrics or shared between tests. Use when adding, changing or reviewing a cache. For upgrades and legacy caches, use spring-cache-upgrade.
+description: Write and review caching with Spring's cache abstraction and Caffeine in Spring Boot 3.5 and 4.x, in Java and Kotlin - @Cacheable, @CachePut and @CacheEvict with explicit keys, a size and a time to live per cache, async and suspend methods, evictions after the commit, metrics and tests. Use when adding, changing or reviewing a cache, or when a cache serves stale or wrong values or caches nothing. For upgrades and legacy caches, use spring-cache-upgrade.
 ---
 
 # Cache method results with Spring and Caffeine

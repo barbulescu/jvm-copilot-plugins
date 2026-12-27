@@ -1,6 +1,6 @@
 ---
 name: resilience-upgrade
-description: Upgrade retries and circuit breakers of Spring Boot applications in Java and Kotlin - from Spring Retry, which is archived, to the @Retryable, @ConcurrencyLimit and RetryTemplate of Spring Framework 7, and from Spring Boot 3.5 to 4.x with Resilience4j, where spring-boot-starter-aop became spring-boot-starter-aspectj and resilience4j-spring-boot3 became resilience4j-spring-boot4. Maps each attribute, including maxAttempts that counts calls to maxRetries that counts retries, and knows what has no counterpart, such as @Recover. Each step was tested on Spring Boot 3.5 and 4.2. Use when Spring Retry or Resilience4j must move to Spring Boot 4, or when Spring Retry should go. For writing new retries and circuit breakers, use resilience-code.
+description: Upgrade retries and circuit breakers of Spring Boot applications in Java and Kotlin - from Spring Retry to the @Retryable, @ConcurrencyLimit and RetryTemplate of Spring Framework 7, and Resilience4j from Spring Boot 3.5 to 4.x - mapping each attribute and naming what has no counterpart. Use when Spring Retry or Resilience4j must move to Spring Boot 4, or when Spring Retry should go. For new retries and circuit breakers, use resilience-code.
 ---
 
 # Upgrade retries and circuit breakers

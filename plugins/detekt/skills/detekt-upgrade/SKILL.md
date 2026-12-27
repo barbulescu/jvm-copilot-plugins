@@ -1,6 +1,6 @@
 ---
 name: detekt-upgrade
-description: Upgrade detekt from 1.23 to 2.x in Gradle, Maven and command line builds, or from one 2.0 alpha to the next, without losing rules that silently stop running. Covers the new plugin id and artifacts, renamed and moved rules and keys in detekt.yml, thresholds that change by one, rules that now need type information, baselines that must be created again, reports, suppressions, the ktlint rule set, and custom rules that move to the Kotlin Analysis API. Use when asked to upgrade or migrate detekt, when detekt 1.23 does not run with a new Kotlin version, or when detekt reports nothing or everything after a change of the version. To configure detekt 2 or write rules without changing the version, use detekt-code.
+description: Upgrade detekt from 1.23 to 2.x, or from one 2.0 alpha to the next, in Gradle, Maven and command line builds without losing rules that silently stop running - the plugin id, renamed rules and keys, type information, baselines, ktlint and custom rules. Use when asked to upgrade detekt, when 1.23 does not run with a new Kotlin version, or when detekt reports nothing or everything after a change of the version. To configure detekt 2 or write rules, use detekt-code.
 ---
 
 # detekt upgrade

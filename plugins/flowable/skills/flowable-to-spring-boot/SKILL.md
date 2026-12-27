@@ -1,6 +1,6 @@
 ---
 name: flowable-to-spring-boot
-description: Migrate Flowable BPMN processes to plain Spring Boot process by process, without changing what the application does - the state of each instance in a table of your own, service tasks to methods in one transaction, gateways to if and switch, user tasks to a status and an endpoint, timers to a due date and a @Scheduled method, async tasks to a job table, retries to @Retryable, and history to an audit table. Writes a test for each path through the process against the engine first, and runs the same scenarios against the replacement. Finds the instances that still run with SQL on the engine's tables, moves them into the new table or lets them finish, and removes the engine and its 45 or 62 tables. Tested on Flowable 7.2 with Spring Boot 3.5 and Flowable 8.0 with Spring Boot 4.2. Use when asked to remove Flowable, replace a BPMN process with code, or plan such a migration. To write or review Flowable processes, use flowable-code.
+description: Migrate Flowable BPMN processes to plain Spring Boot process by process without changing what the application does - the state in a table of your own, service tasks as methods, gateways as code, user tasks as a status and an endpoint, timers and async tasks as scheduled jobs - with a test per path first and the running instances moved or finished. Use when asked to remove Flowable, replace a BPMN process with code, or plan such a migration. To write or review processes, use flowable-code.
 ---
 
 # Replace Flowable processes with plain Spring Boot

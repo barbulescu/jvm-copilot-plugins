@@ -1,6 +1,6 @@
 ---
 name: spring-webflux-code
-description: Write and review reactive APIs with Spring WebFlux in Spring Boot 3.5 and 4.x, Java and Kotlin - Mono, Flux, coroutines, blocking code moved off the event loop, streaming with NDJSON and server-sent events, validation with the field errors in problem details, and WebTestClient tests. Knows the traps that fail without an error, each tested over HTTP on Spring Boot 3.5 and 4.2 - a blocking call that stalls its event loop thread, block() that answers 500, a Mono that is never returned and never runs, subscribe() that answers before the work is done and loses its error, Mono.just(load()) that calls load() on every request, an empty Mono that answers 200, bodies over 256 KB, a Flux sent as one JSON array at the end, ThreadLocal and MDC values lost after a thread switch, both web starters that start Spring MVC, and coroutines without kotlinx-coroutines-reactor. Use when writing or reviewing WebFlux code. For WebClient, use spring-http-clients-code; to upgrade or move to Spring MVC, spring-webflux-migrate.
+description: Write and review reactive APIs with Spring WebFlux in Spring Boot 3.5 and 4.x, Java and Kotlin - Mono, Flux, coroutines, blocking code moved off the event loop, NDJSON and server-sent events, validation, and WebTestClient tests. Use when writing or reviewing WebFlux code, or when a reactive endpoint stalls, never runs or loses its error. For WebClient, use spring-http-clients-code; to upgrade or move to Spring MVC, spring-webflux-migrate.
 ---
 
 # Write reactive APIs with Spring WebFlux

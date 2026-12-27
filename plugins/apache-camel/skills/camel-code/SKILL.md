@@ -1,6 +1,6 @@
 ---
 name: camel-code
-description: Write, review and upgrade Apache Camel routes on Spring Boot for the project's Camel and Spring Boot versions - Java DSL routes, error handling and redelivery, the aggregator, the idempotent consumer, seda, file, HTTP, JMS and Kafka endpoints, and tests that call the routes through their endpoints. Knows the defaults that lose or duplicate messages silently, each tested on Camel 4.18 with Spring Boot 3.5 and Camel 4.24 with Spring Boot 4.2 - no redelivery by default, redelivery that repeats only the failing step, aggregates and idempotent keys kept in memory, a seda queue of 1000, files read while being written and retried forever, message headers sent as HTTP headers, JMS messages lost on an error, Kafka records skipped or retried forever, and an application that exits without a web server. Use when writing, reviewing or upgrading Camel routes. To replace Camel with plain Spring Boot, use camel-to-spring-boot.
+description: Write, review and upgrade Apache Camel routes on Spring Boot (Camel 4.18 with Spring Boot 3.5, Camel 4.24 with 4.2) - Java DSL routes, error handling and redelivery, the aggregator, the idempotent consumer, seda, file, HTTP, JMS and Kafka endpoints, and route tests. Use when writing, reviewing or upgrading Camel routes, or when messages are lost or duplicated. To replace Camel with plain Spring Boot, use camel-to-spring-boot.
 ---
 
 # Apache Camel routes on Spring Boot

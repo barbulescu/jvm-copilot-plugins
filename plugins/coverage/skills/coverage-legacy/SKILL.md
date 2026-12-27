@@ -1,6 +1,6 @@
 ---
 name: coverage-legacy
-description: Use code coverage to add tests to legacy Java and Kotlin applications with few tests - measure what all existing tests cover, rank the classes that change often and that no test runs, pin them before a change, set a threshold at today's value that stops coverage from falling, raise it as tests come, and hold new packages to a higher bar. Works with the JaCoCo CSV report and git, with commands that were tested on a sample repository. Use when a legacy application needs tests and it is unclear where to start, when a team wants a coverage gate without failing every build on day one, or when coverage numbers are used to steer refactoring. To set up JaCoCo or Kover, use coverage-measure.
+description: Use code coverage to add tests to legacy Java and Kotlin applications - rank the classes that change often and that no test runs, pin them before a change, and set a coverage gate at today's value that only rises. Use when a legacy application needs tests and it is unclear where to start, or when a team wants a coverage gate without failing every build. To set up JaCoCo or Kover, use coverage-measure.
 ---
 
 # Add tests to legacy code with coverage

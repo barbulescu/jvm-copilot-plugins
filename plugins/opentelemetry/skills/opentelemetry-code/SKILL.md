@@ -1,6 +1,6 @@
 ---
 name: opentelemetry-code
-description: Add and review OpenTelemetry in JVM applications - choose the Java agent, the OpenTelemetry Spring Boot starter, the SDK for jobs, or Spring Boot's own tracing; set the OTLP endpoint, protocol, service name, resource and sampling; add spans with @WithSpan or the Tracer API; keep spans together across threads and coroutines; correlate logs; run a Collector between application and backend. Knows the traps that send nothing without an error, tested against a real Collector on Java 25 with Spring Boot 3.5 and 4.2 - the agent on port 4317, the SDK on port 4318, a Collector that listens on localhost only, a hand-built SDK that loses the last spans at exit, unknown_service:java, @WithSpan without AspectJ in the starter, executors that start new traces, the agent together with Spring Boot's tracing that doubles the server spans, and the agent that exports every log line. Use when adding OpenTelemetry or when telemetry does not arrive. Micrometer is in observability-code, agent upgrades in opentelemetry-upgrade.
+description: Add and review OpenTelemetry in JVM applications - choose the Java agent, the OpenTelemetry Spring Boot starter, the SDK or Spring Boot's own tracing; set the endpoint, protocol, service name and sampling; add spans; keep them together across threads and coroutines; correlate logs; run a Collector. Use when adding OpenTelemetry or when telemetry does not arrive. Micrometer is in observability-code, agent upgrades in opentelemetry-upgrade.
 ---
 
 # Add OpenTelemetry to JVM applications

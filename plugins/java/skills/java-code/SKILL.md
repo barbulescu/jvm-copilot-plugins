@@ -1,6 +1,6 @@
 ---
 name: java-code
-description: Write, review or refactor Java code using only what the project's Java version (8 to 28) supports, with strong design rules (single responsibility, high cohesion, low coupling). Detects the version per module, then picks language features and APIs from a compiler-verified table. Use when writing or reviewing Java, modernizing Java code without changing the Java version, or asking whether a Java feature or API is available. To raise the Java version itself, use java-upgrade.
+description: Write, review or refactor Java code using only what the project's Java version (8 to 28) supports, with strong design rules (single responsibility, high cohesion, low coupling). Use when writing or reviewing Java, modernizing Java code without changing the Java version, or asking whether a Java feature or API is available. To raise the Java version itself, use java-upgrade.
 ---
 
 # Java code

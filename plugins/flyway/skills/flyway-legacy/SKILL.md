@@ -1,6 +1,6 @@
 ---
 name: flyway-legacy
-description: Bring an existing database under Flyway and upgrade old Flyway setups, for Java and Kotlin applications on PostgreSQL - capture the schema with pg_dump as a baseline migration, mark existing databases with baselineOnMigrate so that only new migrations run there, prove that a database built from the migrations equals production, replace Hibernate ddl-auto=update, and upgrade from Flyway 8 to 13 and Spring Boot 2.7 to 4.x step by step. Knows the traps, each tested on PostgreSQL 17 - pg_dump 17.6 and newer writes \restrict lines that Flyway cannot run, a baseline at version 1 that skips a migration named V1 on existing databases, clean that Flyway 9 switched off, the database module of Flyway 10, and the Flyway starter of Spring Boot 4. Use when a database was created by hand, by scripts or by Hibernate and should get Flyway, or when Flyway or Spring Boot must be upgraded. For writing new migrations, use flyway-code.
+description: Bring an existing PostgreSQL database under Flyway and upgrade old Flyway setups - a baseline from pg_dump, baselineOnMigrate for existing databases, proof that the migrations build what production has, replacing Hibernate ddl-auto=update, and Flyway 8 to 13 with Spring Boot 2.7 to 4.x. Use when a database was created by hand, by scripts or by Hibernate and should get Flyway, or when Flyway or Spring Boot must be upgraded. For new migrations, use flyway-code.
 ---
 
 # Bring a database under Flyway

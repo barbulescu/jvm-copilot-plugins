@@ -1,6 +1,6 @@
 ---
 name: crypto-code
-description: Write and review cryptography in Java and Kotlin with the JCA/JCE of JDK 8 to 25 and Spring Security Crypto - AES-GCM with a fresh IV, a key id and associated data, keys from a PKCS12 keystore or derived with HKDF, password hashes with Argon2id, bcrypt or PBKDF2, tokens from SecureRandom, HMACs and digests compared in constant time, Ed25519 and ECDSA signatures, RSA-OAEP and KEM. Knows which JDK has which algorithm, and the misuses that run without an error, tested on JDK 8 to 25 - Cipher.getInstance("AES") that is ECB, CBC that lets a flipped bit through, a fixed or reused IV, OAEP whose MGF1 is SHA-1, default key sizes that changed in JDK 19, SHA1PRNG with a seed, java.util.Random tokens, BigInteger hex that drops a zero, getBytes() without a charset, Kotlin == on a ByteArray, Spring encryptors without integrity. Use when code encrypts, hashes, signs, stores a password or a key, or makes a token, or when reviewing such code. For misuses in existing code and the data they already wrote, use crypto-legacy.
+description: Write and review cryptography in Java and Kotlin with the JCA of JDK 8 to 25 and Spring Security Crypto - AES-GCM, keystores and HKDF, password hashes, tokens, MACs, signatures, RSA-OAEP and KEM - and the misuses that run without an error. Use when code encrypts, hashes, signs, stores a password or a key, or makes a token, or when reviewing such code. For misuses in existing code and the data they already wrote, use crypto-legacy.
 ---
 
 # Write cryptography with the JCA

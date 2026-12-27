@@ -1,6 +1,6 @@
 ---
 name: spring-ai-upgrade
-description: Upgrade Spring AI from 1.1 on Spring Boot 3.5 to 2.0 on Spring Boot 4.1 and 2.1 on Spring Boot 4.2, in Kotlin and Java, with the changes that give no error first, each tested on Spring AI 1.1.8 with Kotlin 1.9.25 and Java 21 against 2.1.1 with Kotlin 2.4.21 and Java 25 - nullable and defaulted properties of data classes and nullable tool parameters that are no longer required, so the model leaves them out, the Jackson 2 Kotlin module that Spring AI no longer reads, ChatModel.call that no longer runs tools, spring.ai.openai.chat.options.* properties that are ignored, a base URL that no longer gets /v1, and Kotlin 2.4 annotations that change the schema - then the compile errors of JSpecify nullability, removed function beans and toolNames, options builders, chat memory and MCP annotations. Use when upgrading Spring AI or the Spring Boot of an application that uses Spring AI. For new code, use spring-ai-code.
+description: Upgrade Spring AI from 1.1 on Spring Boot 3.5 to 2.0 on Spring Boot 4.1 and 2.1 on 4.2, in Kotlin and Java - first the changes that give no error, such as tool parameters and properties that are no longer required or no longer read, then the compile errors. Use when upgrading Spring AI or the Spring Boot of an application that uses Spring AI. For new code, use spring-ai-code.
 ---
 
 # Upgrade Spring AI

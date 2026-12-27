@@ -1,6 +1,6 @@
 ---
 name: ksp-test
-description: Test Kotlin Symbol Processing (KSP2) processors on the JVM - compile tests with kctfork that compile and run the generated code and assert the errors with file and line, a ServiceLoader test of the META-INF/services file, tests that call KSP2's entry point and compare the generated source, and Gradle TestKit tests that build twice to catch incremental bugs. Knows the traps, each probed on KSP 2.3.16, kctfork 0.16.0 and Kotlin 2.5 - kctfork without inheritClassPath, compile tests that pass with a missing services file, kctfork that never runs incrementally and so passes a registry that loses entries in Gradle, symbols kept across rounds that fail only without the incremental mode, and an entry point without libraries or jdkHome that generates nothing without a message. Use when writing or reviewing tests for a symbol processor, or when a processor works in tests and fails in a build. For writing the processor, use ksp-processor.
+description: Test Kotlin Symbol Processing (KSP2) processors on the JVM - compile tests with kctfork that run the generated code and assert errors with file and line, ServiceLoader tests, tests through KSP2's entry point, and Gradle TestKit builds that catch incremental bugs. Use when writing or reviewing tests for a symbol processor, or when a processor works in tests and fails in a build. To write the processor, use ksp-processor.
 ---
 
 # Test a KSP processor

@@ -1,6 +1,6 @@
 ---
 name: spring-test-legacy
-description: Add Spring Boot tests step by step to a legacy application whose context does not start in a test because a database, a downstream service or middleware is not there, for Spring Boot 2.7 to 4.2 in Java and Kotlin. Reads the root cause and fixes one blocker at a time - the database with a Testcontainers container or a CI service, a remote call in @PostConstruct with @MockitoBean or @MockBean, Kafka and JMS listeners with their auto-startup properties, jobs and startup runners with a property - starting with the test slices, ending with one composed annotation. Knows the traps, each tested on Spring Boot 2.7, 3.5 and 4.2 - @EnableJpaRepositories or @ComponentScan on the main class that break @WebMvcTest, a Kafka host that does not resolve, ApplicationReadyEvent that still runs in tests, H2 that rejects Postgres migrations, lazy initialization that hides the failure. Use when an application has no Spring Boot tests or @SpringBootTest fails to start; otherwise use spring-test-code.
+description: Add Spring Boot tests step by step to a legacy application whose context does not start in a test because a database, a downstream service or middleware is not there, for Spring Boot 2.7 to 4.2 in Java and Kotlin - one blocker at a time, from the test slices to one composed annotation. Use when an application has no Spring Boot tests or @SpringBootTest fails to start; otherwise use spring-test-code.
 ---
 
 # Spring Boot tests for a legacy application

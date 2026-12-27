@@ -1,7 +1,7 @@
 {
   "name": "ksp",
   "description": "Kotlin Symbol Processing (KSP2) on the JVM: write and review symbol processors with KotlinPoet, rounds and deferred symbols, aggregating and isolating outputs for incremental builds, errors at the right line, the Gradle setup and a Maven setup without a Maven plugin; test processors with kctfork, the KSP2 entry point and Gradle TestKit; and upgrade from kapt and KSP1 to KSP 2.3, with the traps of each step probed on KSP 2.3.16 and Kotlin 2.5",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
   "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
   "license": "Apache-2.0",

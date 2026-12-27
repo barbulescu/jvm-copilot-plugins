@@ -1,6 +1,6 @@
 ---
 name: archunit-upgrade
-description: Upgrade ArchUnit in Maven and Gradle projects from 0.x to 1.x and up to 1.5, and move its tests from JUnit 4 to JUnit 5 or 6, without losing rules or silently accepting new violations. Covers rules that check nothing after the upgrade, frozen rules and their violation store, layeredArchitecture, the Java version ArchUnit can read, and OpenRewrite. Use when asked to upgrade or raise ArchUnit, when ArchUnit does not support a new Java version, when rules fail or suddenly pass after a change of the version, or when moving to archunit-junit5 or archunit-junit6. To write rules without changing the version, use archunit-code.
+description: Upgrade ArchUnit from 0.x to 1.5 in Maven and Gradle projects, and its tests from JUnit 4 to 5 or 6, without losing rules or silently accepting new violations. Use when asked to upgrade ArchUnit, when it cannot read a new Java version, or when rules fail or suddenly pass after a change of the version. To write rules without changing the version, use archunit-code.
 ---
 
 # ArchUnit upgrade

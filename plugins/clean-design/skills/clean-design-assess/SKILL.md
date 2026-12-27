@@ -1,6 +1,6 @@
 ---
 name: clean-design-assess
-description: Assess the design of a legacy Java or Kotlin application and decide what to improve first, with numbers instead of opinions - git hotspots that show where change hurts, package dependencies and cycles from jdeps without touching the build, ArchUnit's architecture metrics (coupling, instability, distance from the main sequence, Lakos cumulative dependency) and the classes with the most dependencies, and the signs of bean cycles in Spring applications. Each command and test is checked on a sample with known cycles, and each Spring trap on Spring Boot 3.5 and 4.2 - spring.main.allow-circular-references that does not help constructor injection, @Lazy that hides a cycle. Produces a ranked list of problems with evidence and the first moves. Use when asked to review the design or architecture of an existing application, find technical debt, find out why changes are slow or risky, or plan a modernization. To carry out the moves, use clean-design-refactor.
+description: Assess the design of a legacy Java or Kotlin application with numbers instead of opinions - git hotspots, package cycles from jdeps, ArchUnit's architecture metrics, the classes with the most dependencies, Spring bean cycles - and rank what to improve first. Use when asked to review the design or architecture of an existing application, find technical debt, explain why changes are slow or risky, or plan a modernization. To carry out the moves, use clean-design-refactor.
 ---
 
 # Assess a legacy design

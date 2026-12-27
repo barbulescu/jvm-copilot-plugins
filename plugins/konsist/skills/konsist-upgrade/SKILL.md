@@ -1,6 +1,6 @@
 ---
 name: konsist-upgrade
-description: Upgrade Konsist in Gradle and Maven projects from 0.13 up to 0.18 or to 1.0, without losing rules that silently check nothing afterwards. Covers the Java and Kotlin versions each Konsist version needs, renamed and removed functions, changed results of scopes and type checks, the stricter assertArchitecture of 1.0, and errors such as "Extensions storage is not registered". Use when asked to upgrade or raise Konsist, when Konsist fails after a Kotlin or Java upgrade, or when Konsist tests fail or suddenly pass after a change of the version. To write tests without changing the version, use konsist-code.
+description: Upgrade Konsist from 0.13 to 0.18 or 1.0 in Gradle and Maven projects without losing rules that silently check nothing afterwards - the Java and Kotlin versions it needs, renamed functions, changed results of scopes, the stricter assertArchitecture of 1.0. Use when asked to upgrade Konsist, when it fails after a Kotlin or Java upgrade, or when its tests fail or suddenly pass after a change of the version. To write tests, use konsist-code.
 ---
 
 # Konsist upgrade

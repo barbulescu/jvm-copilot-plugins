@@ -1,6 +1,6 @@
 ---
 name: coverage-measure
-description: Set up and review code coverage for Java and Kotlin with JaCoCo and Kover, in Maven and Gradle - measure unit and integration tests, collect the coverage of tests in other modules, set a threshold that really fails the build, exclude generated code, and write the XML report that Sonar and CI read. Knows the traps, each tested with JaCoCo 0.8.16, Kover 0.9.11, Maven 3.9 and Gradle 9.9 on Java 25 - a surefire argLine that drops the agent while the check passes, the Gradle plugin that neither reports nor checks unless wired, an old JaCoCo that cannot read new class files, excludes with dots and rule includes with slashes that match nothing, the module report that misses tests of other modules, Kover's Maven plugin that ignores integration tests, and Lombok 1.18.34 that raises coverage. Use when adding or fixing coverage, a coverage rule, a coverage report for Sonar, or when the numbers look wrong. To use coverage to add tests to legacy code, use coverage-legacy.
+description: Set up and review code coverage for Java and Kotlin with JaCoCo and Kover, in Maven and Gradle - unit and integration tests, tests in other modules, a threshold that really fails the build, excluded generated code, and the XML report for Sonar. Use when adding or fixing coverage, a coverage rule or a report for Sonar, or when the numbers look wrong. To use coverage to add tests to legacy code, use coverage-legacy.
 ---
 
 # Measure code coverage

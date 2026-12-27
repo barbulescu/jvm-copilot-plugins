@@ -1,6 +1,6 @@
 ---
 name: junit-upgrade
-description: Migrate tests from JUnit 4 (or 3) to JUnit 5 and from JUnit 5 to JUnit 6 in Maven and Gradle projects, with OpenRewrite for the routine work and a test count after each step. Covers runners, rules, parameterized classes, categories, the Vintage engine, Surefire and Gradle settings, and tests that silently stop running or checking. Use when asked to migrate, upgrade or raise JUnit, to remove JUnit 4 or the Vintage engine, or when tests disappear or "0 tests" run after a change. To write tests or use newer features without changing the version, use junit-code.
+description: Migrate tests from JUnit 4 (or 3) to JUnit 5 and from JUnit 5 to JUnit 6 in Maven and Gradle projects, with OpenRewrite for the routine work and a test count after each step. Use when asked to migrate or upgrade JUnit, to remove JUnit 4 or the Vintage engine, or when tests disappear or "0 tests" run after a change. To write tests without changing the version, use junit-code.
 ---
 
 # JUnit upgrade

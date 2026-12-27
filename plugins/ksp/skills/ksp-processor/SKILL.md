@@ -1,6 +1,6 @@
 ---
 name: ksp-processor
-description: Write and review Kotlin Symbol Processing (KSP2) processors and their builds on the JVM - a provider registered in META-INF/services, qualified annotation names, validate() and deferred symbols across rounds, KotlinPoet with toTypeName and originating files, aggregating and isolating outputs, errors at the line of the symbol, options, and the Gradle setup or a Maven setup that runs KSP2 without a Maven plugin. Knows the traps, each probed on KSP 2.3.16 with Kotlin 2.5 - a short annotation name that finds nothing, an error type from another processor, a file written in every round, symbols kept until finish(), a registry written as isolating that loses its entries, an output without an originating file that disappears, library classes that are not returned, state in an object shared between modules, and a processor built on a newer KSP API than the build runs. Use when writing or reviewing a symbol processor or the KSP setup of a build. For tests, use ksp-test; for kapt and KSP1, use ksp-upgrade.
+description: Write and review Kotlin Symbol Processing (KSP2) processors and their builds on the JVM - registration, deferred symbols across rounds, KotlinPoet with originating files, aggregating and isolating outputs, errors at the line of the symbol, and the Gradle setup or a Maven setup without a Maven plugin. Use when writing or reviewing a symbol processor or the KSP setup of a build. For tests, use ksp-test; for kapt and KSP1, ksp-upgrade.
 ---
 
 # Write a KSP processor

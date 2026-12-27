@@ -1,6 +1,6 @@
 ---
 name: spring-test-code
-description: Write, review and fix Spring tests in Java and Kotlin - the Spring TestContext Framework and Spring Boot's test support - for the Spring Boot version of the project (2.7 to 4.2). Chooses the smallest test that covers the behavior (a unit test, a slice such as @WebMvcTest, or @SpringBootTest), keeps the application contexts few, replaces beans with @MockitoBean only where needed, and tests HTTP with MockMvcTester, RestTestClient or a real server. Knows the pitfalls that pass silently or slow the suite, each tested on real Spring Boot versions - a new context for each set of mocks, a mock declared as @Bean that keeps its calls, @MockitoBean ignored in a @TestConfiguration, error bodies that MockMvc does not render, security filters switched off, a failure threshold that hides the cause. Use when writing or reviewing Spring tests, when the suite is slow, or when a Spring test passes or fails unexpectedly. For JUnit use junit-code, for containers testcontainers-code, to upgrade use spring-test-upgrade.
+description: Write, review and fix Spring tests in Java and Kotlin for Spring Boot 2.7 to 4.2 - the smallest test that covers the behavior, a slice or @SpringBootTest, few application contexts, @MockitoBean only where needed, and HTTP with MockMvcTester, RestTestClient or a real server. Use when writing or reviewing Spring tests, when the suite is slow, or when a Spring test passes or fails unexpectedly. For JUnit use junit-code, for containers testcontainers-code, to upgrade spring-test-upgrade.
 ---
 
 # Spring tests

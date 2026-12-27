@@ -1,6 +1,6 @@
 ---
 name: approval-testing-legacy
-description: Put legacy Java and Kotlin code under a golden master with ApprovalTests before refactoring it - find the output to capture, choose the inputs from the conditions in the code, scrub what changes between runs, approve today's behavior, and measure with PIT that the golden master notices changes. Covers a method with tangled conditions, text output with times and ids, and a Spring Boot endpoint as JSON on Spring Boot 3.5 and 4.2. Knows the trap that makes PIT report every mutant killed - ApprovalTests refuses a second verify of the same file in one JVM, and PIT reruns the test in one JVM - and how to see which boundaries the inputs miss. Use when legacy code without tests must change, when asked for characterization or golden master tests, or before a refactoring of code nobody understands. To write approval tests for new code, use approval-testing-code.
+description: Put legacy Java and Kotlin code under a golden master with ApprovalTests before refactoring it - capture the output, choose the inputs from the conditions in the code, scrub what changes between runs, and measure with PIT that the golden master notices changes. Use when legacy code without tests must change, or when asked for characterization or golden master tests. For approval tests of new code, use approval-testing-code.
 ---
 
 # Put legacy code under a golden master

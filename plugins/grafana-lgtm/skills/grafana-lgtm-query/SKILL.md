@@ -1,6 +1,6 @@
 ---
 name: grafana-lgtm-query
-description: Write and review PromQL, LogQL and TraceQL for JVM applications in Grafana's LGTM stack - Prometheus, Loki and Tempo fed over OTLP by Spring Boot 3.5 and 4.2 with Micrometer or by the OpenTelemetry Java agent - for dashboards, alert rules and tests. Knows which metric names, labels, span attributes and log fields each instrumentation sends, and the traps that return no data or a wrong number without an error, each tested against grafana/otel-lgtm 0.44.0 - Spring Boot's timers in milliseconds, queries written for the other instrumentation, NaN percentiles without histogram buckets, exponential histograms without _count, resource attributes that are no labels, increase() that misses the first error of a series, trace IDs in Loki's stream selector, error logs that the agent sends as SEVERE, and TraceQL with attribute names that Micrometer does not use. Use when writing or fixing a query, a panel or an alert rule that shows no data or a wrong value. To run the stack, use grafana-lgtm-setup.
+description: Write and review PromQL, LogQL and TraceQL for JVM applications in Grafana's LGTM stack, fed over OTLP by Spring Boot with Micrometer or by the OpenTelemetry Java agent - the metric names, labels, span attributes and log fields that each one sends. Use when writing or fixing a query, a panel or an alert rule, above all one that shows no data or a wrong value. To run the stack, use grafana-lgtm-setup.
 ---
 
 # Query Grafana LGTM for JVM applications

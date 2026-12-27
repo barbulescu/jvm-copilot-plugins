@@ -1,6 +1,6 @@
 ---
 name: flowable-code
-description: Write, review and upgrade Flowable BPMN processes on Spring Boot for the project's Flowable and Spring Boot versions - service tasks that call Spring beans, async tasks, timers, user tasks, gateways, process variables, deployment and versions, history, and tests with the engine's services. Knows the behavior that surprises, each tested on Flowable 7.2 with Spring Boot 3.5 and Flowable 8.0 with Spring Boot 4.2 - a failing service task that undoes the start, the engine joining the caller's transaction, async jobs tried three times ten seconds apart and then parked as dead letter jobs, async branches that run one after another, maps and objects stored with Java serialization, a changed BPMN file that leaves running instances on the old version, history that grows without end, and the 45 or 62 tables that the engine creates itself. Use when writing, reviewing or upgrading Flowable processes. To replace Flowable with plain Spring Boot, use flowable-to-spring-boot.
+description: Write, review and upgrade Flowable BPMN processes on Spring Boot (Flowable 7.2 with Spring Boot 3.5, Flowable 8.0 with 4.2) - service tasks, async jobs, timers, user tasks, gateways, process variables, deployment versions, history, and tests with the engine. Use when writing, reviewing or upgrading Flowable processes, or when a job retries, parks or runs in an unexpected order. To replace Flowable with plain Spring Boot, use flowable-to-spring-boot.
 ---
 
 # Flowable processes on Spring Boot

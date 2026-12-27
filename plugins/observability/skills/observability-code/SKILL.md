@@ -1,6 +1,6 @@
 ---
 name: observability-code
-description: Write, review and fix metrics, traces and log correlation in Spring Boot applications in Java and Kotlin - Micrometer meters, the Observation API and @Observed, Micrometer Tracing with OpenTelemetry or Brave, export over OTLP, to Prometheus or Zipkin, and tests of observations - with the features of the project's Spring Boot and Micrometer version (Spring Boot 3.5 to 4.2). Knows the pitfalls that lose traces or flood the metrics backend without an error, each tested on Spring Boot 3.5 and 4.2 - @Observed without its property, the default sampling of 10 percent, URIs built by concatenation, HTTP clients built without the Spring Boot builder, executors that drop the trace, services downstream that read only B3, IDs as tags, log patterns without the trace ID, tests that export nothing. Use when adding metrics or tracing, reviewing instrumentation, or when traces are missing or broken. To upgrade use observability-upgrade.
+description: Write, review and fix metrics, traces and log correlation in Spring Boot 3.5 to 4.2 applications in Java and Kotlin - Micrometer meters, the Observation API and @Observed, Micrometer Tracing with OpenTelemetry or Brave, export over OTLP, to Prometheus or Zipkin, and tests of observations. Use when adding metrics or tracing, reviewing instrumentation, or when traces are missing or broken. To upgrade, use observability-upgrade; for the OpenTelemetry agent or SDK, opentelemetry-code.
 ---
 
 # Observability in Spring Boot
