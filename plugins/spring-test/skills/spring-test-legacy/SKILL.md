@@ -75,6 +75,9 @@ Read the last `Caused by:` in the output, find it in the table, apply the fix, r
 | None, but `AMQ219007` comes back on Spring Boot 4 after a test slice ran between two full tests | Spring Framework 7 starts the paused test context again, and with it the JMS listeners | `spring.test.context.cache.pause=never` in `src/test/resources/spring.properties` |
 | None, but a job or a runner prints during the tests | `@Scheduled`, `CommandLineRunner` | A property that switches them off, see step 5 |
 
+When a fix does not hold, such as a slice that still fails or a test that passes for the wrong reason, read
+`references/pitfalls.md`: each trap with what happens, what to do, and the Spring Boot versions it applies to.
+
 For `@RabbitListener`, `spring.rabbitmq.listener.simple.auto-startup=false` switches the listeners off, from Spring Boot
 2.7; the check does not run RabbitMQ. The addresses in the table are the ones of the example in `references/steps.md`. Put the properties in
 `src/test/resources/application-test.properties` and activate the profile `test` in the composed annotation.

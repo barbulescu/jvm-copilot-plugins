@@ -17,7 +17,7 @@ migration with a checksum in `flyway_schema_history`; it fails when a file chang
   deployment. Expand first, contract in a later release: add a column, write both, backfill, read the new one, drop the
   old one.
 - **Test on the database of production,** in a container: H2 or another engine accepts other SQL.
-- **Let Flyway own the schema:** `spring.jpa.hibernate.ddl-auto=validate`, never `update` with Flyway.
+- **Let Flyway own the schema:** no other tool, script or framework creates or changes tables.
 
 ## 1. Find the versions
 
@@ -60,8 +60,8 @@ Versions sort as numbers: `V1_1` (1.1) runs after `V1` and before `V2`. Use whol
 
 1. Run all migrations on an empty database in a container, as the tests do with `@ServiceConnection`; see the
    spring-test or testcontainers skills.
-2. Start the application with `spring.jpa.hibernate.ddl-auto=validate`: Hibernate fails if the schema does not match
-   the entities.
+2. Run the data access tests (repositories, `JdbcClient` queries) against that database: a missing or misnamed
+   column fails there, not in production; see the spring-jdbc skills.
 3. In CI, run `flyway validate` against a copy of production, or let the deployment fail on a checksum change.
 
 ## 5. Review
@@ -78,7 +78,7 @@ Versions sort as numbers: `V1_1` (1.1) runs after `V1` and before `V2`. Use whol
 ## Verify
 
 1. `./mvnw flyway:info` or the tests show every migration as `Success` and none `Pending`.
-2. The application starts with `ddl-auto=validate` on a database migrated from empty.
+2. The data access tests pass on a database migrated from empty.
 3. The migration ran on a copy of production data, if it changes data.
 
 ## Sources

@@ -1,6 +1,6 @@
 ---
 name: spring-boot-code
-description: Write, review or refactor Spring Boot code using only what the project's Spring Boot version (2.0 to 4.2) supports, with strong design rules (single responsibility, high cohesion, low coupling). Covers controllers, services, transactions, configuration, security, HTTP clients and tests, and the traps that fail silently. Use when writing or reviewing Spring code in Java or Kotlin, or when asking whether a Spring feature is available. To raise the Spring Boot version itself, use spring-boot-upgrade.
+description: Write, review or refactor Spring Boot code using only what the project's Spring Boot version (2.0 to 4.2) supports, with strong design rules (single responsibility, high cohesion, low coupling). Covers services, transactions, configuration and the traps that fail silently, and the basics of controllers, security, HTTP clients and tests, for which it names the deeper skills. Use when writing or reviewing Spring code in Java or Kotlin, or when asking whether a Spring feature is available. To raise the Spring Boot version itself, use spring-boot-upgrade.
 ---
 
 # Spring Boot code
@@ -13,6 +13,23 @@ Three rules decide everything here:
    responsibilities grow.
 3. **Spring often fails silently.** A missing `@Valid`, a call inside the same class, an annotation on the wrong method:
    the code compiles, starts, and does not do what it says. Check for this every time.
+
+This skill covers what every Spring Boot application has. For these topics a skill goes deeper; when it is installed, use
+it for that part of the task:
+
+| Topic | Skill |
+|---|---|
+| Controllers, validation, error responses | spring-web-code; WebFlux: spring-webflux-code |
+| Security configuration, OAuth2 | spring-security-code |
+| `RestClient`, `WebClient`, HTTP interfaces | spring-http-clients-code |
+| `JdbcClient`, Spring Data JDBC | spring-jdbc-code; migrations: flyway-code |
+| Spring tests | spring-test-code; a context that does not start in a test: spring-test-legacy |
+| `@Cacheable` | spring-cache-code |
+| Retries, circuit breakers | resilience-code |
+| Kafka | kafka-code |
+| Metrics, tracing | observability-code, opentelemetry-code |
+| TLS, keystores | ssl-code |
+| Records, immutable configuration | immutability-code |
 
 ## 1. Find the versions
 

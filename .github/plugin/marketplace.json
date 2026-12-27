@@ -20,7 +20,7 @@
       "name": "kotlin",
       "source": "./plugins/kotlin",
       "description": "Write and review Kotlin with the features its version supports, and upgrade Kotlin step by step from 1.4 to 2.5",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "license": "Apache-2.0",
       "keywords": ["kotlin", "k2", "coroutines", "upgrade", "migration", "clean-code"]
     },
@@ -36,7 +36,7 @@
       "name": "spring-boot",
       "source": "./plugins/spring-boot",
       "description": "Write and review Spring Boot code with the features its version supports, and upgrade Spring Boot step by step from 2.0 to 4.2",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "license": "Apache-2.0",
       "keywords": ["spring-boot", "spring", "spring-security", "upgrade", "migration", "clean-code"]
     },
@@ -60,7 +60,7 @@
       "name": "ssl",
       "source": "./plugins/ssl",
       "description": "TLS in Spring Boot with SSL bundles in Java and Kotlin: keystores and truststores in PKCS12 and PEM, HTTPS servers and mutual TLS, RestClient, WebClient and HTTP interfaces, Kafka, Redis and the other connections with spring.ssl.bundle, certificates that rotate without a restart and expire visibly; finds the settings that let clients in without a certificate or keep an old one without an error, and moves trust-all code, javax.net.ssl properties and server.ssl key stores to bundles and from Spring Boot 3.5 to 4.x",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["ssl", "tls", "mtls", "ssl-bundles", "keystore", "truststore", "pkcs12", "pem", "certificates", "spring-boot", "restclient", "webclient", "kafka", "java", "kotlin", "upgrade", "migration"]
     },
@@ -100,7 +100,7 @@
       "name": "spring-test",
       "source": "./plugins/spring-test",
       "description": "Write and review Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, add Spring Boot tests step by step to legacy applications whose context does not start without their database, downstream services or middleware, avoid the pitfalls that pass silently or slow the suite, and upgrade from @MockBean to @MockitoBean and the tests from Spring Boot 3.5 to 4.x",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "license": "Apache-2.0",
       "keywords": ["spring-test", "spring-boot", "mockmvc", "mockito", "testing", "kotlin", "upgrade", "migration", "legacy-code", "testcontainers"]
     },
@@ -108,7 +108,7 @@
       "name": "spring-jdbc",
       "source": "./plugins/spring-jdbc",
       "description": "Write and review data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with JdbcClient and aggregates, avoid the pitfalls that lose data silently or fail only in production, and upgrade from JdbcTemplate to JdbcClient and from Spring Boot 3.5 to 4.x",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "license": "Apache-2.0",
       "keywords": ["spring-jdbc", "spring-data-jdbc", "jdbc", "sql", "postgresql", "spring-boot", "kotlin", "coroutines", "upgrade", "migration"]
     },
@@ -116,7 +116,7 @@
       "name": "spring-http-clients",
       "source": "./plugins/spring-http-clients",
       "description": "Write and review HTTP clients in Spring applications in Java and Kotlin with RestClient, HTTP interfaces and WebClient, avoid the pitfalls that hang threads or send the wrong request silently, and upgrade from RestTemplate and Feign to RestClient and from Spring Boot 3.5 to 4.x",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "Apache-2.0",
       "keywords": ["spring-http-clients", "restclient", "resttemplate", "webclient", "http-interface", "feign", "spring-boot", "kotlin", "coroutines", "upgrade", "migration"]
     },
@@ -244,7 +244,7 @@
       "name": "flyway",
       "source": "./plugins/flyway",
       "description": "Database migrations with Flyway for Java and Kotlin applications in Spring Boot, Maven and Gradle: write migrations that deploy without downtime, test them on the real database, avoid the traps of PostgreSQL such as CREATE INDEX CONCURRENTLY, bring an existing database under Flyway with a baseline, and upgrade from Flyway 8 to 13 and Spring Boot 2.7 to 4.x",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["flyway", "database", "migrations", "schema", "postgresql", "spring-boot", "maven", "gradle", "legacy-code", "java", "kotlin"]
     },
@@ -276,7 +276,7 @@
       "name": "spring-web",
       "source": "./plugins/spring-web",
       "description": "REST APIs with Spring MVC in Java and Kotlin: controllers with records, status codes and Location headers, validation with field errors in RFC 9457 problem details, API versioning of Spring Framework 7, CORS and uploads, the defaults that answer 200, 400 or 500 where nobody expects it, and the upgrade from Spring Boot 2.7 to 3.5 and 4.x with Jackson 3",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "Apache-2.0",
       "keywords": ["spring-web", "spring-mvc", "rest", "api", "problem-details", "validation", "api-versioning", "jackson", "spring-boot", "upgrade", "java", "kotlin", "coroutines"]
     },
@@ -284,7 +284,7 @@
       "name": "spring-webflux",
       "source": "./plugins/spring-webflux",
       "description": "Reactive REST APIs with Spring WebFlux in Java and Kotlin: controllers with Mono, Flux and coroutines, the event loop and what blocks it, streaming with NDJSON and server-sent events, validation and problem details, WebTestClient tests, the traps that skip calls or lose errors without a trace, the upgrade from Spring Boot 3.5 to 4.x, and the way back to Spring MVC with virtual threads",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "keywords": ["spring-webflux", "webflux", "reactor", "reactive", "coroutines", "netty", "streaming", "virtual-threads", "spring-boot", "upgrade", "migration", "java", "kotlin"]
     },
@@ -300,7 +300,7 @@
       "name": "opentelemetry",
       "source": "./plugins/opentelemetry",
       "description": "OpenTelemetry for JVM applications: the Java agent, the OpenTelemetry Spring Boot starter or the SDK, the Collector between application and backend, OTLP ports and protocols, service names, sampling, spans across threads, logs with trace IDs and the stable semantic conventions, each tested against a real Collector on Java 25 with Spring Boot 3.5 and 4.2, and the upgrade from agent 1.x to 2.x",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "license": "Apache-2.0",
       "keywords": ["opentelemetry", "otel", "javaagent", "collector", "otlp", "tracing", "logs", "semantic-conventions", "sampling", "spring-boot", "upgrade", "java", "kotlin", "coroutines"]
     },

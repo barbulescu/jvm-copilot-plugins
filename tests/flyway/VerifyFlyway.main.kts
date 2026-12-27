@@ -478,7 +478,7 @@ fun spring(line: String) {
     val md = read(patternsFile)
     val token = "Boot $line"
     val dependencies = code(md, if (line == "4.2") "<!-- flyway: boot 4 -->" else "<!-- flyway: boot 3 -->", "xml")
-    val properties = code(md, "# flyway: properties", "properties").replace("spring.jpa.hibernate.ddl-auto=validate\n", "")
+    val properties = code(md, "# flyway: properties", "properties")
     val javaMigration = code(md, "// flyway: java migration", "java")
 
     // The example: all migrations, with the session lock

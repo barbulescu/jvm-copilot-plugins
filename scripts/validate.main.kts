@@ -1,17 +1,20 @@
 #!/usr/bin/env kotlin
 // Checks that the marketplace catalog, plugin manifests and skills agree: kotlin scripts/validate.main.kts
 @file:DependsOn("com.fasterxml.jackson.core:jackson-databind:2.23.1")
+@file:DependsOn("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.1")
 
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.dataformat.yaml.YAMLMapper
 import java.io.File
 import kotlin.system.exitProcess
 
 val root: File = __FILE__.canonicalFile.parentFile.parentFile
 val mapper = ObjectMapper()
+// A strict YAML parser, as the clients that load the skills use: a plain value with ": " in it is an error.
+val yaml = YAMLMapper()
 val nameFormat = Regex("[a-z0-9]+(-[a-z0-9]+)*")
 val frontMatter = Regex("\\A---\n(.*?)\n---\n", RegexOption.DOT_MATCHES_ALL)
-val field = Regex("^(\\w+):[ \t]*(.+)$", RegexOption.MULTILINE)
 val errors = mutableListOf<String>()
 
 fun check(ok: Boolean, message: String) {
@@ -58,11 +61,23 @@ for (entry in plugins) {
     for (skill in skills) {
         val skillFile = File(skill, "SKILL.md")
         val text = if (skillFile.isFile) skillFile.readText() else ""
-        val fields = frontMatter.find(text)
-            ?.let { front -> field.findAll(front.groupValues[1]).associate { it.groupValues[1] to it.groupValues[2] } }
-            .orEmpty()
-        check(fields["name"] == skill.name, "$name: SKILL.md name must match its folder '${skill.name}'")
-        check(length(fields["description"].orEmpty()) in 1..1024, "$name/${skill.name}: description must be 1-1024 characters")
+        val front = frontMatter.find(text)?.groupValues?.get(1)
+        val fields = try {
+            front?.let { yaml.readTree(it) }
+        } catch (e: Exception) {
+            errors += "$name/${skill.name}: SKILL.md front matter is not valid YAML: ${e.message?.lineSequence()?.first()}"
+            null
+        }
+        check(front != null, "$name/${skill.name}: SKILL.md has no front matter")
+        if (fields != null) {
+            check(fields.path("name").asText() == skill.name, "$name: SKILL.md name must match its folder '${skill.name}'")
+            val description = fields.path("description")
+            check(description.isTextual && length(description.asText()) in 1..1024, "$name/${skill.name}: description must be 1-1024 characters")
+        }
+        // A reference that SKILL.md does not name is never read.
+        File(skill, "references").listFiles()?.filter { it.isFile }?.sortedBy { it.name }?.forEach { reference ->
+            check("references/${reference.name}" in text, "$name/${skill.name}: SKILL.md never names references/${reference.name}")
+        }
     }
 }
 

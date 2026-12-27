@@ -87,10 +87,38 @@ Read only the guides for your steps:
 | 3.5 → 4.0: modules, Jackson 3, Framework 7, Security 7 | [references/to-4.0.md](references/to-4.0.md) |
 | 4.0 → 4.1 → 4.2 | [references/to-4.2.md](references/to-4.2.md) |
 
+The guides cover what most applications meet. For each part that the project uses, a topic skill lists the changes that
+give no error; use it in the same step when it is installed:
+
+| The project uses | Skill | Covers |
+|---|---|---|
+| Java, Kotlin, Gradle or Maven older than the target needs | java-upgrade, kotlin-upgrade, gradle-upgrade, maven-upgrade | Their own step, before this one |
+| Spring Security, OAuth2, Keycloak adapters | spring-security-upgrade | Security 5 → 6 → 7 |
+| Spring MVC controllers | spring-web-upgrade | 2.7 → 3.5 → 4.x |
+| WebFlux | spring-webflux-migrate | 3.5 → 4.x, or back to Spring MVC |
+| `RestTemplate`, `WebClient`, OpenFeign | spring-http-clients-upgrade | 3.5 → 4.x, `RestClient`, HTTP interfaces |
+| JDBC, Spring Data JDBC | spring-jdbc-upgrade | 3.5 → 4.x, `JdbcClient` |
+| Flyway | flyway-legacy | Flyway 8 → 13 with Spring Boot 2.7 → 4.x |
+| Kafka | kafka-upgrade | 3.5 → 4.x |
+| Micrometer, tracing | observability-upgrade | 3.5 → 4.x |
+| The OpenTelemetry Java agent or Collector | opentelemetry-upgrade | Agent 1.x → 2.x |
+| Spring Retry, Resilience4j | resilience-upgrade | 3.5 → 4.x, Spring Retry → Spring Framework 7 |
+| `@Cacheable`, Caffeine, hand-made caches | spring-cache-upgrade | 3.5 → 4.x |
+| Keystores, truststores, `server.ssl.*` | ssl-upgrade | 3.5 → 4.x, SSL bundles |
+| Spring AI | spring-ai-upgrade | Spring AI 1.1 → 2.x with Spring Boot 4.1 and 4.2 |
+| Apache Camel, Flowable | camel-code, flowable-code | Their versions for Spring Boot 3.5 and 4.2 |
+| `@MockBean`, test slices, `TestRestTemplate` | spring-test-upgrade | 3.5 → 4.x |
+| JUnit 4 or 5 | junit-upgrade | JUnit 6, which Spring Boot 4 brings |
+| Testcontainers | testcontainers-upgrade | 1.x → 2.0 |
+| WireMock, `@AutoConfigureWireMock` | wiremock-upgrade | The Jetty of Spring Boot, wiremock-spring-boot |
+| A Dockerfile with `-Djarmode=layertools` | containers-build | Spring Boot 4 rejects it |
+| Spring's `@Nullable`, `@NonNullApi` | jspecify-annotate | After the upgrade to 4.x, as its own change |
+
 For each step:
 
 1. **Prepare on the old version.** Do everything the guide lists under "Before". Build, test, commit.
-2. **Search the project for each entry** in the guide. Report which ones apply before you change the version.
+2. **Search the project for each entry** in the guide and in the topic skills that apply. Report which ones apply before
+   you change the version.
 3. **Raise the version** together with Spring Cloud and the other tied libraries. Fix the compile errors.
 4. **Find renamed properties.** Add `org.springframework.boot:spring-boot-properties-migrator` with runtime scope, start
    the application with each profile, and fix what it reports. Then remove it. Spring Boot ignores unknown properties

@@ -52,7 +52,6 @@ The settings that matter, in `application.properties`:
 
 ```properties
 # flyway: properties
-spring.jpa.hibernate.ddl-auto=validate
 spring.flyway.postgresql.transactional-lock=false
 ```
 
