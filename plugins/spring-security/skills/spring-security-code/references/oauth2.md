@@ -124,7 +124,7 @@ it with `jwt.jwtAuthenticationConverter(...)`. Keep the scopes too if rules use 
 
 The name of the authentication is the `sub` claim. Change it with `principal-claim-name` (Spring Boot 3.3) or
 `setPrincipalClaimName` (5.4) only to a claim that is unique and never changes. **Spring Security uses the name as the
-key for stored client tokens**, see "Calls to other services" below. With several issuers, the same `sub` can belong to
+key for stored client tokens**, see `oauth2-calls.md`. With several issuers, the same `sub` can belong to
 two different users.
 
 ### More
@@ -137,173 +137,8 @@ two different users.
 
 ## Calls to other services
 
-| The service calls... | Use | Since |
-|---|---|---|
-| For itself, without a user: jobs, events | Client credentials, with one fixed principal name | 5.2 |
-| For the user, and the target is in the audience of the user's token | Token relay: forward the token | Any |
-| For the user, and the target is another audience | Token exchange (RFC 8693) | 6.3 |
-| For the user, with a signed assertion (RFC 7523) | JWT bearer grant | 5.5 |
-
-**Never forward a token to a service that is not in its audience,** and never to another company. That service could use
-the token everywhere else the user has access. Token exchange gives a new token for one target, with only the scopes it
-needs.
-
-### Token exchange and client credentials with `RestClient`
-
-```yaml
-spring:
-  security:
-    oauth2:
-      client:
-        registration:
-          billing:
-            provider: idp
-            client-id: orders-service
-            client-secret: ${ORDERS_SERVICE_SECRET}
-            authorization-grant-type: urn:ietf:params:oauth:grant-type:token-exchange
-            scope: billing.read
-          reporting:
-            provider: idp
-            client-id: orders-service
-            client-secret: ${ORDERS_SERVICE_SECRET}
-            authorization-grant-type: client_credentials
-            scope: reports.write
-        provider:
-          idp:
-            issuer-uri: https://idp.example.com/realms/shop
-```
-
-```java
-// security: 6.4
-import static org.springframework.security.oauth2.client.web.client.RequestAttributeClientRegistrationIdResolver.clientRegistrationId;
-import static org.springframework.security.oauth2.client.web.client.RequestAttributePrincipalResolver.principal;
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.oauth2.client.OAuth2AuthorizedClientManager;
-import org.springframework.security.oauth2.client.OAuth2AuthorizedClientProvider;
-import org.springframework.security.oauth2.client.TokenExchangeOAuth2AuthorizedClientProvider;
-import org.springframework.security.oauth2.client.endpoint.RestClientTokenExchangeTokenResponseClient;
-import org.springframework.security.oauth2.client.web.client.OAuth2ClientHttpRequestInterceptor;
-import org.springframework.security.oauth2.client.web.client.RequestAttributePrincipalResolver;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
-import org.springframework.web.client.RestClient;
-
-@Configuration
-class DownstreamClients {
-
-    /** Spring Security adds a provider bean to its OAuth2AuthorizedClientManager. */
-    @Bean
-    OAuth2AuthorizedClientProvider tokenExchange() {
-        RestClientTokenExchangeTokenResponseClient tokens = new RestClientTokenExchangeTokenResponseClient();
-        tokens.addParametersConverter(request -> {
-            // Many identity providers need the target. Here it is the registration id, such as "billing".
-            MultiValueMap<String, String> parameters = new LinkedMultiValueMap<>();
-            parameters.add("audience", request.getClientRegistration().getRegistrationId());
-            return parameters;
-        });
-        TokenExchangeOAuth2AuthorizedClientProvider provider = new TokenExchangeOAuth2AuthorizedClientProvider();
-        provider.setAccessTokenResponseClient(tokens);
-        return provider;
-    }
-
-    /** For the user: exchanges the token of the current request for one with the audience "billing". */
-    @Bean
-    RestClient billingClient(RestClient.Builder builder, OAuth2AuthorizedClientManager clients) {
-        return builder.baseUrl("https://billing.example.com")
-                .requestInterceptor(new OAuth2ClientHttpRequestInterceptor(clients))
-                .build();
-    }
-
-    /** For the application: one client credentials token, whoever is logged in. */
-    @Bean
-    RestClient reportingClient(RestClient.Builder builder, OAuth2AuthorizedClientManager clients) {
-        OAuth2ClientHttpRequestInterceptor interceptor = new OAuth2ClientHttpRequestInterceptor(clients);
-        interceptor.setPrincipalResolver(new RequestAttributePrincipalResolver());
-        return builder.baseUrl("https://reporting.example.com").requestInterceptor(interceptor).build();
-    }
-}
-
-class Invoices {
-    private final RestClient billingClient;
-
-    Invoices(RestClient billingClient) {
-        this.billingClient = billingClient;
-    }
-
-    String of(String customerId) {
-        return billingClient.get().uri("/customers/{id}/invoices", customerId)
-                .attributes(clientRegistrationId("billing"))
-                .retrieve()
-                .body(String.class);
-    }
-}
-
-class Reports {
-    private final RestClient reportingClient;
-
-    Reports(RestClient reportingClient) {
-        this.reportingClient = reportingClient;
-    }
-
-    void send(String report) {
-        reportingClient.post().uri("/reports").body(report)
-                .attributes(clientRegistrationId("reporting"))
-                .attributes(principal("orders-service"))
-                .retrieve()
-                .toBodilessEntity();
-    }
-}
-```
-
-What the code does not show. The two token tests were run on 6.5.11 and 7.2.1:
-
-- **Spring Security stores each token under the client registration and the principal name,** and uses it again until it
-  expires. With token exchange, a second request of the same user with another incoming token still gets the first
-  exchanged token. Principal names must be unique, see "Principal name" above.
-- **Client credentials are stored per user, too.** Inside a request with a logged-in user, three users made three token
-  requests. Set a fixed principal for the application, as `Reports` does.
-- The subject token is the principal of the current authentication. In a resource server that is the `Jwt`. With
-  `oauth2Login` it is an `OidcUser`, which is no token: the exchange does not happen. Set
-  `setSubjectTokenResolver` to take the access token of the login.
-- No actor token is sent. For delegation with an `act` claim, set `setActorTokenResolver`.
-- `DefaultOAuth2AuthorizedClientManager` needs an HTTP request. For jobs without a request, use
-  `AuthorizedClientServiceOAuth2AuthorizedClientManager` with a fixed principal.
-- Before 6.4, there is no `OAuth2ClientHttpRequestInterceptor`: call `OAuth2AuthorizedClientManager.authorize(...)` in
-  your own `ClientHttpRequestInterceptor`, or use `WebClient` with `ServletOAuth2AuthorizedClientExchangeFilterFunction`.
-  Before 6.2, also declare the `OAuth2AuthorizedClientManager` bean with all providers yourself.
-- From 7.0, an HTTP service interface can declare `@ClientRegistrationId("billing")` once for all its methods.
-
-### Token relay
-
-Only inside one trust boundary, and only when the target is in the token's audience:
-
-```java
-// security: 5.1
-import java.io.IOException;
-import org.springframework.http.HttpRequest;
-import org.springframework.http.client.ClientHttpRequestExecution;
-import org.springframework.http.client.ClientHttpRequestInterceptor;
-import org.springframework.http.client.ClientHttpResponse;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
-
-/** Forwards the bearer token of the current request. */
-class TokenRelay implements ClientHttpRequestInterceptor {
-
-    @Override
-    public ClientHttpResponse intercept(HttpRequest request, byte[] body, ClientHttpRequestExecution execution)
-            throws IOException {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication instanceof JwtAuthenticationToken) {
-            request.getHeaders().setBearerAuth(((JwtAuthenticationToken) authentication).getToken().getTokenValue());
-        }
-        return execution.execute(request, body);
-    }
-}
-```
+Read `oauth2-calls.md`: client credentials, token exchange (on-behalf-of) and token relay with `RestClient`, `WebClient`
+and HTTP interfaces, and the traps that fetch a token on every request or send none.
 
 ## Login
 
@@ -363,7 +198,45 @@ class AuthorizationServerConfiguration {
 }
 ```
 
-- Token exchange needs Spring Authorization Server 1.3 (Spring Security 6.3) or Spring Security 7.
+- Token exchange needs Spring Authorization Server 1.3 (Spring Security 6.3) or Spring Security 7. **The `audience`
+  parameter of the request does not set `aud`**: tested on 1.5 and 7.2, the new token has `aud` = the id of the client
+  that asked, and the target refuses it. Set `aud` in a token customizer, as below. `InMemoryRegisteredClientRepository`
+  refuses two clients with the same secret.
+
+```java
+// security: 7.0
+import java.util.List;
+import java.util.stream.Collectors;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.oauth2.core.AuthorizationGrantType;
+import org.springframework.security.oauth2.server.authorization.OAuth2TokenType;
+import org.springframework.security.oauth2.server.authorization.token.JwtEncodingContext;
+import org.springframework.security.oauth2.server.authorization.token.OAuth2TokenCustomizer;
+
+@Configuration
+class ExchangedTokenAudience {
+
+    /** The audience of an exchanged token is the part before the dot of each scope: billing.read gives billing. */
+    @Bean
+    OAuth2TokenCustomizer<JwtEncodingContext> exchangedTokenAudience() {
+        return context -> {
+            if (OAuth2TokenType.ACCESS_TOKEN.equals(context.getTokenType())
+                    && AuthorizationGrantType.TOKEN_EXCHANGE.equals(context.getAuthorizationGrantType())) {
+                List<String> audiences = context.getAuthorizedScopes().stream()
+                        .filter(scope -> scope.contains("."))
+                        .map(scope -> scope.substring(0, scope.indexOf('.')))
+                        .distinct()
+                        .collect(Collectors.toList());
+                if (!audiences.isEmpty()) {
+                    context.getClaims().audience(audiences);
+                }
+            }
+        };
+    }
+}
+```
+
 - Store clients and authorizations in a database: `JdbcRegisteredClientRepository`, `JdbcOAuth2AuthorizationService`. In
   memory, every token is lost at a restart, and several instances do not know each other's tokens.
 - Load the signing keys from a key store. A key created at the start makes all tokens invalid at each restart, and

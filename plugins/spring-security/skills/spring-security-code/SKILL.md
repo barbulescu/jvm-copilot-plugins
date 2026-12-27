@@ -1,6 +1,6 @@
 ---
 name: spring-security-code
-description: Write, review or refactor Spring Security configuration and code in Java or with the Kotlin DSL, using only what the project's Spring Security version (5.0 to 7.2) supports. Covers filter chains, request and method authorization, CSRF, CORS, sessions and passwords, OAuth2 login, resource servers, calls to other services with client credentials, token relay and token exchange, the authorization server, the caching of keys, tokens, users and method results, the user in Kotlin coroutines, and tests, with the traps that leave data open without any error. Use when writing or reviewing security code, securing an endpoint or a method, calling another service with OAuth2, caching something that depends on the user, or asking whether a Spring Security feature is available. To raise the Spring Security version itself, use spring-security-upgrade.
+description: Write, review or refactor Spring Security configuration and code in Java or with the Kotlin DSL, using only what the project's Spring Security version (5.0 to 7.2) supports. Covers filter chains, request and method authorization, CSRF, CORS, sessions and passwords, OAuth2 login, resource servers, calls to other services from RestClient, WebClient and HTTP interfaces with client credentials, token relay and token exchange (on-behalf-of), the authorization server, the caching of keys, tokens, users and method results, the user in Kotlin coroutines, and tests with tokens signed by a key pair in memory, with the traps that leave data open or fetch a token on every request without any error. Use when writing or reviewing security code, securing an endpoint or a method, calling another service with OAuth2, caching something that depends on the user, or asking whether a Spring Security feature is available. To raise the Spring Security version itself, use spring-security-upgrade.
 ---
 
 # Spring Security code
@@ -57,12 +57,19 @@ CORS, sessions or passwords. In short:
 
 ## 4. OAuth2
 
-Read [references/oauth2.md](references/oauth2.md) for login, resource servers, calls to other services and the
-authorization server. In short:
+Read [references/oauth2.md](references/oauth2.md) for login, resource servers and the authorization server, and
+[references/oauth2-calls.md](references/oauth2-calls.md) before you call another service with a token from `RestClient`,
+`WebClient` or an HTTP interface. In short:
 
 - A resource server checks the **issuer and the audience**, not only the signature, and maps authorities explicitly.
-- To call another service for a user, use **token exchange**. Forward the user's token only to a service in its audience.
-- To call a service for the application itself, use **client credentials with one fixed principal name**.
+- To call another service for a user, use **token exchange** (on-behalf-of). Forward the user's token only to a service
+  in its audience.
+- To call a service for the application itself, use **client credentials with one fixed, authenticated principal**. A
+  fixed name alone gets a new token on every request of a resource server.
+- The token manager of Spring Security needs the HTTP request: on another thread, use
+  `AuthorizedClientServiceOAuth2AuthorizedClientManager`.
+- On Spring Boot 4, `@ClientRegistrationId` on an HTTP interface does nothing without an
+  `OAuth2RestClientHttpServiceGroupConfigurer` bean.
 
 ## 5. Caching
 
@@ -84,8 +91,9 @@ a `suspend` function of Spring MVC: after the first suspension the user is gone,
    wrong authority. A rule without a refused test is not tested.
 3. Test with the real filter chain: MockMvc with `springSecurity()`, or `@WebMvcTest` with the configuration imported. A
    unit test of the configuration class proves nothing.
-4. `jwt()` and `opaqueToken()` skip the decoder, its validators and the authorities converter. Add one test with a real
-   signed token, for example from `NimbusJwtDecoder.withPublicKey` and a key created in the test.
+4. `jwt()` and `opaqueToken()` skip the decoder, its validators and the authorities converter. Add tests with real
+   tokens signed by a key pair in memory, with the production decoder: read
+   [references/oauth2-testing.md](references/oauth2-testing.md).
 5. Report what you ran and the result. If you could not run it, say so.
 
 ## Reviews
@@ -94,7 +102,8 @@ Report problems in this order, each with the file, the line and the consequence:
 
 1. Open access: rules in the wrong order, `permitAll` too wide, method security not turned on, `web.ignoring()` for more
    than static files
-2. Token checks: no issuer or audience check, tokens forwarded to the wrong service, secrets in code or logs
+2. Token checks: no issuer or audience check, tokens forwarded to the wrong service, secrets in code or logs, a token
+   fetched on every request (a fixed principal given only as a name, a token that lives 60 seconds or less)
 3. Leaks: cache keys without the user, a cache asked before the authorization, error details, `@AuthenticationPrincipal`
    that is `null`, the user read or `@PreAuthorize` called after a suspension in a `suspend` function
 4. Code that does not work on the project's version

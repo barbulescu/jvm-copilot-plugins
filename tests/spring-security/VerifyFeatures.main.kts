@@ -144,6 +144,15 @@ val featureProbes = listOf(
         client + "registration.ClientRegistration\$ClientSettings",
     ),
     Probe("`@ClientRegistrationId` on HTTP service interfaces", "oauth2-client", client + "annotation.ClientRegistrationId"),
+    Probe(
+        "`OAuth2RestClientHttpServiceGroupConfigurer`, `OAuth2WebClientHttpServiceGroupConfigurer` for `@ImportHttpServices` groups", "oauth2-client",
+        client + "web.client.support.OAuth2RestClientHttpServiceGroupConfigurer",
+    ),
+    Probe("Token exchange in WebFlux, `TokenExchangeReactiveOAuth2AuthorizedClientProvider`", "oauth2-client", client + "TokenExchangeReactiveOAuth2AuthorizedClientProvider"),
+    Probe(
+        "`setPrincipalResolver` on the `WebClient` filter functions", "oauth2-client",
+        client + "web.reactive.function.client.ServerOAuth2AuthorizedClientExchangeFilterFunction#setPrincipalResolver",
+    ),
     Probe("Device authorization grant", "sas", sas + "authentication.OAuth2DeviceCodeAuthenticationProvider"),
     Probe("Token exchange grant in the authorization server", "sas", sas + "authentication.OAuth2TokenExchangeAuthenticationProvider"),
     Probe("`oauth2AuthorizationServer(...)` in `HttpSecurity`", "config", config + "builders.HttpSecurity#oauth2AuthorizationServer"),
@@ -161,6 +170,8 @@ val featureProbes = listOf(
         "`opaqueToken()`, `oidcLogin()`, `oauth2Login()`, `oauth2Client()`", "test",
         "org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors#opaqueToken",
     ),
+    Probe("`NimbusJwtEncoder`, to sign tokens with a key pair of the test", "oauth2-jose", jwt + "NimbusJwtEncoder"),
+    Probe("`NimbusJwtEncoder.withKeyPair(...)`", "oauth2-jose", jwt + "NimbusJwtEncoder#withKeyPair"),
 )
 
 /** [version] is the first Spring Security line without it ([gone]) or with it. */
@@ -534,6 +545,18 @@ fun classPath(line: String): MutableList<String> {
                 jars += "${group.replace('.', '/')}/$name/$version/$name-$version.jar"
             }
         }
+    }
+    // WebClient examples: spring-webflux of the same Framework version, and the Reactor it declares.
+    val web = jars.firstOrNull { it.startsWith("org/springframework/spring-web/") }
+    if (web != null) {
+        val framework = web.split("/")[3]
+        val webflux = "org/springframework/spring-webflux/$framework/spring-webflux-$framework"
+        jars += "$webflux.jar"
+        val reactor = dependency(download("$webflux.pom")!!.readText(), "reactor-core")
+        val reactorPath = "io/projectreactor/reactor-core/$reactor/reactor-core-$reactor"
+        jars += "$reactorPath.jar"
+        val streams = dependency(download("$reactorPath.pom")!!.readText(), "reactive-streams")
+        jars += "org/reactivestreams/reactive-streams/$streams/reactive-streams-$streams.jar"
     }
     return jars.mapTo(mutableListOf()) { jar -> (download(jar) ?: throw IllegalStateException("Not on Maven Central: $jar")).toString() }
 }

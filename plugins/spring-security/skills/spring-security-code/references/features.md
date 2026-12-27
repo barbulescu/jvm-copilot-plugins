@@ -103,6 +103,9 @@ Spring Boot properties below `spring.security.oauth2.resourceserver.jwt`: `audie
 | PKCE for confidential clients, `OAuth2AuthorizationRequestCustomizers.withPkce()` | 5.7 | Only for public clients |
 | PKCE for confidential clients in the registration, `ClientSettings.requireProofKey` | 6.5 | `withPkce()` |
 | `@ClientRegistrationId` on HTTP service interfaces | 7.0 | `clientRegistrationId(...)` on each request |
+| `OAuth2RestClientHttpServiceGroupConfigurer`, `OAuth2WebClientHttpServiceGroupConfigurer` for `@ImportHttpServices` groups | 7.0 | `HttpServiceProxyFactory` over an own client, see `oauth2-calls.md` |
+| Token exchange in WebFlux, `TokenExchangeReactiveOAuth2AuthorizedClientProvider` | 6.3 | Own `ReactiveOAuth2AuthorizedClientProvider` |
+| `setPrincipalResolver` on the `WebClient` filter functions | 7.1 | `authorize(...)` with an authenticated principal, then `oauth2AuthorizedClient(...)` |
 
 The password grant was removed in 7.0.
 
@@ -143,3 +146,5 @@ Security, with the same version.
 |---|---|---|
 | `jwt()` | 5.2 | `@WithMockUser` with `SCOPE_` authorities |
 | `opaqueToken()`, `oidcLogin()`, `oauth2Login()`, `oauth2Client()` | 5.3 | `@WithMockUser`, or own `Authentication` |
+| `NimbusJwtEncoder`, to sign tokens with a key pair of the test | 5.6 | Nimbus `SignedJWT` directly |
+| `NimbusJwtEncoder.withKeyPair(...)` | 7.0 | `new NimbusJwtEncoder(new ImmutableJWKSet<>(new JWKSet(key)))` |

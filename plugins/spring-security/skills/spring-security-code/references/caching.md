@@ -131,14 +131,17 @@ class Decoders {
 
 ## Tokens for calls to other services
 
-`OAuth2AuthorizedClientManager` keeps each token in the `OAuth2AuthorizedClientService` until it expires. Spring Boot
-uses `InMemoryOAuth2AuthorizedClientService`: a map without a limit, keyed by the client registration and the principal
-name.
+`OAuth2AuthorizedClientManager` keeps each token of an authenticated principal in the `OAuth2AuthorizedClientService`
+until 60 seconds before it expires. Spring Boot uses `InMemoryOAuth2AuthorizedClientService`: a map without a limit,
+keyed by the client registration and the principal name. The token of a principal that is not authenticated goes into the
+HTTP session instead. The traps of each, tested with a real authorization server, are in `oauth2-calls.md`.
 
 - **The principal name is the key.** Tested on 6.5.11 and 7.2.1: a token exchange is done once for each name, not for each
   incoming token. Two users with the same name, such as the same `sub` from two issuers, get the same exchanged token.
   Make principal names unique, see "Principal name" in `oauth2.md`.
-- **Client credentials are stored once for each user,** unless you set a fixed principal, see `oauth2.md`.
+- **Client credentials are stored once for each user,** unless you set a fixed principal, and that principal must be
+  authenticated: a fixed name alone gets a new token and a new session on every request of a resource server. See
+  `oauth2-calls.md`.
 - **Memory grows with the number of users** for token exchange and the login. With many users, use
   `JdbcOAuth2AuthorizedClientService` (5.3), or an own service on a cache with a size limit. The database then holds
   tokens: protect it like a password store.
