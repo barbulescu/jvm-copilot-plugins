@@ -4,7 +4,7 @@ A plugin marketplace for GitHub Copilot CLI with skills for Java and Kotlin proj
 Spring Boot, Spring Security, cryptography, TLS with SSL bundles, Java Flight Recorder, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka,
 observability with Micrometer and OpenTelemetry, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and
 JSpecify, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, mutation
-testing with PIT, assessing and improving legacy designs, and a plugin that simplifies code and Maven dependencies.
+testing with PIT, GitLab CI/CD pipelines, assessing and improving legacy designs, and a plugin that simplifies code and Maven dependencies.
 
 | Plugin | What it does |
 |---|---|
@@ -31,6 +31,7 @@ testing with PIT, assessing and improving legacy designs, and a plugin that simp
 | [`detekt`](plugins/detekt) | Configures detekt 2.x so that its rules really run, writes custom rules, and upgrades from detekt 1.23 to 2.x |
 | [`jspecify`](plugins/jspecify) | Adds JSpecify null-safety annotations package by package, or migrates to them from JSR-305, Spring and others, and verifies them with NullAway |
 | [`spring-boot-devcontainer-ci`](plugins/spring-boot-devcontainer-ci) | Sets up a Podman/devpod devcontainer and a GitLab CI pipeline without Docker-in-Docker |
+| [`gitlab-ci`](plugins/gitlab-ci) | Writes and reviews GitLab CI/CD pipelines for self-managed GitLab 17 and 18 with Kubernetes and shell runners, choosing the simplest feature for each need, finds the traps that run a pipeline twice, lose the cache or pass silently, and tests pipelines with `glab ci lint`, a dry run and a scratch merge request |
 | [`simplify`](plugins/simplify) | Finds unused Maven dependencies and unused code, and simplifies Java and Kotlin code with the patterns its version supports, without changing what the code does |
 | [`immutability`](plugins/immutability) | Writes and reviews immutable types in Java and Kotlin and uses them with Spring Boot, finds the pitfalls that let state change silently, and makes existing code immutable step by step: records, data classes, collections, configuration properties, caches, Jackson and Spring Data JDBC |
 | [`apache-camel`](plugins/apache-camel) | Writes and reviews Apache Camel routes on Spring Boot, finds the defaults that lose or duplicate messages silently, and replaces the routes with plain Spring Boot one by one: `@Scheduled`, `RestClient`, `@Retryable`, `@JmsListener`, `@KafkaListener` and tables, with a test that checks the route and then its replacement |

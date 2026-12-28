@@ -1,0 +1,9 @@
+{
+  "name": "gitlab-ci",
+  "description": "GitLab CI/CD pipelines for Java and Kotlin projects on self-managed GitLab 17.x and 18.x with Kubernetes and shell runners: the simplest feature for each need, branch or merge request pipelines, Maven and Gradle jobs with caches and test reports, services, JVM memory and caches on Kubernetes, shared templates and components with inputs, the traps that run a pipeline twice or pass silently, and testing a pipeline with glab ci lint, a dry run and a scratch merge request",
+  "version": "1.0.0",
+  "author": { "name": "Marius Barbulescu", "url": "https://github.com/barbulescu" },
+  "repository": "https://github.com/barbulescu/jvm-copilot-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["gitlab", "gitlab-ci", "ci-cd", "pipelines", "glab", "kubernetes", "maven", "gradle", "java", "kotlin"]
+}
