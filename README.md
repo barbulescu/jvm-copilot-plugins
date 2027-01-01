@@ -23,7 +23,7 @@ testing with PIT, GitLab CI/CD pipelines, assessing and improving legacy designs
 | [`testcontainers`](plugins/testcontainers) | Writes and reviews Testcontainers tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently or fail only in the whole suite, and upgrades Testcontainers to 1.21.4 and from 1.21 to 2.0 |
 | [`spring-test`](plugins/spring-test) | Writes and reviews Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, adds Spring Boot tests step by step to legacy applications whose context does not start without their database, downstream services or middleware, finds the pitfalls that pass silently or slow the suite, and upgrades from `@MockBean` to `@MockitoBean` and the tests from Spring Boot 3.5 to 4.x |
 | [`spring-jdbc`](plugins/spring-jdbc) | Writes and reviews data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with `JdbcClient` and aggregates, finds the pitfalls that lose data silently or fail only in production, and upgrades from `JdbcTemplate` to `JdbcClient` and from Spring Boot 3.5 to 4.x |
-| [`spring-http-clients`](plugins/spring-http-clients) | Writes and reviews HTTP clients in Spring applications in Java and Kotlin with `RestClient`, HTTP interfaces and `WebClient`, finds the pitfalls that hang threads or send the wrong request silently, and upgrades from `RestTemplate` and Feign to `RestClient` and from Spring Boot 3.5 to 4.x |
+| [`spring-http-clients`](plugins/spring-http-clients) | Writes and reviews HTTP clients in Spring applications in Java and Kotlin with `RestClient`, HTTP interfaces and `WebClient`, finds the pitfalls that hang threads or send the wrong request silently, checks at startup the token, the scopes and the OpenAPI contract of each API without calling a write, and upgrades from `RestTemplate` and Feign to `RestClient` and from Spring Boot 3.5 to 4.x |
 | [`kafka`](plugins/kafka) | Writes and reviews Apache Kafka code in Spring applications in Java and Kotlin with `KafkaTemplate`, `@KafkaListener`, dead-letter topics and retry topics, finds the pitfalls that lose records or stop a consumer silently, checks at startup the ACLs, topics and schema registry subjects without sending a record, and upgrades from Spring Boot 3.5 to 4.x with Spring for Apache Kafka 4 and kafka-clients 4 |
 | [`observability`](plugins/observability) | Writes and reviews metrics, traces and log correlation in Spring Boot applications in Java and Kotlin with Micrometer, the Observation API, Micrometer Tracing and OpenTelemetry, finds the pitfalls that lose traces or flood the metrics backend silently, and upgrades from Spring Boot 3.5 to 4.x with the new starters and the renamed properties |
 | [`archunit`](plugins/archunit) | Writes and reviews ArchUnit rules for Java and Kotlin that can really fail, and upgrades ArchUnit from 0.x to 1.5 |
@@ -365,6 +365,21 @@ kotlin tests/spring-http-clients/VerifyCoroutines.main.kts
 It calls a JDK `HttpServer` that answers after 2 seconds from coroutines with a timeout of 300 ms, in Kotlin on Spring Boot
 3.5 and 4.2: `RestClient` with Reactor Netty, Apache HttpClient 5, the JDK client and `SimpleClientHttpRequestFactory`,
 `WebClient`, and HTTP interfaces with `suspend` methods. It compares each row with the time and the exception of the call.
+
+After a change to `spring-http-clients-dry-run`, run its check with JDK 21 or newer:
+
+```bash
+kotlin tests/spring-http-clients/VerifyHttpDryRun.main.kts
+```
+
+It builds the startup check of `startup-check.md` in Kotlin and Java on Spring Boot 4.2 and 3.5. Its test starts, in one
+JVM, Spring Authorization Server, an orders API as a resource server with method security and an OpenAPI document, and
+a fake token endpoint. It runs the application once for each row of the table in `SKILL.md`: a wrong secret, scope or
+audience, a token endpoint or an API that does not answer, a wrong base URL, and an OpenAPI document with a field or an
+operation that changed, and compares the log with the skill. It also probes the traps: an invalid body that gets 400
+without the permission, the token client of Spring Security without a read timeout, and that the checks store nothing.
+It needs no Docker. It checks every link. It downloads Maven into `$TMPDIR/verify-http-dry-run`, with its own local
+Maven repository.
 
 ## Update `kafka`
 

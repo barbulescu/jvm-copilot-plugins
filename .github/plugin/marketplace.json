@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Kotlin Symbol Processing, Maven and Gradle, Spring Boot, Spring Security, cryptography with the JCA and Spring Security Crypto, TLS with Spring SSL bundles, Java Flight Recorder, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI and Embabel agents, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, caching with Spring and Caffeine, GitLab CI/CD pipelines and how to test them, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.28.0"
+    "version": "1.29.0"
   },
   "plugins": [
     {
@@ -115,10 +115,10 @@
     {
       "name": "spring-http-clients",
       "source": "./plugins/spring-http-clients",
-      "description": "Write and review HTTP clients in Spring applications in Java and Kotlin with RestClient, HTTP interfaces and WebClient, avoid the pitfalls that hang threads or send the wrong request silently, and upgrade from RestTemplate and Feign to RestClient and from Spring Boot 3.5 to 4.x",
-      "version": "1.1.2",
+      "description": "Write and review HTTP clients in Spring applications in Java and Kotlin with RestClient, HTTP interfaces and WebClient, avoid the pitfalls that hang threads or send the wrong request silently, check at startup the token, the scopes and the OpenAPI contract of each API without calling a write, and upgrade from RestTemplate and Feign to RestClient and from Spring Boot 3.5 to 4.x",
+      "version": "1.2.0",
       "license": "Apache-2.0",
-      "keywords": ["spring-http-clients", "restclient", "resttemplate", "webclient", "http-interface", "feign", "spring-boot", "kotlin", "coroutines", "upgrade", "migration"]
+      "keywords": ["spring-http-clients", "restclient", "resttemplate", "webclient", "http-interface", "feign", "spring-boot", "kotlin", "coroutines", "upgrade", "migration", "oauth2", "openapi", "dry-run"]
     },
     {
       "name": "kafka",

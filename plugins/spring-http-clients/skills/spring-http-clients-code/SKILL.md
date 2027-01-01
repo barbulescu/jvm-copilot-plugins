@@ -1,6 +1,6 @@
 ---
 name: spring-http-clients-code
-description: Write, review and fix HTTP clients in Spring applications in Java and Kotlin (Spring Boot 3.2 to 4.2) - RestClient, HTTP interfaces with @HttpExchange and @ImportHttpServices, WebClient and RestTemplate - built from Spring Boot's builders, with timeouts, URI templates, error handling and tests. Use when writing or reviewing code that calls HTTP services, or when a call hangs or sends wrong data. For WireMock, use wiremock-code; to upgrade, spring-http-clients-upgrade.
+description: Write, review and fix HTTP clients in Spring applications in Java and Kotlin (Spring Boot 3.2 to 4.2) - RestClient, HTTP interfaces with @HttpExchange and @ImportHttpServices, WebClient and RestTemplate - built from Spring Boot's builders, with timeouts, URI templates, error handling and tests. Use when writing or reviewing code that calls HTTP services, or when a call hangs or sends wrong data. For WireMock, use wiremock-code; for a startup check of tokens and API contracts, spring-http-clients-dry-run; to upgrade, spring-http-clients-upgrade.
 ---
 
 # HTTP clients in Spring
