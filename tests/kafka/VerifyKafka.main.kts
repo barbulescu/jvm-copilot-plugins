@@ -900,7 +900,7 @@ fun links() {
     val urls = TreeSet<String>()
     val files = Files.walk(Path.of("plugins/kafka")).use { walk -> walk.filter { it.toString().endsWith(".md") }.toList() }
     for (file in files) {
-        Regex("https://[^\\s)`>\\]\"]+").findAll(read(file)).forEach { urls += it.value.replace(Regex("[.,]\$"), "") }
+        Regex("https://[^\\s)`>\\]\"<]+").findAll(read(file)).forEach { urls += it.value.replace(Regex("[.,]\$"), "") }
     }
     // The examples call hosts of the reserved .example domain, which do not exist.
     for (url in urls.filterNot { it.removePrefix("https://").substringBefore('/').endsWith(".example") }) {

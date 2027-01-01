@@ -24,7 +24,7 @@ testing with PIT, GitLab CI/CD pipelines, assessing and improving legacy designs
 | [`spring-test`](plugins/spring-test) | Writes and reviews Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, adds Spring Boot tests step by step to legacy applications whose context does not start without their database, downstream services or middleware, finds the pitfalls that pass silently or slow the suite, and upgrades from `@MockBean` to `@MockitoBean` and the tests from Spring Boot 3.5 to 4.x |
 | [`spring-jdbc`](plugins/spring-jdbc) | Writes and reviews data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with `JdbcClient` and aggregates, finds the pitfalls that lose data silently or fail only in production, and upgrades from `JdbcTemplate` to `JdbcClient` and from Spring Boot 3.5 to 4.x |
 | [`spring-http-clients`](plugins/spring-http-clients) | Writes and reviews HTTP clients in Spring applications in Java and Kotlin with `RestClient`, HTTP interfaces and `WebClient`, finds the pitfalls that hang threads or send the wrong request silently, and upgrades from `RestTemplate` and Feign to `RestClient` and from Spring Boot 3.5 to 4.x |
-| [`kafka`](plugins/kafka) | Writes and reviews Apache Kafka code in Spring applications in Java and Kotlin with `KafkaTemplate`, `@KafkaListener`, dead-letter topics and retry topics, finds the pitfalls that lose records or stop a consumer silently, and upgrades from Spring Boot 3.5 to 4.x with Spring for Apache Kafka 4 and kafka-clients 4 |
+| [`kafka`](plugins/kafka) | Writes and reviews Apache Kafka code in Spring applications in Java and Kotlin with `KafkaTemplate`, `@KafkaListener`, dead-letter topics and retry topics, finds the pitfalls that lose records or stop a consumer silently, checks at startup the ACLs, topics and schema registry subjects without sending a record, and upgrades from Spring Boot 3.5 to 4.x with Spring for Apache Kafka 4 and kafka-clients 4 |
 | [`observability`](plugins/observability) | Writes and reviews metrics, traces and log correlation in Spring Boot applications in Java and Kotlin with Micrometer, the Observation API, Micrometer Tracing and OpenTelemetry, finds the pitfalls that lose traces or flood the metrics backend silently, and upgrades from Spring Boot 3.5 to 4.x with the new starters and the renamed properties |
 | [`archunit`](plugins/archunit) | Writes and reviews ArchUnit rules for Java and Kotlin that can really fail, and upgrades ArchUnit from 0.x to 1.5 |
 | [`konsist`](plugins/konsist) | Writes and reviews Konsist tests for Kotlin that can really fail, and upgrades Konsist from 0.13 to 1.0 |
@@ -380,6 +380,20 @@ Spring Boot 3.5 and 4.2, and the defaults of the producer. Then it builds Maven 
 the examples in `patterns.md` in Java and Kotlin on Spring Boot 4.2 and 3.5, a probe for each pitfall on Spring Boot
 3.5 and 4.2, and a probe for each change of the upgrade. It also checks every link. It prints a NOTE when a newer
 version is out. It downloads Maven into `$TMPDIR/verify-kafka`, with its own local Maven repository.
+
+After a change to `kafka-dry-run`, run its check with JDK 21 or newer and docker or podman:
+
+```bash
+kotlin tests/kafka/VerifyKafkaDryRun.main.kts
+```
+
+It starts Apache Kafka 4.4 with SASL/PLAIN logins and ACLs, and Confluent Schema Registry 8.4, creates topics, ACLs and
+schemas, and builds the startup check of `startup-check.md` in Kotlin and Java, on Spring Boot 4.2 with Confluent 8.4 and
+on Spring Boot 3.5 with Confluent 7.9. It runs the application once for each row of the table in `SKILL.md`: a wrong
+password, a missing topic, ACL or schema, an old version that the read schema cannot read, a schema with a reference, a
+broker or registry that does not answer, and a listener without a permission, and compares the log with the skill. It
+also reads the defaults of the registry client from its JARs and checks every link. It prints a NOTE when a newer
+Confluent version is out. It downloads Maven into `$TMPDIR/verify-kafka-dry-run`, with its own local Maven repository.
 
 ## Update `observability`
 
