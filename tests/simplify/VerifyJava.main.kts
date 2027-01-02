@@ -465,8 +465,12 @@ fun tools() {
 
 fun errorProne(version: String): Path = download("com/google/errorprone/error_prone_core/$version/error_prone_core-$version.jar")
 
-fun entryText(jar: Path, entry: String): String =
-    ZipFile(jar.toFile()).use { zip -> String(zip.getInputStream(zip.getEntry(entry)).readAllBytes(), Charsets.UTF_8) }
+/** PMD 7.31 moved its rulesets under META-INF/pmd/, and still finds them by the old path. */
+fun entryText(jar: Path, entry: String): String = ZipFile(jar.toFile()).use { zip ->
+    val found = zip.getEntry(entry) ?: zip.getEntry("META-INF/pmd/$entry")
+        ?: throw IllegalStateException("${jar.fileName} has no $entry")
+    String(zip.getInputStream(found).readAllBytes(), Charsets.UTF_8)
+}
 
 val probeFile = Regex("""P(\d+)\.java""")
 

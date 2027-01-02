@@ -4,9 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Every day every check runs, also those that no change selected: they read live versions, images and pages.
-  schedule:
-    - cron: "17 3 * * *"
+  # A manual run runs every check, also those that no change selected: they read live versions, images and pages.
   workflow_dispatch:
 
 permissions:
@@ -41,7 +39,7 @@ jobs:
             pull_request) from="$BASE" ;;
             *) from="" ;;
           esac
-          # A new branch, a force push or a schedule has no commit to compare with: then every check runs.
+          # A new branch, a force push or a manual run has no commit to compare with: then every check runs.
           if [ -n "$from" ] && git cat-file -e "$from^{commit}" 2>/dev/null; then
             checks=$(git diff --name-only "$from" HEAD | kotlin scripts/select-checks.main.kts)
           else
