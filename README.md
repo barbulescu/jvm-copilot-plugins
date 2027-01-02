@@ -22,7 +22,7 @@ testing with PIT, GitLab CI/CD pipelines, assessing and improving legacy designs
 | [`wiremock`](plugins/wiremock) | Writes and reviews WireMock tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently, and upgrades WireMock from 2.x to 3.x, from Spring Cloud Contract WireMock, and toward 4.0 |
 | [`testcontainers`](plugins/testcontainers) | Writes and reviews Testcontainers tests in Java and Kotlin with JUnit and Spring Boot, finds the pitfalls that pass silently or fail only in the whole suite, and upgrades Testcontainers to 1.21.4 and from 1.21 to 2.0 |
 | [`spring-test`](plugins/spring-test) | Writes and reviews Spring tests in Java and Kotlin with the smallest test for each behavior and few application contexts, adds Spring Boot tests step by step to legacy applications whose context does not start without their database, downstream services or middleware, finds the pitfalls that pass silently or slow the suite, and upgrades from `@MockBean` to `@MockitoBean` and the tests from Spring Boot 3.5 to 4.x |
-| [`spring-jdbc`](plugins/spring-jdbc) | Writes and reviews data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with `JdbcClient` and aggregates, finds the pitfalls that lose data silently or fail only in production, and upgrades from `JdbcTemplate` to `JdbcClient` and from Spring Boot 3.5 to 4.x |
+| [`spring-jdbc`](plugins/spring-jdbc) | Writes and reviews data access with Spring JDBC and Spring Data JDBC in Java and Kotlin with `JdbcClient` and aggregates, finds the pitfalls that lose data silently or fail only in production, checks at startup the grants, columns and sequences of each statement on PostgreSQL without writing a row, and upgrades from `JdbcTemplate` to `JdbcClient` and from Spring Boot 3.5 to 4.x |
 | [`spring-http-clients`](plugins/spring-http-clients) | Writes and reviews HTTP clients in Spring applications in Java and Kotlin with `RestClient`, HTTP interfaces and `WebClient`, finds the pitfalls that hang threads or send the wrong request silently, checks at startup the token, the scopes and the OpenAPI contract of each API without calling a write, and upgrades from `RestTemplate` and Feign to `RestClient` and from Spring Boot 3.5 to 4.x |
 | [`kafka`](plugins/kafka) | Writes and reviews Apache Kafka code in Spring applications in Java and Kotlin with `KafkaTemplate`, `@KafkaListener`, dead-letter topics and retry topics, finds the pitfalls that lose records or stop a consumer silently, checks at startup the ACLs, topics and schema registry subjects without sending a record, and upgrades from Spring Boot 3.5 to 4.x with Spring for Apache Kafka 4 and kafka-clients 4 |
 | [`observability`](plugins/observability) | Writes and reviews metrics, traces and log correlation in Spring Boot applications in Java and Kotlin with Micrometer, the Observation API, Micrometer Tracing and OpenTelemetry, finds the pitfalls that lose traces or flood the metrics backend silently, and upgrades from Spring Boot 3.5 to 4.x with the new starters and the renamed properties |
@@ -339,6 +339,22 @@ It tests a Kotlin application on Spring Boot 3.5 and 4.2 against PostgreSQL: `@T
 statements on other threads inside a transaction, calls to other services inside and outside a transaction with a pool of
 2 connections, and a second `DataSource` with and without `defaultCandidate`. It builds the code blocks of the page as they
 are, and reads `Bean.class` of Spring Framework 6.1 and 6.2 for `defaultCandidate`.
+
+After a change to `spring-jdbc-dry-run`, run its check with JDK 21 or newer and docker or podman:
+
+```bash
+kotlin tests/spring-jdbc/VerifyJdbcDryRun.main.kts
+```
+
+It starts PostgreSQL 19 and 15 in containers, with a user for each gap: no `INSERT`, no `USAGE` on a sequence, a
+read-only user, privileges through a group role, and databases with a renamed column or a new `NOT NULL` column. It
+probes the traps with plain JDBC on both versions: `has_table_privilege` with two privileges, `getTablePrivileges` and
+group roles, a describe without the privilege, `EXPLAIN` for a read-only user, the sequence and the deferred foreign key
+of a rolled-back insert, and a lock without `lock_timeout`. Then it builds the startup check of `startup-check.md` in
+Kotlin and Java on Spring Boot 4.2 and 3.5, runs the application once for each row of the table in `SKILL.md`, compares
+the log with the skill, and checks that no row was written and no sequence used. It checks every link, and prints a NOTE
+when a newer Spring Boot or PostgreSQL is out. It downloads Maven into `$TMPDIR/verify-jdbc-dry-run`, with its own local
+Maven repository.
 
 ## Update `spring-http-clients`
 
