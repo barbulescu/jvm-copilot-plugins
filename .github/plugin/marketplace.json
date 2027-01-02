@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "GitHub Copilot plugins for Java and Kotlin projects: the languages, Kotlin Symbol Processing, Maven and Gradle, Spring Boot, Spring Security, cryptography with the JCA and Spring Security Crypto, TLS with Spring SSL bundles, Java Flight Recorder, Spring testing, Spring JDBC and Spring Data JDBC, Spring HTTP clients, Kafka, observability with Micrometer and OpenTelemetry, Spring AI and Embabel agents, JUnit, Testcontainers, WireMock, ArchUnit, Konsist, detekt and JSpecify, database migrations with Flyway, immutable types, Apache Camel and Flowable with their migration to plain Spring Boot, OpenRewrite, approval and snapshot tests, code coverage with JaCoCo and Kover, mutation testing with PIT, retries and circuit breakers, caching with Spring and Caffeine, GitLab CI/CD pipelines and how to test them, assessing and improving legacy designs, and simplifying code and Maven dependencies",
-    "version": "1.30.0"
+    "version": "1.30.1"
   },
   "plugins": [
     {
@@ -180,7 +180,7 @@
       "name": "gitlab-ci",
       "source": "./plugins/gitlab-ci",
       "description": "GitLab CI/CD pipelines for Java and Kotlin projects on self-managed GitLab 17.x and 18.x with Kubernetes and shell runners: the simplest feature for each need, branch or merge request pipelines, Maven and Gradle jobs with caches and test reports, services, JVM memory and caches on Kubernetes, shared templates and components with inputs, the traps that run a pipeline twice or pass silently, and testing a pipeline with glab ci lint, a dry run and a scratch merge request",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Apache-2.0",
       "keywords": ["gitlab", "gitlab-ci", "ci-cd", "pipelines", "glab", "kubernetes", "maven", "gradle", "java", "kotlin"]
     },

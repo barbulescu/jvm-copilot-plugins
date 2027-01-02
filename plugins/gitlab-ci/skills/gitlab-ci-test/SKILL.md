@@ -65,15 +65,20 @@ Read the job you changed: a `script` or `rules` list in a job replaces the one i
 ```bash
 git switch -c ci/try-cache
 git commit -am "Try the Maven cache"
-git push -o merge_request.create -o merge_request.target=main -o merge_request.draft origin ci/try-cache
+git push -o ci.skip origin ci/try-cache       # the branch, with a skipped pipeline
+glab mr create --draft --fill --push=false --target-branch main --yes   # starts the merge request pipeline
 glab ci status --wait --compact               # exits with 1 when the pipeline fails
 glab ci list --source merge_request_event
 glab ci trace verify                          # the log of one job
 ```
 
+Open the merge request before the first pipeline. With `git push -o merge_request.create`, GitLab sometimes starts
+the branch pipeline before the merge request exists: `$CI_OPEN_MERGE_REQUESTS` is empty, and the first push runs a
+`push` and a `merge_request_event` pipeline. Once the merge request is open, each push runs one pipeline.
+
 | Check | How |
 |---|---|
-| One pipeline per push | `glab ci list`: one entry for the last commit, not one `push` and one `merge_request_event` |
+| One pipeline per push | `glab ci list`: one entry for the last commit, not one `push` and one `merge_request_event`; the `skipped` one of the first push aside |
 | The right jobs | `glab ci status --compact` lists them |
 | The cache | `glab ci trace verify`: `Successfully extracted cache` on the second push; `No URL provided, cache will not be uploaded` means no distributed cache |
 | A manual job | `glab ci status --wait --fail-on-manual blocking` exits with 1 when a blocking manual job did not run |

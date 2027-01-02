@@ -835,10 +835,15 @@ fun glabCommands(gl: GitLab) {
     git(clone, "switch", "-q", "-c", "ci/try-cache")
     clone.resolve(".gitlab-ci.yml").writeText(block("workflow") + "include: ci/base.yml\nverify:\n  extends: .java\n  tags: [shell]\n  script: [echo verify-log, exit 3]\n")
     git(clone, "commit", "-qam", "Try the Maven cache")
-    val pushed = git(clone, "push", "-o", "merge_request.create", "-o", "merge_request.target=main", "-o", "merge_request.draft", "origin", "ci/try-cache")
-    named("git push -o merge_request.create -o merge_request.target=main -o merge_request.draft origin ci/try-cache")
+    // A push with -o merge_request.create sometimes starts the branch pipeline before the merge request exists, and
+    // then runs two: push the branch without a pipeline, and open the merge request, which starts one.
+    val pushed = git(clone, "push", "-o", "ci.skip", "origin", "ci/try-cache")
+    named("git push -o ci.skip origin ci/try-cache")
+    val opened = glab(clone, "mr", "create", "--draft", "--fill", "--push=false", "--target-branch", "main", "--yes")
+    named("glab mr create --draft --fill --push=false --target-branch main --yes")
     val requests = gl.get("/projects/$project/merge_requests?state=opened").second
-    check(pushed.exit == 0 && requests.size() == 1 && requests[0].path("draft").asBoolean(), "$line: the push should open a draft merge request: ${pushed.tail()}")
+    check(pushed.exit == 0 && opened.exit == 0 && requests.size() == 1 && requests[0].path("draft").asBoolean(),
+        "$line: the push and glab mr create should open a draft merge request: ${pushed.tail()} / ${opened.tail()}")
     Thread.sleep(5000)
     val waited = glab(clone, "ci", "status", "--wait", "--compact")
     check(waited.exit == 1 && "failed" in waited.output, "$line: glab ci status --wait should exit with 1 on a failed pipeline: ${waited.exit} ${waited.tail()}")
@@ -846,8 +851,10 @@ fun glabCommands(gl: GitLab) {
     val listed = glab(clone, "ci", "list", "--source", "merge_request_event")
     check("ci/try-cache" in listed.output || "refs/merge-requests" in listed.output, "$line: glab ci list --source should show the merge request pipeline: ${listed.tail()}")
     named("glab ci list --source merge_request_event")
-    val pipelines = gl.pipelines(project).filter { it.path("ref").asText().let { ref -> ref == "ci/try-cache" || ref.startsWith("refs/merge-requests/") } }
-    check(pipelines.size == 1, "$line: one pipeline for the push with a merge request: ${pipelines.map { it.path("source").asText() }}")
+    fun scratchPipelines() = gl.pipelines(project).filter { it.path("ref").asText().let { ref -> ref == "ci/try-cache" || ref.startsWith("refs/merge-requests/") } }
+    val pipelines = scratchPipelines()
+    check(pipelines.filter { it.path("status").asText() != "skipped" }.map { it.path("source").asText() } == listOf("merge_request_event"),
+        "$line: one merge request pipeline for the new branch: ${pipelines.map { it.path("source").asText() + " " + it.path("status").asText() }}")
     val traced = glab(clone, "ci", "trace", "verify", "-b", "ci/try-cache")
     val tracedDefault = if ("verify-log" in traced.output) traced else glab(clone, "ci", "trace", "verify")
     check("verify-log" in tracedDefault.output, "$line: glab ci trace should print the log of the job: ${tracedDefault.tail()}")
@@ -865,8 +872,11 @@ fun glabCommands(gl: GitLab) {
           script: echo after
     """))
     git(clone, "commit", "-qam", "manual")
+    val before = scratchPipelines().map { it.path("id").asLong() }.toSet()
     git(clone, "push", "-q", "origin", "ci/try-cache")
     Thread.sleep(5000)
+    val added = scratchPipelines().filter { it.path("id").asLong() !in before }.map { it.path("source").asText() }
+    check(added == listOf("merge_request_event"), "$line: one pipeline for a push to a branch with a merge request: $added")
     val manual = glab(clone, "ci", "status", "--wait", "--fail-on-manual", "blocking")
     check(manual.exit == 1, "$line: --fail-on-manual blocking should exit with 1: ${manual.exit} ${manual.tail()}")
     named("glab ci status --wait --fail-on-manual blocking")
